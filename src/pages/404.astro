@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { href } from '../i18n/paths';
+---
+<BaseLayout lang="en" title="Page not found">
+  <main class="main">
+    <div class="content" style="text-align:center;padding-top:3rem">
+      <h1>⚡ 404</h1>
+      <p class="lesson-lead">This page doesn't exist. Тази страница не съществува.</p>
+      <p><a class="btn btn-primary" href={href('en')}>Course home</a> <a class="btn" href={href('bg')}>Към курса</a></p>
+    </div>
+  </main>
+</BaseLayout>
