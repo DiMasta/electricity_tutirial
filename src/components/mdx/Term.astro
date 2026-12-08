@@ -1,0 +1,12 @@
+---
+import { glossary } from '../../data/glossary';
+import { L } from '../../i18n/ui';
+import { langFromPath } from '../../i18n/paths';
+
+interface Props { id: string }
+const { id } = Astro.props;
+const lang = langFromPath(Astro.url.pathname);
+const entry = glossary[id];
+if (!entry) throw new Error(`Unknown glossary term: ${id}`);
+---
+<span class="term" tabindex="0"><slot /><span class="term-tip" role="tooltip"><strong>{L(entry.term, lang)}</strong>: {L(entry.def, lang)}</span></span>

@@ -1,0 +1,76 @@
+---
+import '../styles/global.css';
+import { t, type Lang, languages, langs } from '../i18n/ui';
+import { href, switchLang, asset } from '../i18n/paths';
+import AskPanel from '../components/AskPanel';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description?: string;
+  hasSidebar?: boolean;
+}
+
+const { lang, title, description, hasSidebar = false } = Astro.props;
+const siteTitle = t(lang, 'site.title');
+const fullTitle = title === siteTitle ? title : `${title} · ${siteTitle}`;
+const path = Astro.url.pathname;
+const navItems = [
+  { href: href(lang), label: t(lang, 'nav.course'), icon: '📚' },
+  { href: href(lang, 'timeline'), label: t(lang, 'nav.timeline'), icon: '🕰️' },
+  { href: href(lang, 'glossary'), label: t(lang, 'nav.glossary'), icon: '📖' },
+];
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    {description && <meta name="description" content={description} />}
+    <link rel="icon" type="image/svg+xml" href={asset('favicon.svg')} />
+    {langs.map((l) => <link rel="alternate" hreflang={l} href={switchLang(path, l)} />)}
+    <script is:inline define:vars={{ lang }}>
+      try { localStorage.setItem('sts-lang', lang); } catch {}
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      {hasSidebar && (
+        <button class="menu-toggle" id="menu-toggle" aria-controls="sidebar" aria-expanded="false" aria-label="Menu">☰</button>
+      )}
+      <a class="brand" href={href(lang)}>
+        <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#f2a900" /><path d="M18 3 7 18h7l-2 11 11-15h-7z" fill="#141a2b" /></svg>
+        <span>{siteTitle}</span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        {navItems.map((item) => (
+          <a href={item.href} aria-current={path === item.href ? 'page' : undefined} title={item.label}>
+            <span aria-hidden="true">{item.icon}</span> <span class="nav-text">{item.label}</span>
+          </a>
+        ))}
+        <div class="lang-switch" role="group" aria-label={t(lang, 'nav.language')}>
+          {langs.map((l) => (
+            <a href={switchLang(path, l)} class={l === lang ? 'active' : ''} hreflang={l} lang={l} title={languages[l]}>
+              {l.toUpperCase()}
+            </a>
+          ))}
+        </div>
+      </nav>
+    </header>
+
+    <slot />
+
+    <AskPanel client:idle lang={lang} />
+
+    <script>
+      const toggle = document.getElementById('menu-toggle');
+      const sidebar = document.getElementById('sidebar');
+      toggle?.addEventListener('click', () => {
+        const open = sidebar?.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', String(!!open));
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,28 @@
+---
+import { t, type UIKey } from '../../i18n/ui';
+import { langFromPath } from '../../i18n/paths';
+
+type Kind = 'history' | 'kid' | 'teacher' | 'misconception' | 'build' | 'warning' | 'key' | 'try';
+interface Props { type?: Kind; title?: string }
+
+const { type = 'key', title } = Astro.props;
+const lang = langFromPath(Astro.url.pathname);
+const icons: Record<Kind, string> = {
+  history: '🕰️', kid: '🧒', teacher: '🍎', misconception: '⚠️', build: '🔧', warning: '⚡', key: '💡', try: '👉',
+};
+const label = t(lang, `callout.${type}` as UIKey);
+const heading = title ? `${label}: ${title}` : label;
+// Teacher notes are folded away so they don't interrupt self-study.
+const collapsible = type === 'teacher';
+---
+{collapsible ? (
+  <details class={`callout ${type}`}>
+    <summary><span aria-hidden="true">{icons[type]}</span> {heading}</summary>
+    <slot />
+  </details>
+) : (
+  <aside class={`callout ${type}`}>
+    <div class="callout-title"><span aria-hidden="true">{icons[type]}</span> {heading}</div>
+    <slot />
+  </aside>
+)}

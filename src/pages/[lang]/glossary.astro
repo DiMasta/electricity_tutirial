@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { glossary } from '../../data/glossary';
+import { langs, t, L, type Lang } from '../../i18n/ui';
+
+export function getStaticPaths() {
+  return langs.map((lang) => ({ params: { lang } }));
+}
+const { lang } = Astro.params as { lang: Lang };
+const entries = Object.entries(glossary)
+  .map(([id, e]) => ({ id, term: L(e.term, lang), def: L(e.def, lang), other: L(e.term, lang === 'en' ? 'bg' : 'en') }))
+  .sort((a, b) => a.term.localeCompare(b.term, lang));
+---
+
+<BaseLayout lang={lang} title={t(lang, 'glossary.title')}>
+  <main class="main">
+    <div class="content">
+      <h1>{t(lang, 'glossary.title')}</h1>
+      <p class="lesson-lead">{t(lang, 'glossary.intro')}</p>
+      <input class="gl-search" type="search" placeholder={t(lang, 'glossary.search')} aria-label={t(lang, 'glossary.search')} />
+      <dl class="glossary">
+        {entries.map((e) => (
+          <div class="gl-entry" id={e.id} data-search={`${e.term} ${e.other} ${e.def}`.toLowerCase()}>
+            <dt>{e.term} <small>{e.other}</small></dt>
+            <dd>{e.def}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </main>
+</BaseLayout>
+
+<style>
+  .gl-search { width: 100%; padding: 0.6em 0.9em; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); margin-bottom: 1.5em; }
+  .gl-entry { padding: 0.8em 0; border-bottom: 1px solid var(--border); }
+  .gl-entry:target { background: var(--spark-soft); }
+  dt { font-weight: 700; font-size: 1.05rem; }
+  dt small { font-weight: 400; color: var(--text-soft); margin-left: 0.5em; }
+  dd { margin: 0.2em 0 0; color: var(--text); }
+</style>
+
+<script>
+  const input = document.querySelector<HTMLInputElement>('.gl-search')!;
+  input.addEventListener('input', () => {
+    const q = input.value.trim().toLowerCase();
+    document.querySelectorAll<HTMLElement>('.gl-entry').forEach((el) => {
+      el.hidden = !!q && !el.dataset.search!.includes(q);
+    });
+  });
+</script>

@@ -1,0 +1,229 @@
+---
+title: Voltage, current and resistance
+description: The three quantities behind every circuit, what each one physically means, and the simple law that connects them.
+minutes: 16
+---
+
+You now know that wires are full of free electrons, and that electric fields push on charges. That's all we need to understand the three words you'll use every day when building circuits: **current**, **voltage** and **resistance**.
+
+## A circuit is a loop
+
+Charges will only flow steadily if they have a complete path to travel around and come back: a closed loop, or <Term id="circuit">circuit</Term>. Break the loop anywhere (open a switch, pull out a wire) and the flow stops everywhere at once.
+
+Every circuit has:
+
+- A **source** that gives charges energy: a battery, a solar cell, a power supply.
+- A **load** that takes energy from the charges and turns it into something useful: light, heat, motion, or a computation.
+- **Wires** (conductors) connecting them.
+
+Remember from lesson 1: charge is never used up. The same charges go round and round. What the source supplies, and the load uses, is **energy**.
+
+## Current: how much charge flows
+
+<Term id="current">Current</Term> is the amount of charge passing a point in the circuit every second. Its symbol is **I** (from the French *intensité*) and it's measured in **amperes** (amps, A):
+
+<div class="formula">1 ampere = 1 coulomb per second ≈ 6.24 × 10¹⁸ electrons per second</div>
+
+Some typical currents:
+
+| Device | Current |
+|---|---|
+| An LED on your breadboard | 5–20 mA (thousandths of an amp) |
+| One 74LS chip | about 2–30 mA |
+| The whole Ben Eater 8-bit computer | roughly 0.5–1 A |
+| A phone charging | 1–3 A |
+| A kettle | about 10 A |
+| A lightning bolt | about 30,000 A |
+
+Current is the **same at every point** along a single loop. If 10 mA leaves the battery, 10 mA flows through every wire and every component in that loop, and 10 mA arrives back at the battery. Charges don't pile up anywhere and don't get used up.
+
+<Callout type="misconception" title="Which way does current flow?">
+On circuit diagrams, current is drawn flowing from **+ to −**. This is called <Term id="conventional-current">conventional current</Term>. But in a metal wire, the electrons actually move from **− to +**!
+
+This is Benjamin Franklin's fault (lesson 2). He had to guess which kind of charge moved, 150 years before the electron was discovered, and he guessed wrong. By the time anyone knew, every book and diagram used his convention. It doesn't matter for calculations: positive charge moving right is equivalent to negative charge moving left. Just remember that diagrams show conventional current. You can switch between the two views in the circuit below.
+</Callout>
+
+## Voltage: how hard the charges are pushed
+
+A battery has two terminals. Chemical reactions inside it pull electrons away from the **+** terminal and pile them onto the **−** terminal. That separation of charge creates an electric field, and it means each charge has more **energy** at one terminal than at the other.
+
+<Term id="voltage">Voltage</Term> measures that difference in energy **per unit of charge**. Its symbol is **V** and it's measured in **volts** (V):
+
+<div class="formula">1 volt = 1 joule of energy per coulomb of charge</div>
+
+So a 9 V battery gives every coulomb that passes through it 9 joules of energy. That energy is then delivered to whatever the charges flow through: the LED, the resistor, the chip.
+
+### Voltage is always between two points
+
+Voltage is a **difference**, like height. A shelf isn't "1.5 metres high" by itself; it's 1.5 m higher than the floor. In the same way, a point in a circuit isn't "5 volts" by itself; it's 5 V higher than some reference point.
+
+That reference point is called <Term id="ground">ground</Term> (GND), and we define it as 0 V. In your 8-bit computer, the negative rail of the power supply is ground. When we say "this pin is at 5 V", we mean "5 V higher than ground".
+
+<Callout type="key" title="The gravity picture">
+Think of charges as balls and voltage as height. The battery is like a lift that carries balls up to a high shelf (giving them energy). The balls then roll down a slope back to the floor, passing through the load on the way, which takes their energy. Then the lift carries them up again.
+
+The **voltage** is the height of the shelf. The **current** is how many balls roll past per second. And **resistance** is how steep, narrow or bumpy the slope is.
+</Callout>
+
+## Resistance: how hard it is to flow
+
+When free electrons drift through a metal, they keep bumping into the vibrating ions of the lattice. Each bump turns some of their energy into random jiggling, which is **heat**. That opposition to the flow of current is called <Term id="resistance">resistance</Term>. Its symbol is **R** and it's measured in **ohms** (Ω).
+
+The resistance of a wire depends on three things:
+
+<div class="formula">R = ρ · L / A<small>ρ: resistivity of the material · L: length · A: cross-section area</small></div>
+
+- **Material**: copper has low resistivity, nichrome high (see the table in lesson 3).
+- **Length**: a longer wire has more collisions along the way. Twice as long, twice the resistance.
+- **Thickness**: a thicker wire has more room for charges to flow side by side. Twice the area, half the resistance.
+
+A **resistor** is a component made to have a specific resistance. You'll use lots of them on the breadboard: to limit current through LEDs, to pull inputs up or down, and to set timing.
+
+## Ohm's law
+
+In **1827** the German schoolteacher **Georg Simon Ohm** found that, for a metal wire at constant temperature, the current is proportional to the voltage. Double the push, and twice as much charge flows per second. We write this as <Term id="ohms-law">Ohm's law</Term>:
+
+<div class="formula">V = I × R<small>or equivalently I = V / R and R = V / I</small></div>
+
+This is the most useful formula in electronics. Try it in the circuit below. Drag the sliders and watch the current change. Click the switch to break the loop.
+
+<Widget name="OhmCircuit" />
+
+Notice:
+
+- **Double the voltage** and the current doubles.
+- **Double the resistance** and the current halves.
+- With **0 V**, nothing flows, however small the resistance.
+- The resistor gets hot when lots of current flows. The heat produced every second is the **power**, P = V × I, measured in **watts**. We'll explore power properly in Module 2.
+
+### Worked example: an LED on your breadboard
+
+You want to light an LED from a 5 V supply. An LED needs about **2 V** across it and should get about **10 mA** (0.01 A). A resistor in series must take up the remaining 5 − 2 = **3 V**. What resistance do you need?
+
+<div class="formula">R = V / I = 3 V / 0.01 A = 300 Ω</div>
+
+The nearest standard value is 330 Ω. That gives I = 3 / 330 ≈ 9 mA. Without the resistor, almost nothing would limit the current, and the LED (or the chip driving it) could be damaged. Module 6 covers LEDs in detail.
+
+<Callout type="history" title="Frogs, piles and a ridiculed teacher">
+In the **1780s**, the Italian anatomist **Luigi Galvani** noticed that a dissected frog's leg twitched when touched with two different metals. He believed he had found "animal electricity" living in the nerves.
+
+His countryman **Alessandro Volta** disagreed: the electricity, he argued, came from the two **different metals**, with the frog only acting as a detector. To prove it, in **1800** he stacked discs of zinc and copper separated by cardboard soaked in salt water. This **voltaic pile** produced a steady flow of electricity, the first time anyone had a continuous current rather than a single spark. It was the first battery. The **volt** is named after him.
+
+In 1820, **André-Marie Ampère** worked out the forces between wires carrying current; the **ampere** is named after him.
+
+**Georg Ohm** published his law in 1827. Some influential German scientists dismissed it as "a web of naked fancies", and Ohm was so discouraged that he resigned from his teaching job. Recognition came years later: in 1841 the Royal Society in London awarded him its Copley Medal. Today the unit of resistance, the **ohm**, carries his name.
+</Callout>
+
+## Units you'll meet
+
+| Quantity | Symbol | Unit | Typical on a breadboard |
+|---|---|---|---|
+| Voltage | V | volt (V) | 5 V supply, 2 V across an LED |
+| Current | I | ampere (A) | 10 mA through an LED |
+| Resistance | R | ohm (Ω) | 220 Ω, 1 kΩ, 10 kΩ resistors |
+| Power | P | watt (W) | 1/4 W resistors, 5 W for the whole computer |
+
+Prefixes: **m** (milli) = one thousandth, **µ** (micro) = one millionth, **k** (kilo) = one thousand, **M** (mega) = one million. So 10 mA = 0.010 A and 4.7 kΩ = 4,700 Ω.
+
+<Callout type="misconception" title="Where the water analogy breaks">
+Electricity is often compared to water in pipes: voltage is pressure, current is flow rate, resistance is a narrow pipe. It's a good analogy for Ohm's law, and you can use it. But be careful:
+
+- A water pipe can be half-empty. A wire is always "full" of electrons.
+- Cut a water pipe and water spills out. Cut a wire and the electrons stay put; the current just stops.
+- The energy in a circuit is not carried *inside* the wire the way water carries energy in a pipe. It travels through the fields around the wire. That's the subject of the next lesson.
+</Callout>
+
+<Callout type="build" title="5 volts in your 8-bit computer">
+Your computer runs from a regulated **5 V** supply. The red (+) rail on the breadboard is at 5 V and the blue (−) rail is ground, 0 V.
+
+- Every 74LS chip needs 5 V between its **VCC** and **GND** pins. On most 14-pin chips VCC is pin 14 and GND pin 7; on most 16-pin chips VCC is pin 16 and GND pin 8. **But not all!** The 74LS76 used in the output module has VCC on pin 5 and GND on pin 13. Always check the datasheet.
+- With a multimeter set to DC volts, put the black probe on ground and touch the red probe to any point to read its voltage. A chip's VCC pin should read between about 4.75 and 5.25 V. Lower than that (common at the far end of long breadboard rails) can cause strange glitches.
+- The whole computer draws a fair amount of current, mostly through LEDs. Long, thin power rails have resistance, so some voltage is "lost" along them (V = I × R again). That's why builders feed power to both ends of the rails, or to several points.
+</Callout>
+
+<Callout type="kid">
+Imagine a circle of kids passing balls around a playground. The **current** is how many balls pass you each second. The **voltage** is how hard the "pusher" kid throws each ball, giving it energy. The **resistance** is like mud on the ground that slows the balls down.
+
+Throw harder (more voltage) and more balls go round. Add more mud (more resistance) and fewer go round. And if one kid lets go of the circle, all the balls stop, everywhere. That's an open circuit.
+</Callout>
+
+<Callout type="teacher">
+- Kids love the **human circuit**: stand in a circle, one child is the battery and hands out "energy" (sweets or tokens) to everyone passing, the "bulb" child collects the tokens. Everyone keeps walking; nobody is used up, only the tokens move from battery to bulb. It shows that current is the same everywhere and only energy is delivered.
+- With a battery, a bulb and two different lengths of thin nichrome or pencil-lead lines, kids can see that longer = dimmer (more resistance).
+- Use a multimeter early. Measuring the 5 V rail and a 1.5 V battery makes "voltage" feel concrete.
+- In the circuit widget, ask: "What happens to the current if you double both the voltage and the resistance?" (It stays the same.)
+</Callout>
+
+## Summary
+
+- A **circuit** is a closed loop. Charges circulate; energy is delivered.
+- **Current** (I, amperes) is charge per second. It's the same everywhere in a single loop.
+- **Voltage** (V, volts) is energy per unit of charge, always measured between two points. Ground is our 0 V reference.
+- **Resistance** (R, ohms) is opposition to flow. It grows with length and resistivity and falls with thickness.
+- **Ohm's law**: V = I × R.
+
+<Quiz
+  id="m1-l4"
+  questions={[
+    {
+      q: 'What does a current of 1 ampere mean?',
+      options: ['1 volt per ohm of energy', '1 coulomb of charge passing a point every second', '1 electron per second', '1 joule per second'],
+      answer: 1,
+      explain: 'Current is charge per time. 1 A = 1 C/s, which is about 6.24 × 10¹⁸ electrons per second.',
+    },
+    {
+      q: 'A 9 V battery pushes charge through a circuit. What does “9 V” tell you?',
+      options: [
+        'It holds 9 coulombs of charge',
+        'Each coulomb that passes through gets 9 joules of energy',
+        'It produces 9 amps',
+        'It will last 9 hours',
+      ],
+      answer: 1,
+      explain: 'A volt is a joule per coulomb. Voltage tells you how much energy each unit of charge gets, not how much charge or current there is.',
+    },
+    {
+      type: 'number',
+      q: 'A 9 V battery is connected to a 450 Ω resistor. What current flows, in milliamps (mA)?',
+      answer: 20,
+      unit: 'mA',
+      explain: 'I = V / R = 9 V / 450 Ω = 0.02 A = 20 mA.',
+    },
+    {
+      type: 'number',
+      q: 'You want 10 mA to flow when 3 V is across a resistor. What resistance do you need, in ohms?',
+      answer: 300,
+      unit: 'Ω',
+      explain: 'R = V / I = 3 V / 0.01 A = 300 Ω. In practice you would pick the nearest standard value, 330 Ω.',
+    },
+    {
+      q: 'In a single loop, the current leaving the battery is 15 mA. What current flows through the resistor further along the loop?',
+      options: ['Less than 15 mA, because some was used by the wires', '15 mA', 'More than 15 mA', 'It depends on the resistor'],
+      answer: 1,
+      explain: 'Current is the same at every point in a single loop. Charges are not used up; only their energy is converted.',
+    },
+    {
+      q: 'In a copper wire, which way do the electrons move?',
+      options: ['From + to −, the same as conventional current', 'From − to +, opposite to conventional current', 'They don’t move', 'Both ways equally'],
+      answer: 1,
+      explain: 'Conventional current is drawn from + to −, but electrons are negative, so they actually drift from − to +.',
+    },
+    {
+      q: 'A wire is replaced by one twice as long and of the same thickness. Its resistance…',
+      options: ['Halves', 'Stays the same', 'Doubles', 'Becomes four times bigger'],
+      answer: 2,
+      explain: 'R = ρ·L / A. Resistance is proportional to length, so twice the length means twice the resistance.',
+    },
+    {
+      q: 'You measure a 74LS chip’s VCC pin relative to ground and read 4.3 V. What is the most likely problem?',
+      options: [
+        'Nothing: that is normal',
+        'Voltage drop along long power rails or wires; the chip may misbehave',
+        'The chip is producing too much voltage',
+        'The multimeter is set to AC',
+      ],
+      answer: 1,
+      explain: '74LS chips need roughly 4.75–5.25 V. A low reading usually means resistance in the power wiring is dropping voltage (V = I × R). Feed power to more points on the rails.',
+    },
+  ]}
+/>

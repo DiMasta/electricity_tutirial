@@ -1,0 +1,43 @@
+---
+import { curriculum } from '../data/curriculum';
+import { t, L, type Lang } from '../i18n/ui';
+import { href } from '../i18n/paths';
+
+interface Props { lang: Lang; current?: string }
+const { lang, current } = Astro.props;
+---
+
+<aside class="sidebar" id="sidebar" aria-label={t(lang, 'nav.course')}>
+  {curriculum.map((m) => (
+    <section>
+      <h2>{t(lang, 'lesson.module')} {m.number}: {L(m.title, lang)}</h2>
+      {m.lessons.length > 0 ? (
+        <ol>
+          {m.lessons.map((l) => (
+            <li>
+              <a href={href(lang, `lessons/${l.slug}`)} aria-current={l.slug === current ? 'page' : undefined}>
+                <span class="check" data-check={l.slug}></span>
+                <span>{L(l.title, lang)}</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      ) : (
+        <span class="planned"><small>{t(lang, 'course.planned')}</small></span>
+      )}
+    </section>
+  ))}
+</aside>
+
+<script>
+  import { load } from '../scripts/progress';
+  function paint() {
+    const p = load();
+    document.querySelectorAll<HTMLElement>('[data-check]').forEach((el) => {
+      el.textContent = p.completed[el.dataset.check!] ? '✓' : '';
+    });
+  }
+  paint();
+  window.addEventListener('sts-progress', paint);
+  document.querySelector('.sidebar [aria-current="page"]')?.scrollIntoView({ block: 'center' });
+</script>

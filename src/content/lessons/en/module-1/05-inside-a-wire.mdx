@@ -1,0 +1,167 @@
+---
+title: What really happens inside a wire
+description: Electrons crawl slower than a snail, yet the light comes on instantly. Solving that puzzle reveals how energy really travels in a circuit.
+minutes: 14
+---
+
+Here's a puzzle. You flip a light switch and the lamp turns on instantly. So the electrons must be zooming from the switch to the lamp at incredible speed, right?
+
+**Wrong.** In the wire to your lamp, electrons move slower than a snail. Solving this puzzle shows what electricity *really* is: not a flow of electrons carrying energy, but a push passed along a wire that is already full.
+
+## How fast do electrons drift?
+
+We can calculate the speed. Current is the charge passing per second. In a wire, that charge is carried by free electrons moving along with some average speed *v*, the <Term id="drift-velocity">drift velocity</Term>. The current depends on:
+
+- *n*, how many free electrons there are per cubic metre (for copper, about 8.5 × 10²⁸),
+- *A*, the cross-section area of the wire,
+- *e*, the charge of each electron,
+- *v*, how fast they drift.
+
+<div class="formula">I = n · A · e · v &nbsp;⟹&nbsp; v = I / (n · A · e)</div>
+
+Plug in 1 A through a 1 mm copper wire and you get about **0.1 mm per second**. A garden snail moves about 1 mm per second, more than ten times faster! At that speed, an electron would take hours to travel one metre of wire.
+
+Try different currents and wires:
+
+<Widget name="DriftCalculator" />
+
+Why so slow? Because there are so incredibly many free electrons. Even a tiny drift of that huge crowd adds up to a lot of charge passing per second.
+
+## Random motion vs drift
+
+The electrons are not sitting still, though. Each free electron in copper is darting around at about **1,600 km per second**, bouncing off the vibrating lattice in random directions, as you saw in the conductor simulation. But because the motion is random, as many go left as right. On average, nobody gets anywhere.
+
+A battery adds a tiny bias: a slight tendency to drift one way. Picture a swarm of bees buzzing around wildly, while the whole swarm slowly drifts down the street. The buzzing is fast. The swarm's drift is slow. Current is only the drift.
+
+## Then why is the light instant?
+
+Because the wire is **already full of electrons**, all the way from the switch to the lamp. You don't need to wait for an electron to travel from the switch. When you close the switch, the push starts everywhere along the wire almost at once, and the electrons that are already *inside* the lamp's filament start moving immediately.
+
+Think of a garden hose that's already full of water. When you open the tap, water comes out of the far end immediately. It isn't the water from the tap. It's the water that was already at the nozzle, pushed by the water behind it.
+
+Or think of a tube completely filled with marbles. Push one marble in at one end, and a marble pops out at the other end at once, even though each marble only moved a tiny bit.
+
+<Callout type="key">
+What travels quickly along a wire is not the electrons but the **push**, a change in the electric field. It travels at a large fraction of the speed of light: typically **50–90% of 300,000 km/s**, depending on the cable. That's about 15–25 centimetres every billionth of a second.
+</Callout>
+
+### With AC, electrons barely move at all
+
+The electricity in your home is **alternating current** (AC): the push reverses direction 50 times a second (60 in North America). So electrons drift a tiny fraction of a millimetre one way, then back. They just wiggle in place.
+
+That means the electrons in your lamp were **never** at the power station. They have been in the wires of your house since the wires were made. The power station doesn't send electrons to you. It sends **energy**. Which raises the next question...
+
+## So how does the energy get there?
+
+If electrons hardly move, how does energy get from the battery to the lamp?
+
+When you connect a battery, tiny amounts of charge spread out over the **surface** of the wires within nanoseconds. These surface charges arrange themselves to create an electric field that points along the inside of the wire, which is what pushes the electrons. They also create an electric field in the **space around** the wires.
+
+Meanwhile, the current in the wire creates a **magnetic field** circling around it (you'll see this in Module 3). In the space around the wires, the electric field and the magnetic field together carry energy. In **1884**, the English physicist **John Henry Poynting** worked out exactly how: energy flows through space wherever both fields exist, at right angles to each.
+
+<Callout type="key" title="The surprising truth">
+In a circuit, the energy travels mostly **through the fields in the space around the wires**, from the battery to the lamp. The wires act as guides, shaping where the fields go. The electrons in the wire are needed to create and steer those fields, but they are not little delivery trucks carrying energy along.
+</Callout>
+
+This sounds strange, but it's the same physics as light and radio. A radio station sends energy to your radio through empty space, with no wire at all. In a circuit, the wires guide the fields so that the energy arrives at the load instead of spreading everywhere.
+
+In everyday circuit work you don't need to think about fields. The rules V = I × R and "energy per charge" always give the right answers. But knowing what really happens helps you avoid a lot of misconceptions, and it explains why fast computers have to care about it.
+
+<Callout type="misconception">
+"The battery stores electrons, and they get used up in the lamp." No: the battery stores **chemical energy**. It is a pump, not a tank of electrons. Every electron that enters the lamp leaves it again. A "flat" battery has exactly as many electrons as a new one; it has just run out of the chemicals that create the push.
+</Callout>
+
+## Where does the energy go in the wire itself?
+
+As electrons drift, they keep colliding with the vibrating copper ions. Each collision passes a little energy to the lattice, making it vibrate more: that's heat. A thick copper wire has so little resistance that the heating is tiny. A thin wire, or a wire carrying too much current, can get dangerously hot. That's why wires are rated for a maximum current, and why fuses and circuit breakers exist (Module 4).
+
+In a resistor or a heating element, the same collisions happen on purpose. In a lamp's filament, they make it so hot it glows.
+
+<Callout type="build" title="Why speed matters in computers">
+At 20 cm per nanosecond, a signal crosses your breadboard (about 15 cm) in under a nanosecond. The Ben Eater computer usually runs at a few hertz up to a few hundred hertz, so each clock cycle lasts milliseconds. Signal travel time is completely irrelevant for it.
+
+But a modern processor runs at about 4 GHz. Each clock cycle lasts only **0.25 nanoseconds**, and in that time a signal can travel only about 5 cm. That's why chips are tiny, why the memory sits right next to the processor, and why circuit board designers carefully match the lengths of wires. The speed of the electric push sets a real limit on computer design.
+
+You'll still meet field effects on a breadboard: long wires running side by side can pick up each other's signals ("crosstalk"), and fast-switching chips cause brief voltage dips on the power rails. That's why the kit includes small **capacitors** to place next to the chips, a topic for Module 6.
+</Callout>
+
+<Callout type="kid">
+Imagine a long line of kids standing shoulder to shoulder in a hallway. If the first kid gives a little push, the kid at the very end gets bumped almost at once, even though nobody walked anywhere. Each kid only leaned a tiny bit.
+
+A wire is like that hallway, full of electrons. When you flip the switch, the push zooms down the line super fast, but each electron only moves a tiny bit, slower than a snail!
+</Callout>
+
+<Callout type="teacher">
+- **Marbles in a tube**: a clear tube (or a straight groove in a ruler) completely filled with marbles. Push one in; one pops out immediately. Then ask: "Did the marble you pushed come out?" This single demo answers the whole "instant light" puzzle.
+- **The human chain**: line kids up, have them hold shoulders, and send a push down the line. Time how fast the push arrives compared to how far each child moved.
+- For older students, the drift-velocity calculation is a great exercise in using scientific notation.
+- The idea that energy travels through fields is genuinely surprising for adults too. It's fine to tell kids "the energy travels in an invisible field around the wire, guided by the wire" without the details.
+- A popular 2021 YouTube video by Veritasium, "The Big Misconception About Electricity", and the follow-up discussions online are good material for older students who want to argue about this.
+</Callout>
+
+## Summary
+
+- Electrons in a wire **drift** very slowly: typically less than a millimetre per second.
+- They also move randomly at around 1,600 km/s, but that motion cancels out.
+- The light comes on instantly because the wire is already full of electrons; the **push** travels at a large fraction of the speed of light.
+- In AC circuits, electrons just wiggle back and forth. Your lamp's electrons were never at the power station.
+- **Energy travels through the electric and magnetic fields** around the wires. The wires guide it.
+- Collisions in the wire turn some energy into heat; that's resistance.
+
+<Quiz
+  id="m1-l5"
+  questions={[
+    {
+      q: 'About how fast do electrons drift along a typical copper wire carrying 1 A?',
+      options: ['Close to the speed of light', 'About 1,600 km/s', 'Less than a millimetre per second', 'About 1 m/s'],
+      answer: 2,
+      explain: 'Drift velocity is tiny: about 0.1 mm/s for 1 A in a copper wire 1 mm thick. There are so many free electrons that a slow drift still carries a lot of charge.',
+    },
+    {
+      q: 'If electrons are so slow, why does a lamp light up instantly when you flip the switch?',
+      options: [
+        'The electrons near the switch accelerate to the speed of light',
+        'The wire is already full of electrons; the push travels almost at the speed of light, so electrons everywhere start moving at once',
+        'The lamp stores electrons in advance',
+        'It doesn’t: there is a delay of several minutes',
+      ],
+      answer: 1,
+      explain: 'Like water in a full hose or marbles in a full tube, the electrons already in the lamp start moving as soon as the push arrives, and the push is very fast.',
+    },
+    {
+      q: 'In the AC wiring of your house, what do the electrons in your lamp do?',
+      options: [
+        'They travel from the power station to your lamp',
+        'They wiggle back and forth by a tiny amount, 50 times a second',
+        'They flow steadily in one direction',
+        'They are used up and replaced',
+      ],
+      answer: 1,
+      explain: 'Alternating current reverses direction 50 (or 60) times a second, so electrons just jiggle back and forth. The power station sends energy, not electrons.',
+    },
+    {
+      q: 'According to Poynting’s discovery, how does energy get from a battery to a lamp?',
+      options: [
+        'Electrons carry it inside the wire like delivery trucks',
+        'It travels through the electric and magnetic fields in the space around the wires, guided by the wires',
+        'Through the insulation only',
+        'By heat conduction along the copper',
+      ],
+      answer: 1,
+      explain: 'Energy flows wherever there are both electric and magnetic fields. In a circuit, those fields are mostly around the wires, and the wires guide them to the load.',
+    },
+    {
+      q: 'What does a battery actually store?',
+      options: ['Electrons', 'Current', 'Chemical energy', 'Voltage'],
+      answer: 2,
+      explain: 'A battery stores chemical energy and uses it to push charges. A flat battery has just as many electrons as a fresh one.',
+    },
+    {
+      type: 'number',
+      q: 'A processor runs at 5 GHz, so one clock cycle lasts 0.2 ns. If signals travel 20 cm per nanosecond, how far (in cm) can a signal travel in one clock cycle?',
+      answer: 4,
+      unit: 'cm',
+      explain: '20 cm/ns × 0.2 ns = 4 cm. That’s why fast processors and their memory must be physically small and close together.',
+    },
+  ]}
+/>

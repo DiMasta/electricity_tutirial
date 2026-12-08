@@ -1,0 +1,179 @@
+---
+title: Static electricity and electric fields
+description: Why a balloon sticks to the wall, how charges push each other across empty space, and what a spark really is.
+minutes: 14
+---
+
+In the last lesson we saw that objects become charged when electrons move from one to another. Now let's look at what charged objects *do*, and at one of the most important ideas in all of physics: the **electric field**.
+
+## Charging by rubbing
+
+When two different materials touch, electrons can hop from one to the other. Rubbing just makes much more contact. Some materials hold on to their electrons weakly and tend to **give** them away; others tend to **grab** them. Scientists list materials in order in the **triboelectric series** (from the Greek *tribo*, "to rub"):
+
+| Tends to give electrons (becomes +) | Neutral-ish | Tends to grab electrons (becomes −) |
+|---|---|---|
+| Human hair, glass, wool, fur | Paper, cotton, steel | Rubber, balloons, PVC, Teflon |
+
+Rub a balloon (rubber) on your hair, and electrons move from hair to balloon. The balloon becomes negative, your hair positive. The charge stays put on the surface because rubber is an insulator (lesson 3): this is <Term id="static">static electricity</Term>, "static" meaning "not moving".
+
+<Callout type="history" title="Two kinds of electricity">
+In **1733** the French chemist **Charles du Fay** noticed something odd. A piece of gold leaf touched with charged glass was *repelled* by the glass, but *attracted* to charged amber. He concluded there were two kinds of electricity, which he called "vitreous" (glass-like) and "resinous" (amber-like).
+
+Around **1747**, **Benjamin Franklin** proposed a different idea: there is just one electric "fluid". Objects with too much of it are **positive**, objects with too little are **negative**. His names stuck, but he had to guess which was which. He guessed that rubbed glass had an *excess*. We now know that rubbed glass actually *lost* electrons. That unlucky guess is why, to this day, electrons carry a "negative" charge and why "conventional current" flows the opposite way to electrons. We'll come back to this in lesson 4.
+</Callout>
+
+## Why does a balloon stick to a neutral wall?
+
+A charged balloon sticks to a wall even though the wall is not charged at all. How?
+
+The negative balloon pushes on the electrons in the wall's atoms. In an insulating wall, electrons cannot leave their atoms, but each atom's electron cloud gets pushed slightly away from the balloon. The near side of each atom becomes slightly positive and the far side slightly negative. This is called **polarisation**.
+
+Now the positive sides are a little **closer** to the balloon than the negative sides. Since electric force gets weaker with distance, the attraction to the near positive side wins over the repulsion from the far negative side. Net result: **a charged object attracts neutral objects**. The same effect lets a combed plastic comb pick up scraps of paper.
+
+## Coulomb's law: how strong is the push?
+
+In **1785**, the French engineer **Charles-Augustin de Coulomb** measured the force between charges with a delicate *torsion balance*: a thin wire that twists a tiny amount when small charged balls push on each other. He found what we now call <Term id="coulombs-law">Coulomb's law</Term>:
+
+<div class="formula">F = k · q₁ · q₂ / r²<small>F: force · q₁, q₂: the two charges · r: distance between them · k ≈ 9 × 10⁹ N·m²/C²</small></div>
+
+Two things to notice:
+
+1. The force is proportional to **both charges**. Double one charge, and the force doubles.
+2. The force falls off with the **square of the distance**. Twice as far away, the force is four times weaker. Ten times as far, a hundred times weaker.
+
+This "inverse-square" pattern is the same one gravity follows. But electric forces are vastly stronger: the constant *k* is huge. Two charges of 1 coulomb each, one metre apart, would push on each other with a force of 9 billion newtons, about the weight of half a million cars. That's why real objects never carry anything close to a full coulomb of static charge.
+
+## The electric field
+
+Coulomb's law raises a puzzling question: how does one charge "know" that another charge is there, across empty space, without touching it?
+
+**Michael Faraday** answered this in the 1830s with a brilliant picture. He imagined that every charge fills the space around it with an invisible influence, an <Term id="electric-field">electric field</Term>. Another charge placed anywhere in that space feels a force *from the field at that spot*. The charges never touch; each one responds to the field where it sits.
+
+Faraday drew the field as **field lines**:
+
+- Lines start on **positive** charges and end on **negative** charges.
+- At any point, the line shows the direction a small **positive** charge would be pushed.
+- Where lines are **close together**, the field is **strong**. Where they spread out, it is weak.
+- Lines never cross.
+
+Play with the field below. Drag the charges and the yellow **test charge**, try the presets, and switch between field lines and arrows.
+
+<Widget name="FieldPlayground" />
+
+Some things to try:
+
+- With **opposites**, see how lines leave the + and curve around into the −. The test charge is pushed along the lines.
+- With **two alike**, lines from the two charges avoid each other. Midway between them there is a point with no field at all. Put the test charge there.
+- With **two plates**, the field between the plates is almost uniform: straight, evenly spaced lines. This arrangement is a **capacitor**, a component you will use on your breadboard.
+
+<Callout type="key">
+A field is not just a drawing trick. It is real: it carries energy and it travels. When a charge moves, the change in its field spreads outward at the **speed of light**. James Clerk Maxwell later showed that light itself is a ripple in electric and magnetic fields. In lesson 5 you'll see that the energy in your circuits actually travels through fields too.
+</Callout>
+
+## Voltage, sparks and lightning
+
+When a lot of charge builds up, the field around it gets strong. Air is normally a good insulator, but at about **3 million volts per metre** (3 kV per millimetre) the field rips electrons off air molecules. Those electrons speed up, smash into more molecules and knock off more electrons: an avalanche. The air suddenly becomes a conductor, and the charge rushes across in a **spark**, heating the air so fast that it glows and cracks.
+
+So a 1 cm spark jumping to a door handle after you shuffle across a carpet means your body was at roughly **10,000 to 30,000 volts** relative to the handle! Why doesn't that hurt more? Because the amount of **charge** is tiny (a few millionths of a coulomb) and it is over in a fraction of a microsecond. The total energy is a few hundredths of a joule, about what it takes to lift a coin 40 centimetres.
+
+<Callout type="misconception">
+"High voltage is what kills you." Not exactly. Voltage measures how hard charges are pushed; harm comes from how much **current** flows through your body and for how long. A static spark has very high voltage but almost no charge behind it. The 230 V in a wall socket is far lower, but it can keep driving a current through you without running out. That is why mains electricity is dangerous and a doorknob spark is not.
+</Callout>
+
+<Callout type="history" title="Bottling lightning">
+In **1745**, two people in Germany and the Netherlands, **Ewald von Kleist** and **Pieter van Musschenbroek**, independently discovered that a glass jar of water, with a metal wire dipping into it and held in the hand, could store a surprisingly large charge. Musschenbroek took such a shock that he wrote he would not repeat it "for the whole kingdom of France". The **Leyden jar** (named after the city of Leiden) was soon improved by coating glass with metal foil inside and out. It was the first <Term id="leyden-jar">capacitor</Term>.
+
+Showmen used Leyden jars to shock lines of hundreds of monks or soldiers holding hands, all of whom jumped at the same instant.
+
+In **1752**, following **Benjamin Franklin**'s proposal, experimenters in France and (as Franklin later reported) Franklin himself with a kite in a thunderstorm, drew sparks from storm clouds and charged Leyden jars with them. This proved that **lightning is a giant electric spark**. Franklin went on to invent the lightning rod. (Don't try it: in 1753 the scientist Georg Wilhelm Richmann was killed in St Petersburg while repeating the experiment.)
+</Callout>
+
+A lightning bolt is the same process as a carpet spark, scaled up: clouds separate charge through collisions between ice crystals and hail, until the field becomes strong enough to break down kilometres of air. A typical bolt carries 30,000 amps for a few tens of microseconds and heats the air to about 30,000 °C, five times hotter than the surface of the Sun.
+
+<Callout type="build" title="Static and your chips">
+Static sparks you can't even feel (below about 3,000 volts) can still damage chips. Inside a chip, the insulating layers are only nanometres thick. The 74LS chips in your 8-bit computer are fairly tough, but the **EEPROMs** (28C16) and other CMOS chips are more sensitive.
+
+- Before handling chips, touch something metal that's grounded, or wear an anti-static wrist strap.
+- Keep spare chips in their anti-static tube or pink/black foam, not in a plastic bag.
+- Avoid building on a carpet in winter, when the air is dry and charge builds up easily.
+</Callout>
+
+<Callout type="kid">
+Every charge has an invisible "bubble of push and pull" around it, called its field. You can't see it, but other charges can feel it. If you put a tiny plus charge in a plus charge's bubble, it gets pushed away. Put it in a minus charge's bubble, and it gets pulled in.
+
+When a lot of charge builds up, its bubble gets so strong that it can tear the air apart for a moment. That's a spark. Lightning is just a gigantic spark from a cloud!
+</Callout>
+
+<Callout type="teacher">
+- **Balloon on the wall**: ask *why* it sticks if the wall isn't charged. Let kids guess before explaining polarisation. Drawing atoms as little ovals with + on one end and − on the other helps.
+- **Bending water**: hold a charged balloon or comb near a thin stream of tap water. The stream bends towards it. Water molecules are already polar (one end slightly +, the other slightly −), so they are pulled strongly.
+- **Paper confetti**: a charged comb picks up small pieces of paper, which sometimes jump *off* again after touching. Ask why (they picked up charge of the same sign and are now repelled).
+- In the field playground, ask kids to predict where the test charge will go before letting go of it.
+- Safety: never fly kites near power lines or in thunderstorms.
+</Callout>
+
+## Summary
+
+- Rubbing moves electrons between materials. Insulators hold the charge in place: static electricity.
+- A charged object can attract a neutral one by **polarising** it.
+- Coulomb's law: the force grows with each charge and falls with the square of the distance.
+- Every charge creates an **electric field** around it. Other charges feel a force from the field where they are. Field lines go from + to −, and their density shows the field's strength.
+- A strong enough field breaks down air and makes a **spark**. Lightning is the same thing on a massive scale.
+
+<Quiz
+  id="m1-l2"
+  questions={[
+    {
+      q: 'A balloon rubbed on hair becomes negatively charged. Which material gave away electrons?',
+      options: ['The balloon', 'The hair', 'Both', 'Neither: charge was created'],
+      answer: 1,
+      explain: 'Hair is high in the triboelectric series: it gives electrons away easily. The balloon (rubber) grabs them and becomes negative; the hair becomes positive.',
+    },
+    {
+      q: 'Why does a negatively charged balloon stick to a neutral wall?',
+      options: [
+        'The wall is secretly positive',
+        'The balloon polarises the wall’s atoms; the nearer positive sides are attracted more than the further negative sides are repelled',
+        'Air pressure pushes it',
+        'Gravity between the balloon and wall',
+      ],
+      answer: 1,
+      explain: 'The balloon shifts each atom’s electron cloud slightly away. The positive ends are now closer, and because electric force gets weaker with distance, attraction wins.',
+    },
+    {
+      q: 'You move two charges twice as far apart. What happens to the force between them?',
+      options: ['It halves', 'It doubles', 'It becomes four times weaker', 'It stays the same'],
+      answer: 2,
+      explain: 'Coulomb’s law has r² in the denominator. Doubling r makes r² four times bigger, so the force is ¼ as strong.',
+    },
+    {
+      q: 'Field lines are drawn from…',
+      options: ['Negative to positive charges', 'Positive to negative charges', 'North to south', 'Large to small charges'],
+      answer: 1,
+      explain: 'By convention, field lines show the push on a small positive test charge: away from + and towards −.',
+    },
+    {
+      q: 'Where field lines are packed closely together, the field is…',
+      options: ['Weak', 'Strong', 'Zero', 'Changing direction'],
+      answer: 1,
+      explain: 'The density of field lines shows the strength of the field. Near a charge, lines crowd together and the field is strong.',
+    },
+    {
+      q: 'A carpet spark can be 20,000 volts. Why is it not dangerous, while 230 V from a socket is?',
+      options: [
+        'The spark is AC and the socket is DC',
+        'The spark carries a tiny charge for a fraction of a microsecond; a socket can keep driving current through you',
+        'Volts from carpets are different from volts in sockets',
+        'Sparks never reach your body',
+      ],
+      answer: 1,
+      explain: 'Harm comes from current and duration. A static spark has almost no charge behind it, so the current lasts less than a microsecond. Mains can drive a sustained current.',
+    },
+    {
+      q: 'What was the Leyden jar?',
+      options: ['An early battery', 'The first capacitor: a device that stores charge', 'A lightning rod', 'A jar of electric fluid'],
+      answer: 1,
+      explain: 'A glass jar coated with metal inside and outside stores charge on the two coatings, separated by the glass insulator. That is exactly what a capacitor is.',
+    },
+  ]}
+/>

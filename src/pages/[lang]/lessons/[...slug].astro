@@ -1,0 +1,83 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Sidebar from '../../../components/Sidebar.astro';
+import Term from '../../../components/mdx/Term.astro';
+import Callout from '../../../components/mdx/Callout.astro';
+import Widget from '../../../components/mdx/Widget.astro';
+import Quiz from '../../../components/mdx/Quiz.astro';
+import { allLessons, findLesson } from '../../../data/curriculum';
+import { langs, t, L, type Lang } from '../../../i18n/ui';
+import { href } from '../../../i18n/paths';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('lessons');
+  const byId = new Map(entries.map((e) => [e.id, e]));
+  return langs.flatMap((lang) =>
+    allLessons
+      .filter((l) => byId.has(`en/${l.slug}`))
+      .map((l) => {
+        const own = byId.get(`${lang}/${l.slug}`);
+        return {
+          params: { lang, slug: l.slug },
+          props: { entry: own ?? byId.get(`en/${l.slug}`)!, translated: !!own },
+        };
+      }),
+  );
+}
+
+const { lang, slug } = Astro.params as { lang: Lang; slug: string };
+const { entry, translated } = Astro.props;
+const { Content } = await render(entry);
+const { lesson, prev, next } = findLesson(slug);
+const contentLang = translated ? lang : 'en';
+---
+
+<BaseLayout lang={lang} title={entry.data.title} description={entry.data.description} hasSidebar>
+  <div class="page">
+    <Sidebar lang={lang} current={slug} />
+    <main class="main">
+      <article class="content" lang={contentLang} data-lesson-slug={slug}>
+        <div class="lesson-meta">
+          <span>{t(lang, 'lesson.module')} {lesson.module.number}: {L(lesson.module.title, lang)}</span>
+          {entry.data.minutes && <span>· {entry.data.minutes} {t(lang, 'lesson.minutes')}</span>}
+        </div>
+        <h1>{entry.data.title}</h1>
+        <p class="lesson-lead">{entry.data.description}</p>
+        {!translated && <p class="notice">{t(lang, 'lesson.untranslated')}</p>}
+        <Content components={{ Term, Callout, Widget, Quiz }} />
+      </article>
+
+      <footer class="content lesson-footer">
+        <div class="complete-row">
+          <button class="btn" id="complete-btn" data-slug={slug} data-label-todo={t(lang, 'lesson.complete')} data-label-done={t(lang, 'lesson.completed')}>
+            {t(lang, 'lesson.complete')}
+          </button>
+        </div>
+        <nav class="pager" aria-label="Lessons">
+          {prev && (
+            <a href={href(lang, `lessons/${prev.slug}`)} class="prev"><small>← {t(lang, 'lesson.prev')}</small>{L(prev.title, lang)}</a>
+          )}
+          {next && (
+            <a href={href(lang, `lessons/${next.slug}`)} class="next"><small>{t(lang, 'lesson.next')} →</small>{L(next.title, lang)}</a>
+          )}
+        </nav>
+      </footer>
+    </main>
+  </div>
+</BaseLayout>
+
+<script>
+  import { load, markComplete, unmarkComplete, setLast } from '../../../scripts/progress';
+  const btn = document.getElementById('complete-btn') as HTMLButtonElement;
+  const slug = btn.dataset.slug!;
+  setLast(slug);
+  function paint() {
+    const done = !!load().completed[slug];
+    btn.textContent = done ? btn.dataset.labelDone! : btn.dataset.labelTodo!;
+    btn.classList.toggle('btn-primary', !done);
+  }
+  btn.addEventListener('click', () => (load().completed[slug] ? unmarkComplete(slug) : markComplete(slug)));
+  window.addEventListener('sts-progress', paint);
+  paint();
+</script>

@@ -1,0 +1,83 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { timeline, type Category } from '../../data/timeline';
+import { allLessons } from '../../data/curriculum';
+import { langs, t, L, type Lang, type UIKey } from '../../i18n/ui';
+import { href } from '../../i18n/paths';
+
+export function getStaticPaths() {
+  return langs.map((lang) => ({ params: { lang } }));
+}
+const { lang } = Astro.params as { lang: Lang };
+const cats: Category[] = ['discovery', 'power', 'communication', 'computing'];
+const existing = new Set(allLessons.map((l) => l.slug));
+const events = [...timeline].sort((a, b) => a.year - b.year);
+---
+
+<BaseLayout lang={lang} title={t(lang, 'timeline.title')}>
+  <main class="main">
+    <div class="content">
+      <h1>{t(lang, 'timeline.title')}</h1>
+      <p class="lesson-lead">{t(lang, 'timeline.intro')}</p>
+      <div class="tl-filters" role="group">
+        <button class="chip on" data-filter="all">{t(lang, 'timeline.all')}</button>
+        {cats.map((c) => <button class={`chip cat-${c}`} data-filter={c}>{t(lang, `timeline.${c}` as UIKey)}</button>)}
+      </div>
+      <ol class="timeline">
+        {events.map((e) => (
+          <li class={`tl-item cat-${e.category}`} data-cat={e.category}>
+            <div class="tl-year">{e.yearLabel ? L(e.yearLabel, lang) : e.year}</div>
+            <div class="tl-card">
+              <div class="tl-who">{L(e.who, lang)}</div>
+              <h3>{L(e.title, lang)}</h3>
+              <p>{L(e.text, lang)}</p>
+              {e.lesson && existing.has(e.lesson) && (
+                <a href={href(lang, `lessons/${e.lesson}`)}>{t(lang, 'timeline.lesson')} →</a>
+              )}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </main>
+</BaseLayout>
+
+<style>
+  .tl-filters { display: flex; flex-wrap: wrap; gap: 0.5em; margin: 1.5em 0; }
+  .chip { border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 999px; padding: 0.3em 0.9em; font-size: 0.9rem; }
+  .chip.on { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .timeline { list-style: none; padding: 0; margin: 0; position: relative; }
+  .timeline::before { content: ''; position: absolute; left: 6.2rem; top: 0; bottom: 0; width: 2px; background: var(--border); }
+  .tl-item { --c: var(--accent); display: grid; grid-template-columns: 5.4rem 1fr; gap: 1.6rem; margin-bottom: 1.2rem; position: relative; }
+  .tl-item::before { content: ''; position: absolute; left: calc(6.2rem - 6px); top: 0.55rem; width: 14px; height: 14px; border-radius: 50%; background: var(--c); border: 3px solid var(--bg); }
+  .tl-item.cat-discovery { --c: #2f62e9; }
+  .tl-item.cat-power { --c: #e08600; }
+  .tl-item.cat-communication { --c: #1f8a4c; }
+  .tl-item.cat-computing { --c: #8a4bd6; }
+  .tl-item[hidden] { display: none; }
+  .tl-year { text-align: right; font-weight: 800; font-size: 1.05rem; color: var(--c); padding-top: 0.2rem; font-variant-numeric: tabular-nums; }
+  .tl-card { background: var(--surface); border: 1px solid var(--border); border-top: 3px solid var(--c); border-radius: 10px; padding: 0.7em 1em; box-shadow: var(--shadow); }
+  .tl-card h3 { margin: 0.1em 0 0.3em; font-size: 1.05rem; }
+  .tl-card p { margin: 0 0 0.3em; font-size: 0.95rem; }
+  .tl-card a { font-size: 0.9rem; font-weight: 600; }
+  .tl-who { font-size: 0.8rem; color: var(--text-soft); text-transform: uppercase; letter-spacing: 0.04em; }
+  @media (max-width: 600px) {
+    .timeline::before { left: 0.4rem; }
+    .tl-item { grid-template-columns: 1fr; gap: 0.2rem; padding-left: 1.6rem; }
+    .tl-item::before { left: -0.05rem; }
+    .tl-year { text-align: left; }
+  }
+</style>
+
+<script>
+  const chips = document.querySelectorAll<HTMLButtonElement>('.chip');
+  chips.forEach((chip) =>
+    chip.addEventListener('click', () => {
+      chips.forEach((c) => c.classList.toggle('on', c === chip));
+      const f = chip.dataset.filter;
+      document.querySelectorAll<HTMLElement>('.tl-item').forEach((item) => {
+        item.hidden = f !== 'all' && item.dataset.cat !== f;
+      });
+    }),
+  );
+</script>

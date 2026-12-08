@@ -1,0 +1,184 @@
+---
+title: Conductors, insulators and semiconductors
+description: Why copper carries current and glass does not, and why silicon, sitting in between, made computers possible.
+minutes: 13
+---
+
+A copper wire and a glass rod look like solid, quiet objects. But on the inside they could hardly be more different. In copper, charges can move freely. In glass, they are locked in place. And a third kind of material, the **semiconductor**, sits in between and can be switched from one behaviour to the other. That switchability is the foundation of every computer.
+
+<Callout type="history" title="Electricity travels along a thread">
+In **1729**, an English dyer and amateur scientist named **Stephen Gray** found that the "electric virtue" of a rubbed glass tube could be carried along a damp hemp thread to a distant ivory ball, which then attracted bits of brass leaf. Working with his friend Granville Wheler, he sent it more than 200 metres back and forth across a garden, hanging the thread from **silk** threads. When they used thin **brass wire** for the supports instead, it stopped working: the electricity leaked away through the metal.
+
+Gray had discovered that materials come in two kinds: those that let electricity pass (**conductors**) and those that do not (**insulators**). He even electrified a boy hanging from silk ropes, and showed that the boy's face would attract feathers.
+</Callout>
+
+## Conductors: a sea of free electrons
+
+In a metal like copper, the atoms pack together in a regular, repeating pattern called a **crystal lattice**. Each copper atom has 29 electrons, but only one of them, the outermost, is loosely held. In the solid metal, that outer electron is not attached to any one atom. It wanders freely through the whole crystal.
+
+So a piece of copper is really a lattice of positive copper ions sitting in a "sea" of <Term id="free-electron">free electrons</Term>, roughly one free electron per atom. That sea is what makes metal a <Term id="conductor">conductor</Term>: push on the electrons from one end, and they can move all the way through.
+
+These free electrons also explain other things about metals:
+
+- **Shine**: free electrons absorb and re-emit light at almost every colour, so metals reflect light.
+- **Feeling cold to the touch**: free electrons carry heat away from your finger quickly.
+
+## Insulators: electrons locked in place
+
+In glass, rubber, plastic, dry wood or air, every electron is tied to its atom or shared in a tight bond between two atoms. There are almost no free electrons. Push on the electrons with a field, and they just shift a tiny bit inside their atoms (that's polarisation, from the last lesson). They cannot travel. This makes the material an <Term id="insulator">insulator</Term>.
+
+Compare them in the simulation below. Turn on the battery for each material, and watch the count of charges that make it all the way across.
+
+<Widget name="ConductorSim" />
+
+In copper, the electrons were already rushing around randomly before you connected the battery. The battery didn't start them moving. It added a slow, steady **drift** in one direction on top of the random motion. That drift is the electric current.
+
+<Callout type="key">
+A material conducts if it has **charge carriers that are free to move**. In metals the carriers are electrons. In salt water and in your body, they are **ions**: dissolved atoms that have lost or gained electrons.
+</Callout>
+
+## How big is the difference?
+
+How easily a material conducts is measured by its **resistivity**: the resistance of a 1-metre cube of it. The range is staggering:
+
+| Material | Resistivity (Ω·m) | Type |
+|---|---|---|
+| Silver | 1.6 × 10⁻⁸ | Conductor |
+| Copper | 1.7 × 10⁻⁸ | Conductor |
+| Aluminium | 2.7 × 10⁻⁸ | Conductor |
+| Nichrome (heating wire) | 1.1 × 10⁻⁶ | Poor conductor |
+| Sea water | 0.2 | Ionic conductor |
+| Pure silicon | about 2,300 | Semiconductor |
+| Pure water | 180,000 | Very poor conductor |
+| Glass | 10¹⁰ to 10¹⁴ | Insulator |
+| Rubber | about 10¹³ | Insulator |
+| Teflon (PTFE) | 10²³ to 10²⁵ | Excellent insulator |
+
+Copper conducts about **10²⁰ times** better than glass: a hundred billion billion times. There is no other everyday property where materials differ by such an enormous factor.
+
+Copper is used for nearly all wiring because it is almost as good as silver and much cheaper. Aluminium is used for long-distance power lines because it is light. Nichrome is used in toasters and heaters precisely *because* it resists current and heats up.
+
+<Callout type="misconception">
+"Water conducts electricity." Pure water is actually a poor conductor. It's the **dissolved salts and minerals** in tap water, rain water and sweat that turn it into a conductor, by providing ions. In practice, all water you meet is impure, so treat water and electricity as a dangerous combination. Wet skin also lowers your body's resistance a lot.
+</Callout>
+
+## Semiconductors: the material in between
+
+**Silicon** has 14 electrons, and 4 of them are in its outer shell. In a silicon crystal, every atom shares its 4 outer electrons with its 4 neighbours, forming a tight 3-D network of bonds. At very low temperatures every electron is locked in a bond, so pure silicon behaves like an insulator.
+
+But these bonds are not very strong. At room temperature, the jiggling of heat shakes a few electrons loose. Each freed electron can wander through the crystal and carry current. And it leaves behind a **hole**: a gap in a bond where an electron is missing.
+
+A hole acts like a **positive charge** that can move. A neighbouring electron can hop into the hole, which moves the hole to where that electron was. Holes drift in the opposite direction to electrons, so they contribute to current too.
+
+Choose **silicon** in the simulation above and change the temperature. The hotter it gets, the more electron–hole pairs appear, and the better silicon conducts. This is the opposite of metals, which conduct slightly *worse* when hot. A material whose conductivity sits between conductors and insulators, and can be changed, is called a <Term id="semiconductor">semiconductor</Term>.
+
+### Doping: controlling the carriers
+
+Heat is a clumsy way to control conduction. The real trick, which made electronics possible, is **doping**: adding tiny, carefully controlled amounts of other elements to the silicon.
+
+- Add a little **phosphorus** (5 outer electrons): each phosphorus atom has one spare electron that becomes free. This is **n-type** silicon (n for negative carriers).
+- Add a little **boron** (3 outer electrons): each boron atom leaves one hole. This is **p-type** silicon (p for positive carriers).
+
+Even one dopant atom per million silicon atoms changes the conductivity by about a million times. Where p-type and n-type silicon meet, something remarkable happens: current can flow one way but not the other. That's a **diode**. Stack them as n-p-n and you get a **transistor**, a switch controlled by electricity. You'll build up to both in Modules 6 and 7.
+
+<Callout type="history" title="From crystals to the transistor">
+Semiconductors were used long before anyone understood them. Early radios (from about 1906) used a "cat's whisker": a thin wire touching a crystal of the mineral galena, which strangely let current pass in only one direction.
+
+During the Second World War, radar research produced very pure silicon and germanium. Then on **23 December 1947**, at Bell Labs in New Jersey, **John Bardeen** and **Walter Brattain**, in **William Shockley**'s group, demonstrated the first **transistor**: two gold contacts pressed onto a germanium crystal, which could amplify a signal. It replaced the hot, fragile vacuum tube, and the three shared the 1956 Nobel Prize in Physics. Every chip on your breadboard contains transistors that descend from that little crystal.
+</Callout>
+
+<Callout type="build" title="Look at your parts">
+Everything on your breadboard is a mixture of conductors and insulators, arranged on purpose:
+
+- **Jumper wires**: a solid copper core (conductor) inside PVC plastic (insulator). The insulation lets wires cross without short-circuiting.
+- **The breadboard**: metal spring clips (conductor) inside a plastic body (insulator). The plastic is what keeps each row separate from the next.
+- **Chips** (the 74LS series): a tiny silicon die (semiconductor) full of transistors, inside a black epoxy package (insulator), connected to the metal legs by bond wires thinner than a hair.
+
+A **short circuit** happens when a conductor accidentally connects two points that should be separate, for example a stray wire touching both the +5 V and ground rails. Current then takes the easy path, often heating things up fast.
+</Callout>
+
+<Callout type="kid">
+In a metal, some electrons are free, like kids running around a playground. If you push them all in one direction, they move, and that's electricity flowing.
+
+In plastic or glass, every electron is holding hands with its own atom and won't let go. You can push, but nobody goes anywhere. That's why plastic covers wires: it keeps electricity in.
+
+Silicon is in between: most electrons are holding hands, but a few let go when it's warm. Scientists learned to add special atoms to silicon to control exactly how many are free, and that's how computer chips are made.
+</Callout>
+
+<Callout type="teacher">
+- Build a simple **conductivity tester**: a battery, an LED with a resistor (or a small bulb), and two wire ends. Kids touch the ends to coins, foil, pencil lead (graphite conducts!), plastic, paper, a spoon, an eraser, and sort objects into two piles. Pencil lead is always a fun surprise.
+- Then try **tap water vs salt water**: dip both ends in a cup of water. The LED is dim or off; add a spoon of salt and it glows. A good way to show that ions carry current.
+- The "playground" image for free electrons and "holding hands" for bonds works well with 8–12 year olds.
+- Never use mains electricity for these experiments: a battery is enough.
+</Callout>
+
+## Summary
+
+- **Conductors** (metals) have free electrons that can move through the whole material.
+- **Insulators** have every electron tightly bound; charges can't travel.
+- Resistivity differs by more than 10²⁰ between copper and glass.
+- **Semiconductors** like silicon have a few free carriers (electrons and holes) that can be increased by heat, light or, most usefully, **doping**.
+- Doping creates n-type and p-type silicon. Joining them makes diodes and transistors, the building blocks of computers.
+
+<Quiz
+  id="m1-l3"
+  questions={[
+    {
+      q: 'Why is copper a good conductor?',
+      options: [
+        'It has more protons than other metals',
+        'Each atom contributes a free electron that can move through the crystal',
+        'Its electrons are tightly bound to their atoms',
+        'It contains dissolved ions',
+      ],
+      answer: 1,
+      explain: 'In metals, the outer electrons are not attached to individual atoms. They form a “sea” of free electrons that can move when pushed.',
+    },
+    {
+      q: 'Which of these is an insulator?',
+      options: ['Aluminium foil', 'Salt water', 'Graphite (pencil lead)', 'PVC plastic'],
+      answer: 3,
+      explain: 'PVC plastic has no free charge carriers, which is why it is used to insulate wires. Graphite and salt water both conduct.',
+    },
+    {
+      q: 'In copper, what does connecting a battery do to the free electrons?',
+      options: [
+        'It starts them moving from rest',
+        'It adds a slow drift in one direction on top of their fast random motion',
+        'It makes them leave the copper',
+        'It creates new free electrons',
+      ],
+      answer: 1,
+      explain: 'Free electrons are always moving randomly because of heat. The battery adds a small, steady drift in one direction. That drift is the current.',
+    },
+    {
+      q: 'What is a “hole” in a semiconductor?',
+      options: [
+        'A physical gap in the crystal',
+        'A missing electron in a bond, which behaves like a moving positive charge',
+        'A neutron that has escaped',
+        'A defect that blocks current',
+      ],
+      answer: 1,
+      explain: 'When an electron breaks free, it leaves a gap in a bond. Neighbouring electrons hop into it, so the hole moves around like a positive charge carrier.',
+    },
+    {
+      q: 'What happens to the conductivity of pure silicon when it gets hotter?',
+      options: ['It gets worse, like a metal', 'It gets better, because heat frees more electrons and holes', 'It stays exactly the same', 'It becomes a superconductor'],
+      answer: 1,
+      explain: 'More heat means more broken bonds, so more free electrons and holes. That is the opposite of metals, which conduct slightly worse when hot.',
+    },
+    {
+      q: 'Adding a small amount of phosphorus (5 outer electrons) to silicon makes…',
+      options: ['p-type silicon with extra holes', 'n-type silicon with extra free electrons', 'An insulator', 'A metal'],
+      answer: 1,
+      explain: 'Phosphorus has one more outer electron than silicon needs for its bonds. The spare electron becomes free, so the silicon becomes n-type.',
+    },
+    {
+      q: 'What keeps neighbouring rows of a breadboard from being connected to each other?',
+      options: ['The metal clips', 'The plastic body, which is an insulator', 'Air gaps filled with ions', 'Nothing: all rows are connected'],
+      answer: 1,
+      explain: 'Each row has its own metal clip, and the insulating plastic between the clips keeps the rows separate.',
+    },
+  ]}
+/>

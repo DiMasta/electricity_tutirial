@@ -1,0 +1,19 @@
+---
+import { href } from '../i18n/paths';
+const en = href('en');
+const bg = href('bg');
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Sparks to Silicon</title>
+    <meta http-equiv="refresh" content={`0; url=${en}`} />
+    <script is:inline define:vars={{ en, bg }}>
+      let lang = 'en';
+      try { lang = localStorage.getItem('sts-lang') || (navigator.language || '').slice(0, 2); } catch {}
+      location.replace(lang === 'bg' ? bg : en);
+    </script>
+  </head>
+  <body><a href={en}>English</a> · <a href={bg}>Български</a></body>
+</html>

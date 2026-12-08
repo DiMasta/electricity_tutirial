@@ -1,0 +1,19 @@
+---
+// Renders an interactive island by name, in the language of the current page.
+// Usage in MDX: <Widget name="AtomBuilder" />
+import { langFromPath } from '../../i18n/paths';
+import AtomBuilder from '../interactive/AtomBuilder';
+import FieldPlayground from '../interactive/FieldPlayground';
+import ConductorSim from '../interactive/ConductorSim';
+import OhmCircuit from '../interactive/OhmCircuit';
+import DriftCalculator from '../interactive/DriftCalculator';
+
+interface Props { name: 'AtomBuilder' | 'FieldPlayground' | 'ConductorSim' | 'OhmCircuit' | 'DriftCalculator'; [key: string]: unknown }
+const { name, ...rest } = Astro.props;
+const lang = langFromPath(Astro.url.pathname);
+---
+{name === 'AtomBuilder' && <AtomBuilder client:visible lang={lang} {...rest} />}
+{name === 'FieldPlayground' && <FieldPlayground client:visible lang={lang} {...rest} />}
+{name === 'ConductorSim' && <ConductorSim client:visible lang={lang} {...rest} />}
+{name === 'OhmCircuit' && <OhmCircuit client:visible lang={lang} {...rest} />}
+{name === 'DriftCalculator' && <DriftCalculator client:visible lang={lang} {...rest} />}

@@ -1,0 +1,146 @@
+---
+title: Module 1 test
+description: Check that the big ideas of Module 1 have clicked before moving on to circuits.
+minutes: 10
+---
+
+This test covers all five lessons of Module 1. You need **70%** to pass. Every answer comes with an explanation, and if something is unclear, click **"Ask about this"** to discuss it with the tutor.
+
+Before you start, here is the whole module in a few sentences:
+
+<Callout type="key" title="Module 1 in a nutshell">
+Matter is made of atoms: positive nuclei and negative electrons, normally perfectly balanced. Opposite charges attract and like charges repel, through the **electric field** each charge spreads around itself. In **conductors**, some electrons are free to move; in **insulators**, they are not; **semiconductors** sit in between and can be controlled. A source like a battery gives charges energy (**voltage**, joules per coulomb), which makes them drift around a closed loop (**current**, coulombs per second), against the **resistance** of the material: V = I × R. The electrons drift very slowly, but the push travels almost at the speed of light, and the energy itself flows through the fields around the wires.
+</Callout>
+
+<Quiz
+  id="m1-test"
+  title="Module 1 test"
+  questions={[
+    {
+      q: 'An atom has 14 protons, 14 neutrons and 15 electrons. What is it?',
+      options: ['A neutral silicon atom', 'A negative silicon ion', 'A positive silicon ion', 'A phosphorus atom'],
+      answer: 1,
+      explain: '14 protons means silicon. One more electron than protons gives a net charge of −1, so it is a negative ion.',
+    },
+    {
+      q: 'When an object becomes positively charged by rubbing, what has happened?',
+      options: ['It gained protons', 'It lost electrons', 'It gained electrons', 'It lost neutrons'],
+      answer: 1,
+      explain: 'Protons are locked in the nucleus. Objects become positive by losing electrons.',
+    },
+    {
+      q: 'Which statement about electric charge is always true?',
+      options: [
+        'Charge can be created by friction',
+        'Total charge is conserved: it can move but is never created or destroyed',
+        'Batteries create charge',
+        'Charge is used up in a lamp',
+      ],
+      answer: 1,
+      explain: 'Conservation of charge has never been seen to fail. Rubbing, batteries and lamps only move charge around.',
+    },
+    {
+      q: 'A small positive test charge is placed in an electric field. Which way is it pushed?',
+      options: ['Against the field lines', 'Along the field lines', 'At right angles to the field lines', 'It is not pushed'],
+      answer: 1,
+      explain: 'Field lines are defined as the direction of force on a positive test charge.',
+    },
+    {
+      q: 'Two charges are 3 times further apart than before. The force between them is now…',
+      options: ['3 times weaker', '6 times weaker', '9 times weaker', 'the same'],
+      answer: 2,
+      explain: 'Coulomb’s law: force ∝ 1/r². 3² = 9, so the force is 9 times weaker.',
+    },
+    {
+      q: 'Which material has the most free charge carriers?',
+      options: ['Glass', 'Pure silicon at room temperature', 'Copper', 'Rubber'],
+      answer: 2,
+      explain: 'Copper has about one free electron per atom. Pure silicon has very few; glass and rubber have essentially none.',
+    },
+    {
+      q: 'What is the role of doping in silicon?',
+      options: [
+        'It makes silicon melt at a lower temperature',
+        'It adds a controlled number of free electrons (n-type) or holes (p-type)',
+        'It turns silicon into a metal',
+        'It insulates the chip',
+      ],
+      answer: 1,
+      explain: 'Adding phosphorus gives extra free electrons (n-type); adding boron gives extra holes (p-type). This controllability is what makes diodes and transistors possible.',
+    },
+    {
+      q: 'What does a voltage of 5 V between two points mean?',
+      options: [
+        'Each coulomb moving between them gains or loses 5 joules of energy',
+        '5 coulombs flow per second',
+        'The resistance between them is 5 Ω',
+        'There are 5 electrons between them',
+      ],
+      answer: 0,
+      explain: 'Voltage is energy per charge: 1 V = 1 J/C.',
+    },
+    {
+      type: 'number',
+      q: 'A 12 V supply drives current through a 2.4 kΩ (2,400 Ω) resistor. What is the current in mA?',
+      answer: 5,
+      unit: 'mA',
+      explain: 'I = V / R = 12 / 2400 = 0.005 A = 5 mA.',
+    },
+    {
+      type: 'number',
+      q: 'An LED circuit has 20 mA flowing through a 150 Ω resistor. What is the voltage across the resistor, in volts?',
+      answer: 3,
+      unit: 'V',
+      explain: 'V = I × R = 0.020 A × 150 Ω = 3 V.',
+    },
+    {
+      q: 'You double the voltage across a resistor and also double its resistance. The current…',
+      options: ['doubles', 'halves', 'stays the same', 'quadruples'],
+      answer: 2,
+      explain: 'I = V / R = (2V) / (2R) = V / R. The two changes cancel out.',
+    },
+    {
+      q: 'Conventional current is drawn from + to −. Which way do electrons move in a wire?',
+      options: ['From + to −', 'From − to +', 'They do not move', 'It depends on the wire'],
+      answer: 1,
+      explain: 'Electrons are negative, so they drift from the negative terminal towards the positive one, opposite to conventional current.',
+    },
+    {
+      q: 'Why does a lamp light the instant you close the switch, even though electrons drift slowly?',
+      options: [
+        'Electrons travel at the speed of light',
+        'The wires are full of electrons and the push (field) spreads almost at the speed of light',
+        'The lamp has a battery inside',
+        'Current flows only in the lamp',
+      ],
+      answer: 1,
+      explain: 'The push spreads through the already-full wire almost instantly, so electrons in the lamp start moving right away.',
+    },
+    {
+      q: 'Where does the energy delivered to a lamp mostly travel?',
+      options: [
+        'Inside the copper, carried by electrons',
+        'Through the electric and magnetic fields around the wires',
+        'Through the insulation',
+        'Back and forth through the battery',
+      ],
+      answer: 1,
+      explain: 'Poynting showed that energy flows through the fields around conductors; the wires guide it.',
+    },
+    {
+      q: 'On a breadboard, a stray jumper wire touches both the +5 V rail and the ground rail. What is this called and what happens?',
+      options: [
+        'An open circuit: no current flows',
+        'A short circuit: a large current flows through the low-resistance path and things can heat up',
+        'Polarisation: the wire becomes charged',
+        'Nothing, because both rails are insulated',
+      ],
+      answer: 1,
+      explain: 'A short circuit connects the supply’s terminals through almost no resistance. By Ohm’s law, the current becomes very large. Supplies may shut down, and wires or chips can overheat.',
+    },
+  ]}
+/>
+
+## What's next
+
+In **Module 2** you'll put these ideas to work: circuits with several components, how voltage and current split between them, power and energy, voltage dividers, and how to use a multimeter to measure all of it on a real breadboard.

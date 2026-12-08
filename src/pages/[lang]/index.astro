@@ -1,0 +1,98 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { curriculum, allLessons } from '../../data/curriculum';
+import { langs, t, L, type Lang } from '../../i18n/ui';
+import { href } from '../../i18n/paths';
+
+export function getStaticPaths() {
+  return langs.map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params as { lang: Lang };
+const first = allLessons[0];
+
+const features = {
+  en: [
+    ['⚛️ From atoms up', 'Start with what charge physically is and build up, one idea at a time, to a working computer.'],
+    ['🎛️ Interactive diagrams', 'Move charges, turn knobs, flip switches and watch what electrons and fields do.'],
+    ['🕰️ The human story', 'Meet the people who discovered electricity, often by accident, and turned it into a technology.'],
+    ['🔧 Built for your breadboard', 'Every concept is tied to the Ben Eater 8-bit computer, with notes for building it and for teaching kids.'],
+    ['✅ Test yourself', 'Every lesson ends with a quiz that explains every answer.'],
+    ['💬 Ask questions', 'Ask the tutor about anything on the page, or select a sentence and ask about it.'],
+  ],
+  bg: [
+    ['⚛️ От атомите нагоре', 'Започваме от това какво физически е зарядът и стъпка по стъпка стигаме до работещ компютър.'],
+    ['🎛️ Интерактивни схеми', 'Мести заряди, върти копчета, щраквай ключове и гледай какво правят електроните и полетата.'],
+    ['🕰️ Човешката история', 'Запознай се с хората, открили електричеството (често случайно) и превърнали го в технология.'],
+    ['🔧 За твоята макетна платка', 'Всяка идея е свързана с 8-битовия компютър на Бен Ийтър, с бележки за сглобяването и за обучение на деца.'],
+    ['✅ Провери се', 'Всеки урок завършва с тест, който обяснява всеки отговор.'],
+    ['💬 Задавай въпроси', 'Питай учителя за всичко на страницата или маркирай изречение и попитай за него.'],
+  ],
+}[lang];
+---
+
+<BaseLayout lang={lang} title={t(lang, 'site.title')} description={t(lang, 'site.tagline')}>
+  <main>
+    <section class="hero">
+      <h1>⚡ {t(lang, 'site.title')}</h1>
+      <p>{t(lang, 'site.tagline')}</p>
+      <a class="btn btn-primary" id="start-btn" href={href(lang, `lessons/${first.slug}`)} data-base={href(lang, 'lessons')} data-continue={t(lang, 'course.continue')}>
+        {t(lang, 'course.start')} →
+      </a>
+    </section>
+
+    <div class="features">
+      {features.map(([title, text]) => (
+        <div class="feature"><b>{title}</b><span>{text}</span></div>
+      ))}
+    </div>
+
+    <h2 class="section-title">{t(lang, 'nav.course')}</h2>
+    <div class="modules">
+      {curriculum.map((m) => {
+        const planned = m.lessons.length === 0;
+        const Tag = planned ? 'div' : 'a';
+        return (
+          <Tag
+            class={`module-card ${planned ? 'is-planned' : ''}`}
+            href={planned ? undefined : href(lang, `lessons/${m.lessons[0].slug}`)}
+            style="text-decoration:none;color:inherit"
+            data-module-lessons={m.lessons.map((l) => l.slug).join(',')}
+          >
+            <span class="num">{t(lang, 'lesson.module')} {m.number}</span>
+            <h3>{L(m.title, lang)}</h3>
+            <p>{L(m.summary, lang)}</p>
+            {planned ? (
+              <div class="foot"><span>{t(lang, 'course.planned')}</span></div>
+            ) : (
+              <>
+                <div class="bar"><span></span></div>
+                <div class="foot"><span class="count">0/{m.lessons.length} {t(lang, 'course.lessons')}</span></div>
+              </>
+            )}
+          </Tag>
+        );
+      })}
+    </div>
+  </main>
+  <footer class="site-footer">{t(lang, 'footer.text')}</footer>
+</BaseLayout>
+
+<script>
+  import { load } from '../../scripts/progress';
+  const p = load();
+  document.querySelectorAll<HTMLElement>('[data-module-lessons]').forEach((card) => {
+    const slugs = card.dataset.moduleLessons!.split(',').filter(Boolean);
+    if (!slugs.length) return;
+    const done = slugs.filter((s) => p.completed[s]).length;
+    const bar = card.querySelector<HTMLElement>('.bar span');
+    if (bar) bar.style.width = `${(100 * done) / slugs.length}%`;
+    const count = card.querySelector('.count');
+    if (count) count.textContent = count.textContent!.replace(/^\d+/, String(done));
+  });
+  const start = document.getElementById('start-btn') as HTMLAnchorElement;
+  if (p.last) {
+    start.href = `${start.dataset.base}${p.last}/`;
+    start.textContent = `${start.dataset.continue} →`;
+  }
+</script>

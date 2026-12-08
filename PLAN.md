@@ -1,4 +1,4 @@
-# Electricity → Computers: Project Plan (draft for agreement)
+# Sparks to Silicon: project plan
 
 ## Goal
 
@@ -71,12 +71,16 @@ Each component gets: what it physically is, how it works inside, its schematic s
 - The clock: why computers need a heartbeat
 - History: relays, vacuum tubes (ENIAC), the transistor (1947), the integrated circuit (1958)
 
-### Module 8: Building an 8-bit breadboard computer
-A "Simple-As-Possible" (SAP) style architecture, built module by module:
-- Clock → registers → ALU → RAM → program counter → output display → control logic (microcode) → the bus
-- **Full interactive CPU simulator**: step clock cycle by clock cycle and see every control signal, LED and bus value
-- Write and run your own small programs (add numbers, count, Fibonacci)
-- Optional: a parts list, in case you want to build it physically
+### Module 8: Building the Ben Eater 8-bit breadboard computer
+Follows the Ben Eater kit's architecture (based on SAP-1), one module at a time, chip by chip:
+- Clock (three 555 timers: astable, monostable, bistable), A/B registers (74LS173 + 74LS245), ALU (74LS283 + 74LS86),
+  RAM and memory address register (74LS189), program counter (74LS161), output display (28C16 EEPROM, 7-segment
+  multiplexing), instruction register, flags, control logic and microcode (28C16 EEPROMs), and the bus
+- **Full interactive CPU simulator** with the real instruction set (NOP, LDA, ADD, SUB, STA, LDI, JMP, JC, JZ, OUT, HLT):
+  step one clock cycle at a time and see every control signal, LED and bus value, exactly as on the breadboard
+- Write and run your own programs (counting, adding, multiplying, Fibonacci)
+- **Troubleshooting guide** for real builds: floating inputs, power distribution, LED current, clock noise, EEPROM programming
+- **Teaching notes** for building it with kids
 
 ### Module 9: From breadboard to modern chip
 - How the same ideas scale to billions of transistors: CMOS, photolithography, Moore's law
@@ -100,35 +104,30 @@ A "Simple-As-Possible" (SAP) style architecture, built module by module:
 
 ---
 
-## Tech stack (proposal)
+## Tech stack
 
-- **Astro + MDX**: lessons are written as Markdown, with interactive components dropped in where needed. Fast, static, built for content-heavy sites.
-- **Preact or Svelte** for the interactive components; SVG and Canvas for diagrams.
-- **GitHub Pages** via GitHub Actions for free hosting. No server needed.
+- **Astro + MDX**: lessons are written as Markdown, with interactive components dropped in where needed.
+- **Preact** for the interactive components; SVG and Canvas for diagrams.
+- **GitHub Pages** via GitHub Actions, deployed on every push to `main`.
 
 ---
+
+## Decisions (agreed)
+
+1. **Questions**: both. An "Ask a question" panel on every page (Claude API with your own key, stored only in your browser, aware of the current lesson, with "Ask about this" for selected text and quiz answers), and in Claude Code sessions. Questions from sessions are logged in `QUESTIONS.md` and folded back into the lessons.
+2. **Language**: English, with a full **Bulgarian** version of every page (EN/BG switch in the header). Lessons are translated ahead of time, so the Bulgarian site works without an API key, for example for kids.
+3. **Math depth**: intuition first, light algebra.
+4. **Hands-on**: you are building the Ben Eater 8-bit computer and teaching kids. Every lesson has an "On your breadboard" note, "Explain it simply" for kids, and folded "Teacher's notes".
+5. **Hosting**: public GitHub Pages, from the `main` branch.
 
 ## Build phases
 
-1. **Foundation**: site skeleton, navigation, lesson layout, quiz engine, glossary, progress tracking, Q&A panel, deployment. Plus **Module 1** as a full reference lesson, so you can judge the style before the rest is built.
-2. Modules 2–3 and the history timeline
+1. ✅ **Foundation + Module 1**: site, navigation, EN/BG switching, quiz engine, glossary, history timeline, progress tracking, Ask panel, deployment; Module 1 (5 lessons + test, 5 interactive diagrams) in English and Bulgarian.
+2. Modules 2–3 (circuits; magnetism, AC/DC)
 3. Modules 4–5 (grid and power supply)
 4. Module 6 (components)
 5. Module 7 and the logic sandbox
-6. Module 8 and the CPU simulator
+6. Module 8, the CPU simulator and troubleshooting guide
 7. Module 9, a final exam, and polish
 
 After each phase you review it and we adjust.
-
----
-
-## Open decisions
-
-1. **Asking questions.** A static site can't run an AI on its own. Options:
-   - **A.** An "Ask" panel on every page that calls the Claude API directly from your browser using **your own API key** (stored only in your browser, never in the repo). It knows which lesson you are on. Small per-question cost on your Anthropic account.
-   - **B.** No AI in the site. You ask me in Claude Code sessions, and good questions and answers get added to the lesson as FAQ notes.
-   - **C.** Both (recommended).
-2. **Language**: English only, or bilingual (e.g. English plus Bulgarian)?
-3. **Math depth**: intuition-first with light algebra (recommended), or include derivations (calculus for capacitors, Maxwell's equations)?
-4. **Hands-on**: do you plan to build physical circuits or the breadboard computer? If yes, I'll add parts lists and "try it on a real breadboard" sections.
-5. **Hosting**: GitHub Pages needs a public repo, or a paid GitHub plan for a private one. Is public OK, or do you prefer to just run it locally?
