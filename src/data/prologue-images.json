@@ -1,1 +1,182 @@
-{}
+{
+  "intro": {
+    "src": "images/prologue/intro.jpg",
+    "ref": "nasa:KSC-20190809-PH-NAS01_0002",
+    "title": "Lightning Strikes at Pad 39B",
+    "author": "NASA",
+    "license": "Public domain (NASA)",
+    "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "page": "https://images.nasa.gov/details/KSC-20190809-PH-NAS01_0002",
+    "source": "NASA"
+  },
+  "lightning-gods": {
+    "src": "images/prologue/lightning-gods.jpg",
+    "ref": "wellcome:L0086164",
+    "title": "Jupiter casting thunderbolts from the sky. Engraving by M. Küsel after S. Vouet.",
+    "author": "Simon Vouet · Wellcome Collection",
+    "license": "CC BY 4.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by/4.0/",
+    "page": "https://wellcomecollection.org/works/qsr9de64",
+    "source": "Wellcome Collection"
+  },
+  "torpedo": {
+    "src": "images/prologue/torpedo.jpg",
+    "ref": "wellcome:V0022082",
+    "title": "Various cross-sections of a cramp-fish and its parts. Etching.",
+    "author": "Wellcome Collection",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/share-your-work/public-domain/pdm/",
+    "page": "https://wellcomecollection.org/works/fxbgg76w",
+    "source": "Wellcome Collection"
+  },
+  "st-elmo": {
+    "src": "images/prologue/st-elmo.jpg",
+    "ref": "wellcome:V0025779",
+    "title": "A storm of thunder and lightning, rain, wind and floods threaten an ancient town on the sea-coast; representing conflict. Engraving by S. à Bolswert after Sir P.P. Rubens.",
+    "author": "Peter Paul Rubens · Wellcome Collection",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/share-your-work/public-domain/pdm/",
+    "page": "https://wellcomecollection.org/works/nty2ztbx",
+    "source": "Wellcome Collection"
+  },
+  "thales": {
+    "src": "images/prologue/thales.jpg",
+    "ref": "wellcome:V0005771",
+    "title": "Thales of Miletus. Line engraving by Blanchard.",
+    "author": "Wellcome Collection",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/share-your-work/public-domain/pdm/",
+    "page": "https://wellcomecollection.org/works/g42jabzj",
+    "source": "Wellcome Collection"
+  },
+  "china": {
+    "src": "images/prologue/china.jpg",
+    "ref": "wellcome:L0045144",
+    "title": "Feng shui geometric compass",
+    "author": "Wellcome Collection",
+    "license": "CC BY 4.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by/4.0/",
+    "page": "https://wellcomecollection.org/works/pua5r5gp",
+    "source": "Wellcome Collection"
+  },
+  "gilbert": {
+    "src": "images/prologue/gilbert.jpg",
+    "ref": "wellcome:V0017876",
+    "title": "William Gilbert. Oil painting.",
+    "author": "Wellcome Collection",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/share-your-work/public-domain/pdm/",
+    "page": "https://wellcomecollection.org/works/e8u384vd",
+    "source": "Wellcome Collection"
+  },
+  "browne": {
+    "src": "images/prologue/browne.jpg",
+    "ref": "wellcome:V0017779",
+    "title": "Sir Thomas Browne. Oil painting.",
+    "author": "Wellcome Collection",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/share-your-work/public-domain/pdm/",
+    "page": "https://wellcomecollection.org/works/qfn47gwt",
+    "source": "Wellcome Collection"
+  },
+  "guericke": {
+    "src": "images/prologue/guericke.jpg",
+    "ref": "wellcome:V0002444",
+    "title": "Otto von Guericke. Line engraving by C. Galle, 1649, after A. von Hulle.",
+    "author": "Hulle, Anselmus van · Wellcome Collection",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/share-your-work/public-domain/pdm/",
+    "page": "https://wellcomecollection.org/works/vy89bqtk",
+    "source": "Wellcome Collection"
+  },
+  "hauksbee": {
+    "src": "images/prologue/hauksbee.jpg",
+    "ref": "wellcome:V0025404",
+    "title": "Electricity: several electrical machines in use, with a man receiving an electric shock in the background. Engraving, [18th century], by B. Cole.",
+    "author": "Wellcome Collection",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/share-your-work/public-domain/pdm/",
+    "page": "https://wellcomecollection.org/works/deh33u2g",
+    "source": "Wellcome Collection"
+  },
+  "gray": {
+    "src": "images/prologue/gray.jpg",
+    "ref": "wellcome:L0085837",
+    "title": "Frontispiece to Novi profectus in historia electricitatis",
+    "author": "Wellcome Collection",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/share-your-work/public-domain/pdm/",
+    "page": "https://wellcomecollection.org/works/c3gu8hfz",
+    "source": "Wellcome Collection"
+  },
+  "leyden": {
+    "src": "images/prologue/leyden.jpg",
+    "ref": "wellcome:V0025405",
+    "title": "Electricity: an electro-static machine charging three Leyden Jars. Engraving.",
+    "author": "Wellcome Collection",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/share-your-work/public-domain/pdm/",
+    "page": "https://wellcomecollection.org/works/yf744mph",
+    "source": "Wellcome Collection"
+  },
+  "nollet": {
+    "src": "images/prologue/nollet.jpg",
+    "ref": "wellcome:V0025579",
+    "title": "Abbé Jean-Antoine Nollet demonstrating chemical experiments to a party of ladies and gentlemen. Engraving, ca. 1750.",
+    "author": "Wellcome Collection",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/share-your-work/public-domain/pdm/",
+    "page": "https://wellcomecollection.org/works/ggase3ht",
+    "source": "Wellcome Collection"
+  },
+  "franklin": {
+    "src": "images/prologue/franklin.jpg",
+    "ref": "wellcome:L0002811",
+    "title": "Portrait of Benjamin Franklin with his Kite in the background. After the painting by Benjamin West.",
+    "author": "Wellcome Collection",
+    "license": "CC BY 4.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by/4.0/",
+    "page": "https://wellcomecollection.org/works/rs5edyhm",
+    "source": "Wellcome Collection"
+  },
+  "richmann": {
+    "src": "images/prologue/richmann.jpg",
+    "ref": "wellcome:V0016137",
+    "title": "A man discovering the physicist Richmann after he has been killed by a bolt of lightning. Wood engraving by O. Jahyer and L. Hotelin after P. Valentin.",
+    "author": "Valentin, P · Wellcome Collection",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/share-your-work/public-domain/pdm/",
+    "page": "https://wellcomecollection.org/works/myzwef6m",
+    "source": "Wellcome Collection"
+  },
+  "galvani": {
+    "src": "images/prologue/galvani.jpg",
+    "ref": "wellcome:V0016455",
+    "title": "Galvanism: 25 figures illustrating experiments and instruments, including the galvanism of a frog's legs and a cow's head, as discovered by Luigi Galvani. Engraving, 1790/1820?.",
+    "author": "Wellcome Collection",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/share-your-work/public-domain/pdm/",
+    "page": "https://wellcomecollection.org/works/damr98vm",
+    "source": "Wellcome Collection"
+  },
+  "volta": {
+    "src": "images/prologue/volta.jpg",
+    "ref": "wellcome:V0016449ER",
+    "title": "Electricity: seventeen figures showing apparatus related to galvanism, electro-magnetism, magneto-electricity and thermo-electricity. Engraving by J.W. Lowry, 1825/1840?.",
+    "author": "Wellcome Collection",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/share-your-work/public-domain/pdm/",
+    "page": "https://wellcomecollection.org/works/yjqz3k4e",
+    "source": "Wellcome Collection"
+  },
+  "end": {
+    "src": "images/prologue/end.jpg",
+    "ref": "nasa:GSFC_20171208_Archive_e001586",
+    "title": "City Lights Illuminate the Nile",
+    "author": "NASA / GSFC",
+    "license": "Public domain (NASA)",
+    "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001586",
+    "source": "NASA"
+  }
+}

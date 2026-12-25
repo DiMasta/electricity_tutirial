@@ -12,7 +12,8 @@ The owner is building the Ben Eater computer and teaches kids to build it.
 
 The course is a **social-media-style card feed**, not text lessons. A home page lists modules; each module is a
 vertical, full-screen, snap-scrolling feed. Every card has:
-- one real image (from Wikimedia Commons, credited on the back of the card),
+- one real image from a trusted open-licence library (Wellcome Collection, NASA, Wikimedia Commons), credited
+  on the back of the card,
 - **one sentence** under the image: the single most important fact,
 - a deeper paragraph on the back, shown when the card is **double-tapped** (it flips).
 
@@ -41,9 +42,11 @@ npm run images       # download the files chosen in scripts/images.json
   `sts-feed-<module>`).
 - `src/pages/[lang]/index.astro`: module picker. `src/pages/[lang]/[module]/index.astro`: the feed.
 - `src/i18n/ui.ts`: UI strings in both languages. `src/styles/app.css`: all styles.
-- Images: `scripts/images.json` maps a card id to a Commons file title; `npm run images` saves 1080 px JPEGs to
-  `public/images/<module>/<id>.jpg` and credits (author, license, source) to `src/data/<module>-images.json`.
-  Look at every image before using it. A card without an image shows its emoji.
+- Images: `scripts/images.json` maps a card id to `wellcome:<iiif id>`, `nasa:<nasa_id>` or `File:<Commons title>`;
+  `npm run images` saves 1080 px JPEGs to `public/images/<module>/<id>.jpg` and credits (title, author, licence,
+  source page) to `src/data/<module>-images.json`. Look at every image before using it, and only use open licences.
+  A card without an image shows its emoji. Wikimedia rate-limits (HTTP 429) the cloud sessions' shared address,
+  so Wellcome (api./iiif.wellcomecollection.org) and NASA (images-api./images-assets.nasa.gov) are used there.
   Node's fetch needs `NODE_USE_ENV_PROXY=1 NODE_EXTRA_CA_CERTS=/root/.ccr/ca-bundle.crt` in cloud sessions.
 
 ## Writing cards

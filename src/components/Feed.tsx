@@ -7,6 +7,7 @@ export interface FeedImage {
   license: string;
   licenseUrl?: string;
   page: string;
+  source: string;
 }
 
 export interface FeedCard {
@@ -21,7 +22,6 @@ export interface FeedCard {
 interface Labels {
   flipHint: string;
   imageBy: string;
-  via: string;
   doneTitle: string;
   doneText: string;
   doneLink: string;
@@ -176,8 +176,7 @@ export default function Feed({ moduleId, cards, homeHref, labels }: Props) {
                       ) : (
                         c.img.license
                       )}
-                      {' · '}
-                      {labels.via}
+                      {!c.img.author.includes(c.img.source) && ` · ${c.img.source}`}
                     </div>
                   )}
                 </div>

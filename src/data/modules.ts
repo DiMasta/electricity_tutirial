@@ -24,7 +24,7 @@ export const modules: Module[] = [
       en: 'Lightning gods, shocking fish and magic amber: 2,500 years of clues.',
       bg: 'Богове на мълнията, риби, които удрят, и вълшебен кехлибар: 2500 години следи.',
     },
-    cover: 'amber',
+    cover: 'franklin',
     cards: prologueCards,
     bg: prologueBg,
   },

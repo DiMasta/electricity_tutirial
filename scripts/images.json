@@ -1,1 +1,20 @@
-{}
+{
+  "intro": "nasa:KSC-20190809-PH-NAS01_0002",
+  "lightning-gods": "wellcome:L0086164",
+  "torpedo": "wellcome:V0022082",
+  "st-elmo": "wellcome:V0025779",
+  "thales": "wellcome:V0005771",
+  "china": "wellcome:L0045144",
+  "gilbert": "wellcome:V0017876",
+  "browne": "wellcome:V0017779",
+  "guericke": "wellcome:V0002444",
+  "hauksbee": "wellcome:V0025404",
+  "gray": "wellcome:L0085837",
+  "leyden": "wellcome:V0025405",
+  "nollet": "wellcome:V0025579",
+  "franklin": "wellcome:L0002811",
+  "richmann": "wellcome:V0016137",
+  "galvani": "wellcome:V0016455",
+  "volta": "wellcome:V0016449ER",
+  "end": "nasa:GSFC_20171208_Archive_e001586"
+}

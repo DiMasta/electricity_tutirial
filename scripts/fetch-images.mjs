@@ -1,27 +1,29 @@
-// Downloads card images from Wikimedia Commons and records their credits.
+// Downloads card images from trusted open-licence libraries and records their credits.
 //
-//   node scripts/fetch-images.mjs                 download everything listed in scripts/images.json
-//   node scripts/fetch-images.mjs --find "query"  list candidate files for a search (to choose from)
+//   node scripts/fetch-images.mjs                download everything listed in scripts/images.json
+//   node scripts/fetch-images.mjs --find "query"  list Wikimedia Commons candidates for a search
 //   node scripts/fetch-images.mjs --find scripts/queries.json   the same for every card
 //
-// scripts/images.json maps a card id to a Commons file title, e.g. { "amber": "File:Amber.jpg" }.
+// scripts/images.json maps a card id to an image, in one of these forms:
+//   "File:Amber.jpg"         Wikimedia Commons file title
+//   "wellcome:V0002444"      Wellcome Collection image (the id in its iiif.wellcomecollection.org URL)
+//   "nasa:PIA01118"          NASA Image and Video Library id
 // Images are resized to 1080 px wide JPEGs in public/images/<module>/<id>.jpg, and credits
-// (author, license, source page) go to src/data/<module>-images.json.
+// (title, author, licence, source page) go to src/data/<module>-images.json.
+// In cloud sessions run with NODE_USE_ENV_PROXY=1 NODE_EXTRA_CA_CERTS=/root/.ccr/ca-bundle.crt.
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import sharp from 'sharp';
 
-const API = 'https://commons.wikimedia.org/w/api.php';
 const UA = 'EducationalCourseImageFetcher/1.0 (static educational site build script)';
 const MODULE = 'prologue';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-// Polite fetch: one request at a time, pause between requests, back off on 429/5xx.
+// Polite fetch: one request at a time, a pause between requests, back off on 429/5xx.
 async function get(url) {
-  for (let attempt = 0; attempt < 7; attempt++) {
-    await sleep(3000);
+  for (let attempt = 0; attempt < 5; attempt++) {
+    await sleep(800);
     const res = await fetch(url, { headers: { 'User-Agent': UA, 'Api-User-Agent': UA } });
     if (res.ok) return res;
     if (res.status !== 429 && res.status < 500) throw new Error(`${res.status} for ${url}`);
@@ -31,76 +33,138 @@ async function get(url) {
   }
   throw new Error(`gave up on ${url}`);
 }
-
-async function api(params) {
-  const url = `${API}?${new URLSearchParams({ format: 'json', formatversion: '2', ...params })}`;
-  return (await get(url)).json();
-}
+const getJson = async (url) => (await get(url)).json();
 
 const strip = (html = '') =>
-  html.replace(/<[^>]*>/g, '').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#039;/g, "'").replace(/\s+/g, ' ').trim();
+  html.replace(/<[^>]*>/g, '').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/\s+/g, ' ').trim();
 
-function credit(page) {
+// ---------- Sources: each returns { url, credit } ----------
+
+async function commons(title) {
+  const params = new URLSearchParams({
+    action: 'query', format: 'json', formatversion: '2', titles: title,
+    prop: 'imageinfo', iiprop: 'url|extmetadata', iiurlwidth: '1080',
+  });
+  const page = (await getJson(`https://commons.wikimedia.org/w/api.php?${params}`)).query.pages[0];
+  if (!page?.imageinfo) throw new Error('not found');
   const ii = page.imageinfo[0];
   const m = ii.extmetadata ?? {};
   return {
-    title: strip(m.ObjectName?.value) || page.title.replace(/^File:/, '').replace(/\.\w+$/, ''),
-    author: strip(m.Artist?.value) || 'Unknown',
-    license: strip(m.LicenseShortName?.value) || 'See source',
-    licenseUrl: m.LicenseUrl?.value,
-    page: ii.descriptionurl,
+    url: ii.thumburl || ii.url,
+    credit: {
+      title: strip(m.ObjectName?.value) || title.replace(/^File:/, '').replace(/\.\w+$/, ''),
+      author: strip(m.Artist?.value) || 'Unknown',
+      license: strip(m.LicenseShortName?.value) || 'See source',
+      licenseUrl: m.LicenseUrl?.value,
+      page: ii.descriptionurl,
+      source: 'Wikimedia Commons',
+    },
   };
 }
 
-const infoParams = { prop: 'imageinfo', iiprop: 'url|size|extmetadata|mime', iiurlwidth: '1080' };
+const WELLCOME_LICENSES = { pdm: 'Public domain', 'cc-by': 'CC BY 4.0', 'cc-0': 'CC0' };
 
-async function find(q) {
-  const data = await api({ action: 'query', generator: 'search', gsrnamespace: '6', gsrsearch: q, gsrlimit: '12', ...infoParams });
-  const pages = (data.query?.pages ?? []).sort((a, b) => a.index - b.index);
-  for (const p of pages) {
-    const ii = p.imageinfo?.[0];
-    if (!ii || !/image\/(jpeg|png|webp|tiff|gif)/.test(ii.mime)) continue;
-    const c = credit(p);
-    const desc = strip(ii.extmetadata?.ImageDescription?.value).slice(0, 160);
-    console.log(`${p.title}\n   ${ii.width}x${ii.height} · ${c.license} · ${c.author.slice(0, 60)}\n   ${desc}`);
-  }
+async function wellcome(iiifId) {
+  const d = await getJson(`https://api.wellcomecollection.org/catalogue/v2/images?query=${encodeURIComponent(iiifId)}&include=source.contributors`);
+  const r = d.results.find((x) => x.locations[0].url.includes(`/image/${iiifId}/`));
+  if (!r) throw new Error('not found');
+  const lic = r.locations[0].license ?? {};
+  if (!WELLCOME_LICENSES[lic.id]) throw new Error(`licence ${lic.id} is not open`);
+  const who = r.source.contributors?.find((c) => c.primary)?.agent?.label?.replace(/[,.]?\s*\d{4}-\d{4}\.?$/, '').replace(/\.$/, '');
+  return {
+    url: `https://iiif.wellcomecollection.org/image/${iiifId}/full/!1080,1600/0/default.jpg`,
+    credit: {
+      title: r.source.title,
+      author: who ? `${who} · Wellcome Collection` : 'Wellcome Collection',
+      license: WELLCOME_LICENSES[lic.id],
+      licenseUrl: lic.url,
+      page: `https://wellcomecollection.org/works/${r.source.id}`,
+      source: 'Wellcome Collection',
+    },
+  };
 }
 
+async function nasa(id) {
+  const d = (await getJson(`https://images-api.nasa.gov/search?nasa_id=${encodeURIComponent(id)}`)).collection.items[0]?.data[0];
+  if (!d) throw new Error('not found');
+  const files = (await getJson(`https://images-api.nasa.gov/asset/${encodeURIComponent(id)}`)).collection.items.map((i) => i.href);
+  const pick = files.find((f) => /~large\.jpg$/.test(f)) || files.find((f) => /~orig\.(jpe?g|png)$/i.test(f)) || files.find((f) => /~medium\.jpg$/.test(f));
+  if (!pick) throw new Error('no image file');
+  return {
+    url: pick.replace(/^http:/, 'https:').replace(/ /g, '%20'),
+    credit: {
+      title: d.title,
+      author: d.photographer || d.secondary_creator || `NASA${d.center ? ' / ' + d.center : ''}`,
+      license: 'Public domain (NASA)',
+      licenseUrl: 'https://www.nasa.gov/nasa-brand-center/images-and-media/',
+      page: `https://images.nasa.gov/details/${encodeURIComponent(id)}`,
+      source: 'NASA',
+    },
+  };
+}
+
+function resolve(ref) {
+  if (ref.startsWith('File:')) return commons(ref);
+  if (ref.startsWith('wellcome:')) return wellcome(ref.slice(9));
+  if (ref.startsWith('nasa:')) return nasa(ref.slice(5));
+  throw new Error(`unknown image reference "${ref}"`);
+}
+
+// ---------- --find: Commons search ----------
+
 if (process.argv[2] === '--find') {
-  // --find "query" or --find queries.json ({ "id": "query", ... })
   const arg = process.argv.slice(3).join(' ');
   const queries = arg.endsWith('.json') ? JSON.parse(await fs.readFile(arg, 'utf8')) : { search: arg };
   for (const [id, q] of Object.entries(queries)) {
     console.log(`=== ${id}: ${q}`);
-    await find(q);
+    const params = new URLSearchParams({
+      action: 'query', format: 'json', formatversion: '2', generator: 'search', gsrnamespace: '6',
+      gsrsearch: q, gsrlimit: '12', prop: 'imageinfo', iiprop: 'size|extmetadata|mime',
+    });
+    const pages = ((await getJson(`https://commons.wikimedia.org/w/api.php?${params}`)).query?.pages ?? []).sort((a, b) => a.index - b.index);
+    for (const p of pages) {
+      const ii = p.imageinfo?.[0];
+      if (!ii || !/image\/(jpeg|png|webp|tiff)/.test(ii.mime)) continue;
+      const m = ii.extmetadata ?? {};
+      console.log(`File:${p.title.replace(/^File:/, '')}\n   ${ii.width}x${ii.height} · ${strip(m.LicenseShortName?.value)} · ${strip(m.Artist?.value).slice(0, 60)}\n   ${strip(m.ImageDescription?.value).slice(0, 160)}`);
+    }
   }
   process.exit(0);
 }
 
+// ---------- Download ----------
+
 const manifest = JSON.parse(await fs.readFile(path.join(root, 'scripts/images.json'), 'utf8').catch(() => '{}'));
-if (!Object.keys(manifest).length) {
-  console.log('scripts/images.json is empty: nothing to download.');
-  process.exit(0);
-}
 const outDir = path.join(root, 'public/images', MODULE);
-await fs.mkdir(outDir, { recursive: true });
 const creditsFile = path.join(root, `src/data/${MODULE}-images.json`);
-const credits = JSON.parse(await fs.readFile(creditsFile, 'utf8').catch(() => '{}'));
-for (const [id, title] of Object.entries(manifest)) {
-  if (credits[id]?.file === title) continue; // already downloaded
-  const data = await api({ action: 'query', titles: title, ...infoParams });
-  const page = data.query.pages[0];
-  if (!page?.imageinfo) {
-    console.error(`✗ ${id}: ${title} not found`);
+await fs.mkdir(outDir, { recursive: true });
+const old = JSON.parse(await fs.readFile(creditsFile, 'utf8').catch(() => '{}'));
+const credits = {};
+for (const [id, ref] of Object.entries(manifest)) {
+  const file = `${id}.jpg`;
+  const exists = await fs.access(path.join(outDir, file)).then(() => true, () => false);
+  if (exists && old[id]?.ref === ref) {
+    credits[id] = old[id];
     continue;
   }
-  const ii = page.imageinfo[0];
-  const res = await get(ii.thumburl || ii.url);
-  const buf = Buffer.from(await res.arrayBuffer());
-  const file = `${id}.jpg`;
-  await sharp(buf).flatten({ background: '#ffffff' }).resize({ width: 1080, withoutEnlargement: true }).jpeg({ quality: 80, mozjpeg: true }).toFile(path.join(outDir, file));
-  credits[id] = { src: `images/${MODULE}/${file}`, file: title, ...credit(page) };
-  console.log(`✓ ${id}: ${title}`);
+  try {
+    const { url, credit } = await resolve(ref);
+    const buf = Buffer.from(await (await get(url)).arrayBuffer());
+    await sharp(buf)
+      .flatten({ background: '#ffffff' })
+      .resize({ width: 1080, height: 1600, fit: 'inside', withoutEnlargement: true })
+      .jpeg({ quality: 78, mozjpeg: true })
+      .toFile(path.join(outDir, file));
+    credits[id] = { src: `images/${MODULE}/${file}`, ref, ...credit };
+    console.log(`✓ ${id}: ${ref}`);
+  } catch (e) {
+    console.error(`✗ ${id}: ${ref}: ${e.message}`);
+    if (old[id]) credits[id] = old[id];
+  }
+}
+// Remove images no longer listed.
+for (const f of await fs.readdir(outDir)) {
+  if (!credits[f.replace(/\.jpg$/, '')]) await fs.unlink(path.join(outDir, f));
 }
 await fs.writeFile(creditsFile, JSON.stringify(credits, null, 2) + '\n');
-console.log(`Saved ${Object.keys(credits).length} credits.`);
+console.log(`Saved ${Object.keys(credits).length} images.`);
