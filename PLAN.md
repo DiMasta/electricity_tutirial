@@ -1,5 +1,13 @@
 # Sparks to Silicon: project plan
 
+> **Direction change, 2026-12-25.** The course is now a social-media-style feed of image cards (one image,
+> one sentence, double-tap to flip for a deeper paragraph), chosen from a module picker. Phase 1 starts over
+> with a **Prologue: how we discovered electricity** (27 cards, EN + BG). The modules below remain the content
+> roadmap, but each will be told as cards. The old text lessons are in git history (commit 4373625).
+>
+> Status: Prologue cards, feed, picker and both languages are done. Images are still to come: Wikimedia
+> Commons rate-limited the cloud session, so cards show emoji placeholders until `npm run images` runs.
+
 ## Goal
 
 A website that answers, as concretely as possible:

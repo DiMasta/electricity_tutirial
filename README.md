@@ -5,11 +5,10 @@ and how it powers a computer you can build on a breadboard (the Ben Eater 8-bit 
 
 **Read it here:** https://dimasta.github.io/electricity_tutirial/ · English and Bulgarian (Български)
 
-- Interactive diagrams: build atoms, move charges in an electric field, look inside conductors, play with Ohm's law
-- A history timeline from rubbed amber to the microprocessor
-- A quiz with explanations at the end of every lesson, and progress saved in your browser
-- An "Ask a question" tutor on every page (uses your own Anthropic API key, kept only in your browser)
-- Notes for building the Ben Eater computer and for teaching it to kids
+Learn it the way you scroll social media: one full-screen image, one key fact underneath, and a swipe to the next.
+Double-tap any card to flip it for the deeper story. Start with the **Prologue: how we discovered electricity**.
+
+Images come from [Wikimedia Commons](https://commons.wikimedia.org/) and are credited on the back of each card.
 
 See [PLAN.md](PLAN.md) for the full curriculum and status.
 
@@ -19,5 +18,7 @@ See [PLAN.md](PLAN.md) for the full curriculum and status.
 npm install
 npm run dev
 ```
+
+To download the card images: `npm run images` (files chosen in `scripts/images.json`).
 
 Then open http://localhost:4321/electricity_tutirial/

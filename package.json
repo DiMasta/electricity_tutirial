@@ -6,7 +6,9 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "check": "astro check"
+    "check": "astro check",
+    "images": "node scripts/fetch-images.mjs",
+    "images:find": "node scripts/fetch-images.mjs --find scripts/queries.json"
   },
   "repository": {
     "type": "git",
@@ -19,12 +21,8 @@
   },
   "homepage": "https://github.com/DiMasta/electricity_tutirial#readme",
   "dependencies": {
-    "@anthropic-ai/sdk": "^1.18.0",
-    "@astrojs/mdx": "^8.1.6",
     "@astrojs/preact": "^6.1.6",
     "astro": "^7.4.14",
-    "dompurify": "^3.5.1",
-    "marked": "^18.4.1",
     "preact": "^11.3.0"
   },
   "private": true,

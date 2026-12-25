@@ -1,0 +1,116 @@
+/* Sparks to Silicon: app shell (module picker + card feed). Dark, social-media style. */
+:root {
+  --bg: #07080c;
+  --surface: #12141c;
+  --surface-2: #1b1e29;
+  --text: #f3f1ea;
+  --text-soft: #a6abb8;
+  --border: #262a37;
+  --spark: #f5b301;
+  --accent: #6f93ff;
+  --font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); -webkit-text-size-adjust: 100%; }
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+
+/* ---------- Module picker ---------- */
+.top { display: flex; align-items: center; gap: 1rem; padding: 1rem 1.25rem; max-width: 960px; margin: 0 auto; }
+.brand { display: flex; align-items: center; gap: 0.55rem; font-weight: 800; font-size: 1.15rem; text-decoration: none; }
+.lang { margin-left: auto; display: flex; border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
+.lang a { padding: 0.3rem 0.8rem; font-size: 0.85rem; font-weight: 700; text-decoration: none; color: var(--text-soft); }
+.lang a.on { background: var(--spark); color: #111; }
+.picker { max-width: 960px; margin: 0 auto; padding: 1rem 1.25rem 4rem; }
+.picker h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); margin: 1rem 0 0.3rem; letter-spacing: -0.01em; }
+.picker .lead { color: var(--text-soft); margin: 0 0 2rem; font-size: 1.05rem; }
+.modules { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.25rem; }
+.module {
+  position: relative; display: block; text-decoration: none; border-radius: 20px; overflow: hidden;
+  background: var(--surface); border: 1px solid var(--border); aspect-ratio: 4 / 5;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.module:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5); }
+.module img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.module .shade { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.45) 45%, rgba(0,0,0,0) 70%); }
+.module .info { position: absolute; left: 0; right: 0; bottom: 0; padding: 1.25rem; display: flex; flex-direction: column; gap: 0.35rem; }
+.module .kicker { font-size: 0.75rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--spark); }
+.module h2 { margin: 0; font-size: 1.5rem; line-height: 1.2; }
+.module p { margin: 0; color: #d6d8df; font-size: 0.95rem; }
+.module .meta { display: flex; align-items: center; justify-content: space-between; margin-top: 0.6rem; font-size: 0.85rem; color: var(--text-soft); }
+.module .go { background: var(--spark); color: #111; font-weight: 800; padding: 0.45rem 1rem; border-radius: 999px; }
+.module .bar { height: 4px; background: rgba(255,255,255,0.18); border-radius: 2px; overflow: hidden; margin-top: 0.5rem; }
+.module .bar span { display: block; height: 100%; width: 0; background: var(--spark); }
+.soon { margin-top: 2rem; color: var(--text-soft); font-size: 0.95rem; text-align: center; }
+
+/* ---------- Feed ---------- */
+.feed-page, .feed-page body { height: 100%; overflow: hidden; }
+.feed {
+  height: 100svh; overflow-y: auto; scroll-snap-type: y mandatory; overscroll-behavior: contain;
+  scrollbar-width: none; outline: none;
+}
+.feed::-webkit-scrollbar { display: none; }
+.slot { height: 100svh; scroll-snap-align: start; scroll-snap-stop: always; display: flex; justify-content: center; align-items: center; padding: 0; }
+.card {
+  position: relative; width: 100%; height: 100%; max-width: 520px; perspective: 1600px;
+  touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; cursor: pointer;
+}
+@media (min-width: 600px) {
+  .slot { padding: 14px 0; }
+  .card { border-radius: 22px; }
+}
+.card-inner { position: absolute; inset: 0; transition: transform 0.65s cubic-bezier(0.2, 0.8, 0.2, 1); transform-style: preserve-3d; }
+.card.flipped .card-inner { transform: rotateY(180deg); }
+.face {
+  position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  display: flex; flex-direction: column; overflow: hidden; background: var(--surface);
+}
+@media (min-width: 600px) { .face { border-radius: 22px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6); } }
+.face.back { transform: rotateY(180deg); }
+
+/* Front: image on top, one sentence below */
+.media { position: relative; flex: 1; min-height: 0; overflow: hidden; background: #000; }
+.media .blur { position: absolute; inset: -40px; width: calc(100% + 80px); height: calc(100% + 80px); object-fit: cover; filter: blur(28px) brightness(0.55) saturate(1.2); transform: scale(1.1); }
+.media .photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.media .placeholder { position: absolute; inset: 0; display: grid; place-items: center; font-size: 5rem; background: radial-gradient(circle at 50% 40%, #2a3050, #090b12); }
+.caption { padding: 1.1rem 1.4rem 1.7rem; background: linear-gradient(to bottom, rgba(18,20,28,0.9), var(--surface)); }
+.year { display: inline-block; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--spark); margin-bottom: 0.4rem; }
+.sentence { margin: 0; font-size: clamp(1.15rem, 4.4vw, 1.4rem); line-height: 1.38; font-weight: 650; }
+
+/* Back: deeper paragraph */
+.back .back-bg { position: absolute; inset: -40px; width: calc(100% + 80px); height: calc(100% + 80px); object-fit: cover; filter: blur(30px) brightness(0.28) saturate(1.1); }
+.back .back-content { position: relative; flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 2rem 1.6rem 1.2rem; overflow-y: auto; }
+.back .back-sentence { font-size: 1rem; font-weight: 700; color: var(--spark); margin: 0 0 1rem; line-height: 1.4; }
+.back .paragraph { margin: 0; font-size: clamp(1.05rem, 4vw, 1.2rem); line-height: 1.62; }
+.back .credit { position: relative; padding: 0.8rem 1.6rem 1.2rem; font-size: 0.72rem; line-height: 1.4; color: var(--text-soft); }
+.back .credit a { color: var(--text-soft); }
+
+/* Progress and hints */
+.progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 10; background: rgba(255,255,255,0.08); }
+.progress span { display: block; height: 100%; background: var(--spark); transition: width 0.3s; }
+.hint {
+  position: absolute; left: 50%; transform: translateX(-50%); z-index: 3; pointer-events: none;
+  background: rgba(0, 0, 0, 0.62); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  padding: 0.5rem 0.95rem; border-radius: 999px; font-size: 0.88rem; font-weight: 600; white-space: nowrap;
+  animation: hint-in 0.6s 0.8s both;
+}
+.hint.flip { top: 1.2rem; }
+.hint.swipe { bottom: calc(100% - 100% + 0.6rem); top: auto; display: none; }
+.swipe-cue { position: absolute; left: 50%; bottom: 0.4rem; transform: translateX(-50%); z-index: 3; pointer-events: none; font-size: 1.4rem; color: rgba(255,255,255,0.7); animation: bob 1.6s ease-in-out infinite; }
+@keyframes hint-in { from { opacity: 0; transform: translate(-50%, -6px); } to { opacity: 1; transform: translate(-50%, 0); } }
+@keyframes bob { 0%, 100% { transform: translate(-50%, 0); opacity: 0.5; } 50% { transform: translate(-50%, -8px); opacity: 1; } }
+.tap-burst { position: absolute; z-index: 4; width: 70px; height: 70px; margin: -35px 0 0 -35px; border-radius: 50%; border: 3px solid var(--spark); pointer-events: none; animation: burst 0.5s ease-out forwards; }
+@keyframes burst { from { transform: scale(0.3); opacity: 1; } to { transform: scale(1.6); opacity: 0; } }
+
+/* Final card */
+.done { width: 100%; max-width: 520px; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 1rem; padding: 2rem; }
+.done .big { font-size: 4rem; }
+.done h2 { margin: 0; font-size: 1.8rem; }
+.done p { margin: 0; color: var(--text-soft); }
+.done a { margin-top: 1rem; background: var(--spark); color: #111; text-decoration: none; font-weight: 800; padding: 0.7rem 1.4rem; border-radius: 999px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .card-inner { transition: none; }
+  .swipe-cue { animation: none; }
+}

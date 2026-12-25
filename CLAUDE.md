@@ -8,39 +8,46 @@ The owner is building the Ben Eater computer and teaches kids to build it.
 - Work directly on `main`.
 - Plan and status: `PLAN.md`. Questions asked in Claude Code sessions: `QUESTIONS.md`.
 
+## Format (since 2026-12-25)
+
+The course is a **social-media-style card feed**, not text lessons. A home page lists modules; each module is a
+vertical, full-screen, snap-scrolling feed. Every card has:
+- one real image (from Wikimedia Commons, credited on the back of the card),
+- **one sentence** under the image: the single most important fact,
+- a deeper paragraph on the back, shown when the card is **double-tapped** (it flips).
+
+No other controls for now: no buttons, quizzes or panels. Keep sentences short and vivid; keep the back to one
+paragraph. Facts must be checked. Only the Prologue module exists so far. The old text-lesson version (Module 1,
+widgets, quizzes, glossary, timeline, Ask panel) is in git history at commit 4373625 if it is needed again.
+
 ## Stack
 
-Astro 7 + MDX + Preact islands, static output, base path `/electricity_tutirial`.
+Astro 7 + Preact islands, static output, base path `/electricity_tutirial`.
 
 ```
-npm run dev      # local dev server
-npm run build    # static build into dist/
-npx astro check  # type-check
+npm run dev          # local dev server
+npm run build        # static build into dist/
+npx astro check      # type-check
+npm run images:find  # list Commons candidates for each card (scripts/queries.json)
+npm run images       # download the files chosen in scripts/images.json
 ```
 
 ## Layout
 
-- `src/data/curriculum.ts`: modules and lesson order (single source of truth for navigation). A module with
-  `lessons: []` shows as "Coming soon".
-- `src/content/lessons/<lang>/<module>/<lesson>.mdx`: lesson text. `en` is the original; `bg` is the
-  translation with the same file name. A missing `bg` file falls back to English with a notice.
-- `src/data/glossary.ts`, `src/data/timeline.ts`: bilingual data ({ en, bg }).
-- `src/i18n/ui.ts`: all UI strings in both languages.
-- `src/components/mdx/`: components available in every MDX file without imports:
-  `<Term id="...">`, `<Callout type="history|kid|teacher|misconception|build|warning|key|try" title?>`,
-  `<Widget name="..." />`, `<Quiz id="..." questions={[...]} />`.
-- `src/components/interactive/`: Preact widgets. Register new ones in `src/components/mdx/Widget.astro`.
-  Each takes a `lang` prop and keeps its own small `{ en, bg }` string table.
-- `src/components/AskPanel.tsx`: the "Ask a question" tutor. Calls the Claude API from the browser with
-  the learner's own key (localStorage). It sends the current page text as context.
+- `src/data/modules.ts`: the modules on the picker page, and `cardsFor(module, lang)`.
+- `src/data/prologue.ts`: Prologue cards in English (`id`, `emoji`, `year?`, `front`, `back`).
+  `src/data/prologue.bg.ts`: Bulgarian text under the same ids.
+- `src/components/Feed.tsx`: the feed (scroll snapping, double-tap flip, progress saved in localStorage
+  `sts-feed-<module>`).
+- `src/pages/[lang]/index.astro`: module picker. `src/pages/[lang]/[module]/index.astro`: the feed.
+- `src/i18n/ui.ts`: UI strings in both languages. `src/styles/app.css`: all styles.
+- Images: `scripts/images.json` maps a card id to a Commons file title; `npm run images` saves 1080 px JPEGs to
+  `public/images/<module>/<id>.jpg` and credits (author, license, source) to `src/data/<module>-images.json`.
+  Look at every image before using it. A card without an image shows its emoji.
+  Node's fetch needs `NODE_USE_ENV_PROXY=1 NODE_EXTRA_CA_CERTS=/root/.ccr/ca-bundle.crt` in cloud sessions.
 
-## Writing lessons
+## Writing cards
 
-- Intuition first, then numbers. Every lesson has: a `history` callout, a `kid` explanation, `teacher` notes,
-  a `build` note tying it to the Ben Eater computer, at least one interactive widget where it helps, a summary,
-  and a quiz (5–8 questions, each with an explanation).
-- Check every number and historical claim. Note real-world simplifications in a `misconception` callout.
-- Quiz answers are 0-based option indices. Numeric questions: `{ type: 'number', answer, unit, tolerance? }`.
-- After writing an English lesson, write the Bulgarian version (natural Bulgarian, correct technical terms:
-  напрежение, ток, съпротивление, макетна платка, маса, кондензатор…; decimal comma; „кавички“).
-- Add new technical terms to the glossary and new historical events to the timeline (with `lesson` links).
+- Bulgarian: natural Bulgarian, correct technical terms (напрежение, ток, съпротивление, макетна платка,
+  кондензатор…), decimal comma, „кавички“.
+- The owner is building the Ben Eater 8-bit computer and teaches kids to build it: later modules should lead there.

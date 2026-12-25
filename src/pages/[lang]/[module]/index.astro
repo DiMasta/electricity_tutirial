@@ -1,0 +1,24 @@
+---
+import AppLayout from '../../../layouts/AppLayout.astro';
+import Feed from '../../../components/Feed';
+import { langs, t, type Lang } from '../../../i18n/ui';
+import { href } from '../../../i18n/paths';
+import { modules, cardsFor } from '../../../data/modules';
+
+export function getStaticPaths() {
+  return langs.flatMap((lang) => modules.map((m) => ({ params: { lang, module: m.id }, props: { m } })));
+}
+const lang = Astro.params.lang as Lang;
+const { m } = Astro.props;
+const labels = {
+  flipHint: t(lang, 'feed.flipHint'),
+  imageBy: t(lang, 'feed.imageBy'),
+  via: t(lang, 'feed.via'),
+  doneTitle: t(lang, 'feed.doneTitle'),
+  doneText: t(lang, 'feed.doneText'),
+  doneLink: t(lang, 'feed.doneLink'),
+};
+---
+<AppLayout lang={lang} title={`${m.title[lang]} · ${t(lang, 'site.title')}`} description={m.blurb[lang]} htmlClass="feed-page">
+  <Feed client:load moduleId={m.id} cards={cardsFor(m, lang)} homeHref={href(lang)} labels={labels} />
+</AppLayout>
