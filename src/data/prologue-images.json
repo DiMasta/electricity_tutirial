@@ -73,16 +73,6 @@
     "page": "https://wellcomecollection.org/works/g42jabzj",
     "source": "Wellcome Collection"
   },
-  "how-it-works": {
-    "src": "images/prologue/how-it-works.jpg",
-    "ref": "search:balloon hair static",
-    "wanted": "[\"search:static electricity balloon\",\"search:balloon hair static\",\"search:triboelectric effect\"]",
-    "title": "Balloons - Accidents & Wrecks - Balloon Explosion. Kite Balloon inflated with hydrogen gas ignited by static caused by soldiers hair brushing against balloon . A special non-inflammable \"Helium\" gas now being tried by the Government elimates the possibility of such an occurance",
-    "author": "Unknown authorUnknown author or not provided",
-    "license": "Public domain",
-    "page": "https://commons.wikimedia.org/wiki/File:Balloons_-_Accidents_%26_Wrecks_-_Balloon_Explosion._Kite_Balloon_inflated_with_hydrogen_gas_ignited_by_static_caused_by_soldiers_hair_brushing_against_balloon_._A_special_non-inflammable_%22Helium%22_gas_now_being_tri(...)_-_NARA_-_20807632.jpg",
-    "source": "Wikimedia Commons"
-  },
   "lodestone": {
     "src": "images/prologue/lodestone.jpg",
     "ref": "File:Lodestone attracting nails.png",

@@ -5,9 +5,8 @@
 > with a **Prologue: how we discovered electricity** (27 cards, EN + BG). The modules below remain the content
 > roadmap, but each will be told as cards. The old text lessons are in git history (commit 4373625).
 >
-> Status: Prologue cards, feed, picker and both languages are done. 18 of 27 cards have images (Wellcome
-> Collection and NASA). Still missing, showing emoji: Nile catfish, amber, how rubbing works, lodestone, the
-> 2,000-year gap, Baghdad battery, versorium, du Fay, Coulomb. Candidates: Wikimedia Commons when it is reachable.
+> Status: Prologue cards, feed, picker and both languages are done. 26 of 27 cards have images (Wellcome
+> Collection, NASA, Wikimedia Commons). Still missing: "how rubbing works" (a balloon-and-hair photo is wanted).
 
 ## Goal
 
