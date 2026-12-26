@@ -33,7 +33,7 @@
   "torpedo": {
     "src": "images/prologue/torpedo.jpg",
     "ref": "wellcome:V0022082",
-    "wanted": "[\"search:Torpedo marmorata\",\"wellcome:V0022082\"]",
+    "wanted": "[\"search:Torpedo torpedo\",\"search:torpedo ray\",\"wellcome:V0022082\"]",
     "title": "Various cross-sections of a cramp-fish and its parts. Etching.",
     "author": "Wellcome Collection",
     "license": "Public domain",
@@ -44,7 +44,7 @@
   "st-elmo": {
     "src": "images/prologue/st-elmo.jpg",
     "ref": "wellcome:V0025779",
-    "wanted": "[\"File:St. Elmo's fire on mast of ship at sea.jpg\",\"search:St. Elmo's fire ship mast\",\"wellcome:V0025779\"]",
+    "wanted": "[\"search:St. Elmo's fire\",\"search:Saint Elmo's fire ship\",\"wellcome:V0025779\"]",
     "title": "A storm of thunder and lightning, rain, wind and floods threaten an ancient town on the sea-coast; representing conflict. Engraving by S. à Bolswert after Sir P.P. Rubens.",
     "author": "Peter Paul Rubens · Wellcome Collection",
     "license": "Public domain",
@@ -75,7 +75,7 @@
   "china": {
     "src": "images/prologue/china.jpg",
     "ref": "wellcome:L0045144",
-    "wanted": "[\"search:south-pointing spoon Han dynasty compass\",\"wellcome:L0045144\"]",
+    "wanted": "[\"search:south pointing spoon\",\"search:sinan compass\",\"wellcome:L0045144\"]",
     "title": "Feng shui geometric compass",
     "author": "Wellcome Collection",
     "license": "CC BY 4.0",
@@ -92,6 +92,16 @@
     "licenseUrl": "https://creativecommons.org/share-your-work/public-domain/pdm/",
     "page": "https://wellcomecollection.org/works/e8u384vd",
     "source": "Wellcome Collection"
+  },
+  "versorium": {
+    "src": "images/prologue/versorium.jpg",
+    "ref": "search:De Magnete 1600",
+    "wanted": "[\"search:versorium\",\"search:De Magnete Gilbert\",\"search:De Magnete 1600\"]",
+    "title": "De Magnete Title Page 1628 edition",
+    "author": "Unknown authorUnknown author",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:De_Magnete_Title_Page_1628_edition.jpg",
+    "source": "Wikimedia Commons"
   },
   "browne": {
     "src": "images/prologue/browne.jpg",
