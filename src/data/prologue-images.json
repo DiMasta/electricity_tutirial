@@ -52,6 +52,17 @@
     "page": "https://wellcomecollection.org/works/nty2ztbx",
     "source": "Wellcome Collection"
   },
+  "amber": {
+    "src": "images/prologue/amber.jpg",
+    "ref": "search:amber inclusion",
+    "wanted": "[\"search:amber inclusion\",\"search:Baltic amber\",\"search:amber fossil resin\"]",
+    "title": "An Ant in Colombian amber",
+    "author": "Brocken Inaglory",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:An_Ant_in_Colombian_amber.jpg",
+    "source": "Wikimedia Commons"
+  },
   "thales": {
     "src": "images/prologue/thales.jpg",
     "ref": "wellcome:V0005771",
@@ -82,6 +93,17 @@
     "licenseUrl": "http://creativecommons.org/licenses/by/4.0/",
     "page": "https://wellcomecollection.org/works/pua5r5gp",
     "source": "Wellcome Collection"
+  },
+  "baghdad": {
+    "src": "images/prologue/baghdad.jpg",
+    "ref": "search:Parthian battery",
+    "wanted": "[\"search:Baghdad battery\",\"search:Parthian battery\",\"search:Khujut Rabu\"]",
+    "title": "PartherJar InnerSystem",
+    "author": "Tympanus",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:PartherJar_InnerSystem.jpg",
+    "source": "Wikimedia Commons"
   },
   "gilbert": {
     "src": "images/prologue/gilbert.jpg",
@@ -142,6 +164,16 @@
     "licenseUrl": "https://creativecommons.org/share-your-work/public-domain/pdm/",
     "page": "https://wellcomecollection.org/works/c3gu8hfz",
     "source": "Wellcome Collection"
+  },
+  "dufay": {
+    "src": "images/prologue/dufay.jpg",
+    "ref": "search:Du Fay portrait",
+    "wanted": "[\"search:Charles du Fay\",\"search:Cisternay du Fay\",\"search:Du Fay portrait\"]",
+    "title": "French: Portrait de Léontine Fay, épouse Volnys (1811-1876), actrice. title QS:P1476,fr:\"Portrait de Léontine Fay, épouse Volnys (1811-1876), actrice. \"label QS:Lfr,\"Portrait de Léontine Fay, épouse Volnys (1811-1876), actrice. \"",
+    "author": "anonymous",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Anonymous_-_Portrait_de_L%C3%A9ontine_Fay,_%C3%A9pouse_Volnys_(1811-1876),_actrice._-_P770_-_Mus%C3%A9e_Carnavalet.jpg",
+    "source": "Wikimedia Commons"
   },
   "leyden": {
     "src": "images/prologue/leyden.jpg",

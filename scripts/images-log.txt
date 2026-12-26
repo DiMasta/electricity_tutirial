@@ -1,0 +1,26 @@
+Run at 2026-12-26T13:32:22.669Z
+… amber
+✓ amber: search:amber inclusion  (File:An_Ant_in_Colombian_amber.jpg)
+… how-it-works
+  how-it-works: search:static electricity balloon: no usable result among 0 (rate-limit retries so far: 0), trying the next option
+  how-it-works: search:balloon hair static: no usable result among 0 (rate-limit retries so far: 0), trying the next option
+  how-it-works: search:triboelectric effect: no usable result among 0 (rate-limit retries so far: 0), trying the next option
+✗ how-it-works: no option worked
+… stuck
+  stuck: search:medieval scriptorium: no usable result among 0 (rate-limit retries so far: 0), trying the next option
+  stuck: search:monk scribe manuscript: no usable result among 0 (rate-limit retries so far: 0), trying the next option
+  stuck: search:medieval scribe: no usable result among 0 (rate-limit retries so far: 0), trying the next option
+✗ stuck: no option worked
+… baghdad
+  baghdad: search:Baghdad battery: no usable result among 0 (rate-limit retries so far: 0), trying the next option
+✓ baghdad: search:Parthian battery  (File:PartherJar_InnerSystem.jpg)
+… versorium
+  versorium: search:versorium: no usable result among 0 (rate-limit retries so far: 0), trying the next option
+  versorium: search:Gilbert versorium electroscope: no usable result among 0 (rate-limit retries so far: 1), trying the next option
+  versorium: search:De Magnete 1600: no usable result among 0 (rate-limit retries so far: 1), trying the next option
+✗ versorium: no option worked
+… dufay
+  dufay: search:Charles du Fay: no usable result among 0 (rate-limit retries so far: 1), trying the next option
+  dufay: search:Cisternay du Fay: no usable result among 0 (rate-limit retries so far: 1), trying the next option
+✓ dufay: search:Du Fay portrait  (File:Anonymous_-_Portrait_de_L%C3%A9ontine_Fay,_%C3%A9pouse_Volnys_(1811-1876),_actrice._-_P770_-_Mus%C3%A9e_Carnavalet.jpg)
+Saved 25 images.
