@@ -5,8 +5,8 @@
 > with a **Prologue: how we discovered electricity** (27 cards, EN + BG). The modules below remain the content
 > roadmap, but each will be told as cards. The old text lessons are in git history (commit 4373625).
 >
-> Status: Prologue cards, feed, picker and both languages are done. 26 of 27 cards have images (Wellcome
-> Collection, NASA, Wikimedia Commons). Still missing: "how rubbing works" (a balloon-and-hair photo is wanted).
+> Status: The Prologue is complete: 27 cards in English and Bulgarian, each with a checked, credited image
+> (Wellcome Collection, NASA, Wikimedia Commons).
 
 ## Goal
 
