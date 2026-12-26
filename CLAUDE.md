@@ -20,7 +20,8 @@ vertical, full-screen, snap-scrolling feed. Every card has:
 A bar at the top of every feed and quiz has: back to the modules, jump between cards and quiz, and the EN/BG switch
 (changes language in place: same card, still flipped, same quiz question). Every module ends with a **random quiz**,
 also reachable from the bar and the picker. No other controls. Keep sentences short and vivid; keep the back to one
-paragraph. Facts must be checked. Modules so far: Prologue (photos) and Module 2, Electrons on the move (diagrams). The old text-lesson version (Module 1,
+paragraph. Facts must be checked. Modules so far: Prologue (photos), Module 2, Electrons on the move,
+and Module 3, The copper wire (both diagrams). Next: the resistor, opened with a light bulb. The old text-lesson version (Module 1,
 widgets, quizzes, glossary, timeline, Ask panel) is in git history at commit 4373625 if it is needed again.
 
 ## Stack
@@ -40,11 +41,15 @@ npm run images       # download the files chosen in scripts/images.json
 - `src/data/modules.ts`: the modules on the picker page, and `cardsFor(module, lang)`.
 - `src/data/prologue.ts`: Prologue cards in English (`id`, `emoji`, `year?`, `front`, `back`).
   `src/data/prologue.bg.ts`: Bulgarian text under the same ids.
-- `src/data/electrons.ts` / `electrons.bg.ts`: Module 2 cards. `drawn: true` in `modules.ts` makes a module use diagrams.
+- `src/data/electrons.ts` / `electrons.bg.ts`: Module 2 cards. `src/data/wire.ts` / `wire.bg.ts`: Module 3 cards.
+  `drawn: true` in `modules.ts` makes a module use diagrams.
 - `src/components/diagrams/Diagrams.tsx`: one animated SVG diagram per card id (viewBox 400×460), built from shared
   parts (`Atom`, `Q` charge, `Tx` label, `Arrow`, `Block`, `Transfer`). Animation is SMIL only, so diagrams also move
   without JavaScript (the picker cover); the feed pauses diagrams away from the current card. Colours: electrons blue
-  with −, protons red with +, neutrons grey. Diagram labels are in the `T` table in both languages.
+  with −, protons red with +, neutrons grey. Module 2's labels are in the `T` table in both languages.
+  The shared parts are in `diagrams/parts.tsx`. Module 3's diagrams are in `diagrams/wire.tsx`, with labels written in
+  place as `l('English', 'Bulgarian')` and helpers `Flow`, `Along`, `Trip`, `Show`; give new modules a file like it.
+  Electrons always leave a battery's minus end and arrive at its plus end.
 - `src/components/Feed.tsx`: the feed (scroll snapping, double-tap flip, progress saved in localStorage
   `sts-feed-<module>`; `#card-id` in the address opens that card). `src/components/TopBar.tsx`: the top bar and
   `useLang`.

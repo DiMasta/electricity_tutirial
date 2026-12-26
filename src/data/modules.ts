@@ -4,6 +4,8 @@ import { prologueCards, type Card } from './prologue';
 import { prologueBg } from './prologue.bg';
 import { electronCards } from './electrons';
 import { electronsBg } from './electrons.bg';
+import { wireCards } from './wire';
+import { wireBg } from './wire.bg';
 import images from './prologue-images.json';
 import type { FeedCard, FeedImage } from '../components/Feed';
 
@@ -51,6 +53,23 @@ export const modules: Module[] = [
     done: {
       en: 'You now know what electrons are and why they move between objects.',
       bg: 'Вече знаеш какво са електроните и защо се местят между предметите.',
+    },
+  },
+  {
+    id: 'wire',
+    kicker: { en: 'Module 3', bg: 'Модул 3' },
+    title: { en: 'The copper wire', bg: 'Медната жица' },
+    blurb: {
+      en: 'The simplest part of every circuit, and how to make electrons run through it with a lemon.',
+      bg: 'Най-простата част на всяка схема и как да накараме електроните да потекат по нея с лимон.',
+    },
+    cover: 'lemon',
+    cards: wireCards,
+    bg: wireBg,
+    drawn: true,
+    done: {
+      en: 'You now know how a wire carries electrons, and what keeps them moving.',
+      bg: 'Вече знаеш как жицата пренася електрони и какво ги поддържа в движение.',
     },
   },
 ];

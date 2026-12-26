@@ -243,6 +243,6 @@ export const electronCards: Card[] = [
     id: 'pump',
     emoji: '🔋',
     front: 'A battery is an electron pump: it keeps pushing electrons around a loop, and that flow powers everything.',
-    back: 'Static electricity is electrons moved once and then stuck. A battery keeps them moving: chemical reactions push electrons out of one terminal, through a wire, and back into the other, again and again. That steady flow is electric current, and it runs every chip on a breadboard computer. That is the next module.',
+    back: 'Static electricity is electrons moved once and then stuck. A battery keeps them moving: chemical reactions push electrons out of one terminal, through a wire, and back into the other, again and again. That steady flow is electric current, and it runs every chip on a breadboard computer. The next module starts with the road it flows along: the copper wire.',
   },
 ];
