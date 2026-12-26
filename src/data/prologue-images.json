@@ -19,9 +19,21 @@
     "page": "https://wellcomecollection.org/works/qsr9de64",
     "source": "Wellcome Collection"
   },
+  "nile-catfish": {
+    "src": "images/prologue/nile-catfish.jpg",
+    "ref": "File:Malapterurus electricus 1.jpg",
+    "wanted": "[\"File:Malapterurus electricus 1.jpg\",\"search:Malapterurus electricus\"]",
+    "title": "Malapterurus electricus 1",
+    "author": "Stan Shebs",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Malapterurus_electricus_1.jpg",
+    "source": "Wikimedia Commons"
+  },
   "torpedo": {
     "src": "images/prologue/torpedo.jpg",
     "ref": "wellcome:V0022082",
+    "wanted": "[\"search:Torpedo marmorata\",\"wellcome:V0022082\"]",
     "title": "Various cross-sections of a cramp-fish and its parts. Etching.",
     "author": "Wellcome Collection",
     "license": "Public domain",
@@ -32,6 +44,7 @@
   "st-elmo": {
     "src": "images/prologue/st-elmo.jpg",
     "ref": "wellcome:V0025779",
+    "wanted": "[\"File:St. Elmo's fire on mast of ship at sea.jpg\",\"search:St. Elmo's fire ship mast\",\"wellcome:V0025779\"]",
     "title": "A storm of thunder and lightning, rain, wind and floods threaten an ancient town on the sea-coast; representing conflict. Engraving by S. à Bolswert after Sir P.P. Rubens.",
     "author": "Peter Paul Rubens · Wellcome Collection",
     "license": "Public domain",
@@ -49,9 +62,20 @@
     "page": "https://wellcomecollection.org/works/g42jabzj",
     "source": "Wellcome Collection"
   },
+  "lodestone": {
+    "src": "images/prologue/lodestone.jpg",
+    "ref": "File:Lodestone attracting nails.png",
+    "wanted": "[\"File:Lodestone attracting nails.png\",\"search:lodestone magnetite attracting\"]",
+    "title": "Lodestone attracting nails",
+    "author": "Fred Anzley Annet",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Lodestone_attracting_nails.png",
+    "source": "Wikimedia Commons"
+  },
   "china": {
     "src": "images/prologue/china.jpg",
     "ref": "wellcome:L0045144",
+    "wanted": "[\"search:south-pointing spoon Han dynasty compass\",\"wellcome:L0045144\"]",
     "title": "Feng shui geometric compass",
     "author": "Wellcome Collection",
     "license": "CC BY 4.0",
@@ -91,13 +115,13 @@
   },
   "hauksbee": {
     "src": "images/prologue/hauksbee.jpg",
-    "ref": "wellcome:V0025404",
-    "title": "Electricity: several electrical machines in use, with a man receiving an electric shock in the background. Engraving, [18th century], by B. Cole.",
-    "author": "Wellcome Collection",
+    "ref": "search:Hauksbee electrical machine",
+    "wanted": "[\"search:Hauksbee electrical machine\",\"wellcome:V0025404\"]",
+    "title": "Hawksbees Electrical Machine by Jean-Antoine Nollet",
+    "author": "Jean-Antoine Nollet",
     "license": "Public domain",
-    "licenseUrl": "https://creativecommons.org/share-your-work/public-domain/pdm/",
-    "page": "https://wellcomecollection.org/works/deh33u2g",
-    "source": "Wellcome Collection"
+    "page": "https://commons.wikimedia.org/wiki/File:Hawksbees_Electrical_Machine_by_Jean-Antoine_Nollet.jpg",
+    "source": "Wikimedia Commons"
   },
   "gray": {
     "src": "images/prologue/gray.jpg",
@@ -149,6 +173,16 @@
     "page": "https://wellcomecollection.org/works/myzwef6m",
     "source": "Wellcome Collection"
   },
+  "coulomb": {
+    "src": "images/prologue/coulomb.jpg",
+    "ref": "File:Bcoulomb.png",
+    "wanted": "[\"File:Bcoulomb.png\",\"search:Coulomb torsion balance\"]",
+    "title": "Balance de Charles Augustin de Coulomb",
+    "author": "Charles-Augustin de Coulomb",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Balance_de_Charles_Augustin_de_Coulomb.png",
+    "source": "Wikimedia Commons"
+  },
   "galvani": {
     "src": "images/prologue/galvani.jpg",
     "ref": "wellcome:V0016455",
@@ -161,13 +195,14 @@
   },
   "volta": {
     "src": "images/prologue/volta.jpg",
-    "ref": "wellcome:V0016449ER",
-    "title": "Electricity: seventeen figures showing apparatus related to galvanism, electro-magnetism, magneto-electricity and thermo-electricity. Engraving by J.W. Lowry, 1825/1840?.",
-    "author": "Wellcome Collection",
-    "license": "Public domain",
-    "licenseUrl": "https://creativecommons.org/share-your-work/public-domain/pdm/",
-    "page": "https://wellcomecollection.org/works/yjqz3k4e",
-    "source": "Wellcome Collection"
+    "ref": "File:VoltaBattery.JPG",
+    "wanted": "[\"File:VoltaBattery.JPG\",\"search:Voltaic pile Volta\",\"wellcome:V0016449ER\"]",
+    "title": "VoltaBattery",
+    "author": "GuidoB",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:VoltaBattery.JPG",
+    "source": "Wikimedia Commons"
   },
   "end": {
     "src": "images/prologue/end.jpg",
