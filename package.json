@@ -7,8 +7,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "images": "node scripts/fetch-images.mjs",
-    "images:find": "node scripts/fetch-images.mjs --find scripts/queries.json"
+    "images": "node scripts/fetch-images.mjs"
   },
   "repository": {
     "type": "git",

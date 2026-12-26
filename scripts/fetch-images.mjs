@@ -8,16 +8,19 @@
 //   "File:Amber.jpg"         Wikimedia Commons file title
 //   "wellcome:V0002444"      Wellcome Collection image (the id in its iiif.wellcomecollection.org URL)
 //   "nasa:PIA01118"          NASA Image and Video Library id
+//   "search:electric catfish" the first suitable Wikimedia Commons result for a search
+// or a list of these, tried in order until one works (e.g. a Commons file, then a Wellcome fallback).
 // Images are resized to 1080 px wide JPEGs in public/images/<module>/<id>.jpg, and credits
 // (title, author, licence, source page) go to src/data/<module>-images.json.
 // In cloud sessions run with NODE_USE_ENV_PROXY=1 NODE_EXTRA_CA_CERTS=/root/.ccr/ca-bundle.crt.
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 
 const UA = 'EducationalCourseImageFetcher/1.0 (static educational site build script)';
 const MODULE = 'prologue';
-const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // Polite fetch: one request at a time, a pause between requests, back off on 429/5xx.
@@ -103,8 +106,23 @@ async function nasa(id) {
   };
 }
 
+async function commonsSearch(q) {
+  const params = new URLSearchParams({
+    action: 'query', format: 'json', formatversion: '2', generator: 'search', gsrnamespace: '6',
+    gsrsearch: q, gsrlimit: '10', prop: 'imageinfo', iiprop: 'size|mime',
+  });
+  const pages = ((await getJson(`https://commons.wikimedia.org/w/api.php?${params}`)).query?.pages ?? []).sort((a, b) => a.index - b.index);
+  const hit = pages.find((p) => {
+    const ii = p.imageinfo?.[0];
+    return ii && /image\/(jpeg|png|webp|tiff)/.test(ii.mime) && Math.max(ii.width, ii.height) >= 600;
+  });
+  if (!hit) throw new Error('no search result');
+  return commons(hit.title);
+}
+
 function resolve(ref) {
   if (ref.startsWith('File:')) return commons(ref);
+  if (ref.startsWith('search:')) return commonsSearch(ref.slice(7));
   if (ref.startsWith('wellcome:')) return wellcome(ref.slice(9));
   if (ref.startsWith('nasa:')) return nasa(ref.slice(5));
   throw new Error(`unknown image reference "${ref}"`);
@@ -140,25 +158,34 @@ const creditsFile = path.join(root, `src/data/${MODULE}-images.json`);
 await fs.mkdir(outDir, { recursive: true });
 const old = JSON.parse(await fs.readFile(creditsFile, 'utf8').catch(() => '{}'));
 const credits = {};
-for (const [id, ref] of Object.entries(manifest)) {
+for (const [id, wanted] of Object.entries(manifest)) {
   const file = `${id}.jpg`;
+  const key = JSON.stringify(wanted);
   const exists = await fs.access(path.join(outDir, file)).then(() => true, () => false);
-  if (exists && old[id]?.ref === ref) {
+  if (exists && (old[id]?.wanted ?? JSON.stringify(old[id]?.ref)) === key) {
     credits[id] = old[id];
     continue;
   }
-  try {
-    const { url, credit } = await resolve(ref);
-    const buf = Buffer.from(await (await get(url)).arrayBuffer());
-    await sharp(buf)
-      .flatten({ background: '#ffffff' })
-      .resize({ width: 1080, height: 1600, fit: 'inside', withoutEnlargement: true })
-      .jpeg({ quality: 78, mozjpeg: true })
-      .toFile(path.join(outDir, file));
-    credits[id] = { src: `images/${MODULE}/${file}`, ref, ...credit };
-    console.log(`✓ ${id}: ${ref}`);
-  } catch (e) {
-    console.error(`✗ ${id}: ${ref}: ${e.message}`);
+  let done = false;
+  for (const ref of [wanted].flat()) {
+    try {
+      const { url, credit } = await resolve(ref);
+      const buf = Buffer.from(await (await get(url)).arrayBuffer());
+      await sharp(buf)
+        .flatten({ background: '#ffffff' })
+        .resize({ width: 1080, height: 1600, fit: 'inside', withoutEnlargement: true })
+        .jpeg({ quality: 78, mozjpeg: true })
+        .toFile(path.join(outDir, file));
+      credits[id] = { src: `images/${MODULE}/${file}`, ref, wanted: key, ...credit };
+      console.log(`✓ ${id}: ${ref}${credit.page.includes('commons') ? `  (${credit.page.split('/').pop()})` : ''}`);
+      done = true;
+      break;
+    } catch (e) {
+      console.error(`  ${id}: ${ref}: ${e.message}, trying the next option`);
+    }
+  }
+  if (!done) {
+    console.error(`✗ ${id}: no option worked`);
     if (old[id]) credits[id] = old[id];
   }
 }

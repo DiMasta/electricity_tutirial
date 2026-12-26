@@ -1,20 +1,67 @@
 {
   "intro": "nasa:KSC-20190809-PH-NAS01_0002",
   "lightning-gods": "wellcome:L0086164",
-  "torpedo": "wellcome:V0022082",
-  "st-elmo": "wellcome:V0025779",
+  "nile-catfish": [
+    "File:Malapterurus electricus 1.jpg",
+    "search:Malapterurus electricus"
+  ],
+  "torpedo": [
+    "search:Torpedo marmorata",
+    "wellcome:V0022082"
+  ],
+  "st-elmo": [
+    "File:St. Elmo's fire on mast of ship at sea.jpg",
+    "search:St. Elmo's fire ship mast",
+    "wellcome:V0025779"
+  ],
+  "amber": [
+    "search:Baltic amber insect inclusion"
+  ],
   "thales": "wellcome:V0005771",
-  "china": "wellcome:L0045144",
+  "how-it-works": [
+    "search:balloon static electricity hair"
+  ],
+  "lodestone": [
+    "File:Lodestone attracting nails.png",
+    "search:lodestone magnetite attracting"
+  ],
+  "china": [
+    "search:south-pointing spoon Han dynasty compass",
+    "wellcome:L0045144"
+  ],
+  "stuck": [
+    "search:medieval scriptorium monk writing manuscript"
+  ],
+  "baghdad": [
+    "search:Baghdad battery"
+  ],
   "gilbert": "wellcome:V0017876",
+  "versorium": [
+    "search:versorium Gilbert electroscope"
+  ],
   "browne": "wellcome:V0017779",
   "guericke": "wellcome:V0002444",
-  "hauksbee": "wellcome:V0025404",
+  "hauksbee": [
+    "search:Hauksbee electrical machine",
+    "wellcome:V0025404"
+  ],
   "gray": "wellcome:L0085837",
+  "dufay": [
+    "search:Charles François de Cisternay du Fay"
+  ],
   "leyden": "wellcome:V0025405",
   "nollet": "wellcome:V0025579",
   "franklin": "wellcome:L0002811",
   "richmann": "wellcome:V0016137",
+  "coulomb": [
+    "File:Bcoulomb.png",
+    "search:Coulomb torsion balance"
+  ],
   "galvani": "wellcome:V0016455",
-  "volta": "wellcome:V0016449ER",
+  "volta": [
+    "File:VoltaBattery.JPG",
+    "search:Voltaic pile Volta",
+    "wellcome:V0016449ER"
+  ],
   "end": "nasa:GSFC_20171208_Archive_e001586"
 }

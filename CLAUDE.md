@@ -29,7 +29,7 @@ Astro 7 + Preact islands, static output, base path `/electricity_tutirial`.
 npm run dev          # local dev server
 npm run build        # static build into dist/
 npx astro check      # type-check
-npm run images:find  # list Commons candidates for each card (scripts/queries.json)
+npm run images -- --find "query"  # list Wikimedia Commons candidates for a search
 npm run images       # download the files chosen in scripts/images.json
 ```
 
@@ -42,7 +42,8 @@ npm run images       # download the files chosen in scripts/images.json
   `sts-feed-<module>`).
 - `src/pages/[lang]/index.astro`: module picker. `src/pages/[lang]/[module]/index.astro`: the feed.
 - `src/i18n/ui.ts`: UI strings in both languages. `src/styles/app.css`: all styles.
-- Images: `scripts/images.json` maps a card id to `wellcome:<iiif id>`, `nasa:<nasa_id>` or `File:<Commons title>`;
+- Images: `scripts/images.json` maps a card id to `wellcome:<iiif id>`, `nasa:<nasa_id>`, `File:<Commons title>` or
+  `search:<Commons query>`, or a list of these tried in order;
   `npm run images` saves 1080 px JPEGs to `public/images/<module>/<id>.jpg` and credits (title, author, licence,
   source page) to `src/data/<module>-images.json`. Look at every image before using it, and only use open licences.
   A card without an image shows its emoji. Wikimedia rate-limits (HTTP 429) the cloud sessions' shared address,
