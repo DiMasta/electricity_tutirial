@@ -73,6 +73,17 @@
     "page": "https://wellcomecollection.org/works/g42jabzj",
     "source": "Wellcome Collection"
   },
+  "how-it-works": {
+    "src": "images/prologue/how-it-works.jpg",
+    "ref": "search:static electricity balloon hair -explosion -NARA",
+    "wanted": "[\"search:static electricity balloon hair -explosion -NARA\",\"search:hair standing static electricity\",\"search:comb attracting paper static electricity\"]",
+    "title": "Attractive-electric-force-between-hair-and-balloon",
+    "author": "MikeRun",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Attractive-electric-force-between-hair-and-balloon.jpg",
+    "source": "Wikimedia Commons"
+  },
   "lodestone": {
     "src": "images/prologue/lodestone.jpg",
     "ref": "File:Lodestone attracting nails.png",

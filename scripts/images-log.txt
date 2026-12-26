@@ -1,15 +1,4 @@
-Run at 2026-12-26T13:34:54.322Z
+Run at 2026-12-26T13:47:53.992Z
 … how-it-works
-  how-it-works: search:static electricity balloon: no usable result among 0 (rate-limit retries: 0, search refusals: 4, last: cirrussearch-too-busy-error: Search is currently too busy. Please try again later.), trying the next option
-✓ how-it-works: search:balloon hair static  (File:Balloons_-_Accidents_%26_Wrecks_-_Balloon_Explosion._Kite_Balloon_inflated_with_hydrogen_gas_ignited_by_static_caused_by_soldiers_hair_brushing_against_balloon_._A_special_non-inflammable_%22Helium%22_gas_now_being_tri(...)_-_NARA_-_20807632.jpg)
-… stuck
-  stuck: search:medieval scriptorium: no usable result among 0 (rate-limit retries: 0, search refusals: 8, last: cirrussearch-too-busy-error: Search is currently too busy. Please try again later.), trying the next option
-✓ stuck: search:monk scribe manuscript  (File:The_Scribe_at_Work.jpg)
-… baghdad
-  baghdad: search:Baghdad battery replica: no usable result among 0 (rate-limit retries: 0, search refusals: 9, last: empty reply {"batchcomplete":true}), trying the next option
-✓ baghdad: search:Baghdad battery  (File:Ironie_pile_Bagdad.jpg)
-… versorium
-✓ versorium: search:versorium  (File:Gilberts_versorium_needle_electroscope.png)
-… dufay
-✓ dufay: File:Charles François de Cisternay du Fay.jpg  (File:Charles_Fran%C3%A7ois_de_Cisternay_du_Fay.jpg)
+✓ how-it-works: search:static electricity balloon hair -explosion -NARA  (File:Attractive-electric-force-between-hair-and-balloon.jpg)
 Saved 27 images.
