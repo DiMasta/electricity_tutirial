@@ -1,5 +1,5 @@
 // Modules shown on the picker page. Each module is a feed of cards.
-import type { Lang, Localized } from '../i18n/ui';
+import type { Localized } from '../i18n/ui';
 import { prologueCards, type Card } from './prologue';
 import { prologueBg } from './prologue.bg';
 import { electronCards } from './electrons';
@@ -63,17 +63,16 @@ export function imageFor(id: string): FeedImage | undefined {
   return img ? { ...img, src: `${BASE}/${img.src}` } : undefined;
 }
 
-export function cardsFor(m: Module, lang: Lang): FeedCard[] {
-  return m.cards.map((c) => {
-    const tr = lang === 'bg' ? m.bg[c.id] ?? {} : {};
-    return {
-      id: c.id,
-      emoji: c.emoji,
-      year: tr.year ?? c.year,
-      front: tr.front ?? c.front,
-      back: tr.back ?? c.back,
-      img: m.drawn ? undefined : imageFor(c.id),
-      diagram: m.drawn,
-    };
-  });
+/** Cards with text in both languages, so the language can be switched without leaving the card. */
+export function cardsFor(m: Module): FeedCard[] {
+  return m.cards.map((c) => ({
+    id: c.id,
+    emoji: c.emoji,
+    text: {
+      en: { year: c.year, front: c.front, back: c.back },
+      bg: { year: c.year, front: c.front, back: c.back, ...m.bg[c.id] },
+    },
+    img: m.drawn ? undefined : imageFor(c.id),
+    diagram: m.drawn,
+  }));
 }

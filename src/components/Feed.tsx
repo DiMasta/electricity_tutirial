@@ -1,5 +1,9 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import Diagram from './diagrams/Diagrams';
+import TopBar, { useLang } from './TopBar';
+import type { CardText } from '../data/prologue';
+import { t, type Lang, type Localized } from '../i18n/ui';
+import { href } from '../i18n/paths';
 
 export interface FeedImage {
   src: string;
@@ -14,32 +18,23 @@ export interface FeedImage {
 export interface FeedCard {
   id: string;
   emoji?: string;
-  year?: string;
-  front: string;
-  back: string;
+  text: Localized<CardText>;
   img?: FeedImage;
   diagram?: boolean; // draw the hand-built diagram named after the card id
 }
 
-interface Labels {
-  flipHint: string;
-  imageBy: string;
-  doneTitle: string;
-  doneText: string;
-  doneLink: string;
-}
-
 interface Props {
-  lang: 'en' | 'bg';
+  lang: Lang;
   moduleId: string;
+  title: Localized;
+  done: Localized;
   cards: FeedCard[];
-  homeHref: string;
-  labels: Labels;
 }
 
 const HINT_KEY = 'sts-hint-flip-done';
 
-export default function Feed({ moduleId, cards, homeHref, labels, lang }: Props) {
+export default function Feed({ moduleId, title, done, cards, lang: startLang }: Props) {
+  const [lang, setLang] = useLang(startLang, title);
   const feedRef = useRef<HTMLDivElement>(null);
   const [current, setCurrent] = useState(0);
   const [flipped, setFlipped] = useState<Record<string, boolean>>({});
@@ -50,13 +45,21 @@ export default function Feed({ moduleId, cards, homeHref, labels, lang }: Props)
   const storeKey = `sts-feed-${moduleId}`;
   const total = cards.length + 1; // + final card
 
-  // Restore position, show the flip hint until the learner has flipped once.
+  // Open the card named in the address (#thales), or else the last card seen.
+  // Show the flip hint until the learner has flipped once.
   useEffect(() => {
     let saved = 0;
     try {
-      saved = JSON.parse(localStorage.getItem(storeKey) || '{}').index ?? 0;
+      const s = JSON.parse(localStorage.getItem(storeKey) || '{}');
+      const byId = cards.findIndex((c) => c.id === s.id);
+      saved = byId >= 0 ? byId : (s.index ?? 0);
       setShowHint(!localStorage.getItem(HINT_KEY));
     } catch {}
+    const asked = cards.findIndex((c) => c.id === location.hash.slice(1));
+    if (asked >= 0) {
+      saved = asked;
+      history.replaceState(null, '', location.pathname);
+    }
     if (saved > 0 && saved < total) {
       const el = feedRef.current?.children[saved] as HTMLElement | undefined;
       el?.scrollIntoView({ behavior: 'instant' as ScrollBehavior });
@@ -76,7 +79,7 @@ export default function Feed({ moduleId, cards, homeHref, labels, lang }: Props)
           setFlipped({});
           try {
             const prev = JSON.parse(localStorage.getItem(storeKey) || '{}');
-            localStorage.setItem(storeKey, JSON.stringify({ index, max: Math.max(prev.max ?? 0, index), total }));
+            localStorage.setItem(storeKey, JSON.stringify({ index, id: cards[index]?.id, max: Math.max(prev.max ?? 0, index), total }));
           } catch {}
         }
       },
@@ -134,11 +137,11 @@ export default function Feed({ moduleId, cards, homeHref, labels, lang }: Props)
 
   return (
     <>
-      <div class="progress" aria-hidden="true">
-        <span style={{ width: `${((current + 1) / total) * 100}%` }} />
-      </div>
+      <TopBar lang={lang} onLang={setLang} moduleId={moduleId} page="cards" progress={(current + 1) / total} />
       <div class="feed" ref={feedRef} tabIndex={0} onKeyDown={onKey}>
-        {cards.map((c, i) => (
+        {cards.map((c, i) => {
+          const text = c.text[lang];
+          return (
           <section class="slot" data-index={i} key={c.id} aria-roledescription="card">
             <div
               class={`card ${flipped[c.id] ? 'flipped' : ''}`}
@@ -152,7 +155,7 @@ export default function Feed({ moduleId, cards, homeHref, labels, lang }: Props)
                 <div class="face front" aria-hidden={flipped[c.id] ? 'true' : undefined}>
                   <div class={`media ${c.diagram ? 'drawn' : ''}`}>
                     {c.diagram ? (
-                      <Diagram name={c.id} lang={lang} label={c.front} />
+                      <Diagram name={c.id} lang={lang} label={text.front} />
                     ) : c.img ? (
                       <>
                         <img class="blur" src={c.img.src} alt="" aria-hidden="true" loading={i < 2 ? 'eager' : 'lazy'} decoding="async" />
@@ -161,11 +164,11 @@ export default function Feed({ moduleId, cards, homeHref, labels, lang }: Props)
                     ) : (
                       <div class="placeholder" aria-hidden="true">{c.emoji ?? '⚡'}</div>
                     )}
-                    {i === 0 && showHint && <div class="hint flip">👆👆 {labels.flipHint}</div>}
+                    {i === 0 && showHint && <div class="hint flip">👆👆 {t(lang, 'feed.flipHint')}</div>}
                   </div>
                   <div class="caption">
-                    {c.year && <span class="year">{c.year}</span>}
-                    <p class="sentence">{c.front}</p>
+                    {text.year && <span class="year">{text.year}</span>}
+                    <p class="sentence">{text.front}</p>
                   </div>
                   {i === 0 && <div class="swipe-cue" aria-hidden="true">︽</div>}
                 </div>
@@ -173,13 +176,13 @@ export default function Feed({ moduleId, cards, homeHref, labels, lang }: Props)
                 <div class="face back" aria-hidden={flipped[c.id] ? undefined : 'true'}>
                   {c.img && <img class="back-bg" src={c.img.src} alt="" aria-hidden="true" loading="lazy" />}
                   <div class="back-content">
-                    {c.year && <span class="year">{c.year}</span>}
-                    <p class="back-sentence">{c.front}</p>
-                    <p class="paragraph">{c.back}</p>
+                    {text.year && <span class="year">{text.year}</span>}
+                    <p class="back-sentence">{text.front}</p>
+                    <p class="paragraph">{text.back}</p>
                   </div>
                   {c.img && (
                     <div class="credit">
-                      {labels.imageBy}:{' '}
+                      {t(lang, 'feed.imageBy')}:{' '}
                       <a href={c.img.page} target="_blank" rel="noopener">
                         {c.img.author}
                       </a>
@@ -199,14 +202,17 @@ export default function Feed({ moduleId, cards, homeHref, labels, lang }: Props)
               {burst?.id === c.id && <span key={burst.key} class="tap-burst" style={{ left: `${burst.x}px`, top: `${burst.y}px` }} />}
             </div>
           </section>
-        ))}
+          );
+        })}
 
         <section class="slot" data-index={cards.length} key="done">
           <div class="done">
             <div class="big">🎉</div>
-            <h2>{labels.doneTitle}</h2>
-            <p>{labels.doneText}</p>
-            <a href={homeHref}>{labels.doneLink}</a>
+            <h2>{t(lang, 'feed.doneTitle')}</h2>
+            <p>{done[lang]}</p>
+            <a class="btn primary" href={href(lang, `${moduleId}/quiz`)}>{t(lang, 'feed.takeQuiz')}</a>
+            <button class="btn" onClick={() => feedRef.current?.children[0]?.scrollIntoView({ behavior: 'instant' as ScrollBehavior })}>{t(lang, 'feed.again')}</button>
+            <a class="btn" href={href(lang)}>{t(lang, 'feed.doneLink')}</a>
           </div>
         </section>
       </div>

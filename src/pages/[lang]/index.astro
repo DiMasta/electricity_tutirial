@@ -26,34 +26,46 @@ const lang = Astro.params.lang as Lang;
       {modules.map((m) => {
         const cover = m.drawn ? undefined : imageFor(m.cover);
         return (
-          <a class="module" href={href(lang, m.id)} data-module={m.id} data-total={m.cards.length + 1}>
+          <article class="module" data-module={m.id} data-total={m.cards.length + 1}>
             {cover && <img src={cover.src} alt="" loading="eager" />}
             {m.drawn && <div class="cover-drawn"><Diagram name={m.cover} lang={lang} label="" /></div>}
             <div class="shade" />
             <div class="info">
               <span class="kicker">{m.kicker[lang]}</span>
-              <h2>{m.title[lang]}</h2>
+              <h2><a class="stretch" href={href(lang, m.id)}>{m.title[lang]}</a></h2>
               <p>{m.blurb[lang]}</p>
               <div class="bar"><span /></div>
               <div class="meta">
-                <span>{m.cards.length} {t(lang, 'picker.cards')}</span>
+                <span class="status" data-last={t(lang, 'quiz.lastScore')} data-lang={lang}>{m.cards.length} {t(lang, 'picker.cards')}</span>
+                <a class="go quiz-go" href={href(lang, `${m.id}/quiz`)}><span aria-hidden="true">🧠</span> {t(lang, 'nav.quiz')}</a>
                 <span class="go" data-continue={t(lang, 'picker.continue')}>{t(lang, 'picker.start')}</span>
               </div>
             </div>
-          </a>
+          </article>
         );
       })}
     </div>
     <p class="soon">{t(lang, 'picker.soon')}</p>
   </main>
   <script>
-    document.querySelectorAll<HTMLAnchorElement>('.module').forEach((el) => {
+    // "today", "yesterday", "3 days ago" in the page's language
+    const ago = (at: number, lang: string) => {
+      const day = (t: number) => new Date(t).setHours(0, 0, 0, 0);
+      const days = Math.round((day(at) - day(Date.now())) / 86_400_000);
+      return new Intl.RelativeTimeFormat(lang, { numeric: 'auto' }).format(days, 'day');
+    };
+    document.querySelectorAll<HTMLElement>('.module').forEach((el) => {
+      try {
+        const last = JSON.parse(localStorage.getItem(`sts-quiz-${el.dataset.module}`) || '{}').last;
+        const status = el.querySelector<HTMLElement>('.status')!;
+        if (last) status.textContent = `${status.dataset.last}: ${last.score}/${last.total}, ${ago(last.at, status.dataset.lang!)}`;
+      } catch {}
       try {
         const s = JSON.parse(localStorage.getItem(`sts-feed-${el.dataset.module}`) || '{}');
         if (!s.max) return;
         const total = Number(el.dataset.total);
         el.querySelector<HTMLElement>('.bar span')!.style.width = `${Math.min(100, ((s.max + 1) / total) * 100)}%`;
-        const go = el.querySelector<HTMLElement>('.go')!;
+        const go = el.querySelector<HTMLElement>('.go[data-continue]')!;
         if (s.index > 0 && s.index < total - 1) go.textContent = go.dataset.continue!;
       } catch {}
     });

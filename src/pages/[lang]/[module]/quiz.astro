@@ -1,0 +1,16 @@
+---
+import AppLayout from '../../../layouts/AppLayout.astro';
+import Quiz from '../../../components/Quiz';
+import { langs, t, ui, type Lang } from '../../../i18n/ui';
+import { modules, cardsFor } from '../../../data/modules';
+
+export function getStaticPaths() {
+  return langs.flatMap((lang) => modules.map((m) => ({ params: { lang, module: m.id }, props: { m } })));
+}
+const lang = Astro.params.lang as Lang;
+const { m } = Astro.props;
+const title = { en: `${ui.en['quiz.title']}: ${m.title.en}`, bg: `${ui.bg['quiz.title']}: ${m.title.bg}` };
+---
+<AppLayout lang={lang} title={`${title[lang]} · ${t(lang, 'site.title')}`} description={m.blurb[lang]}>
+  <Quiz client:load lang={lang} moduleId={m.id} title={title} cards={cardsFor(m)} />
+</AppLayout>

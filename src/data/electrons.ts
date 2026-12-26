@@ -15,13 +15,32 @@ export const electronCards: Card[] = [
     id: 'atom',
     emoji: '⚛️',
     front: 'Every atom has a tiny nucleus of protons and neutrons, with electrons whizzing around it.',
-    back: 'Protons carry positive charge, electrons carry negative charge, and neutrons carry none. The nucleus holds more than 99.9% of the atom’s mass. Electrons don’t really circle like planets: they form a fuzzy cloud around the nucleus. Drawing them on rings is a handy simplification that these diagrams use.',
+    back: 'Protons carry positive charge, electrons carry negative charge, and neutrons carry none (what charge actually is comes in a moment). The nucleus holds more than 99.9% of the atom’s mass. Electrons don’t really circle like planets: they form a fuzzy cloud around the nucleus. Drawing them on rings is a handy simplification that these diagrams use.',
   },
   {
     id: 'stadium',
     emoji: '🏟️',
     front: 'If an atom were as big as a football stadium, its nucleus would be about the size of a pea.',
     back: 'The nucleus is 10,000 to 100,000 times smaller across than the whole atom, so an atom is almost entirely empty space, patrolled by its electrons. Then why can’t your hand pass through a table? Because the electrons in your hand and in the table push each other away with enormous force.',
+  },
+  // ---------- What charge is ----------
+  {
+    id: 'charge-test',
+    emoji: '🧪',
+    front: 'You can’t see charge, only what it does: charged things push and pull each other, and uncharged things don’t.',
+    back: 'Hold a charged piece of amber near three particles. A proton is pulled in, an electron is pushed away, and a neutron doesn’t react at all. That is really all the word “charge” means: a label for how a thing responds to electric pushes and pulls. The word itself comes from loading, as you would load a cart or a cannon, because early experimenters imagined they were filling objects up with electricity.',
+  },
+  {
+    id: 'charge-id',
+    emoji: '🪪',
+    front: 'Charge is a built-in property of a particle, just like its mass: it never wears off and never runs out.',
+    back: 'Charge isn’t a liquid inside the electron or a coating on the outside. It is part of what an electron is: every electron in the universe has exactly the same charge, all the time. So when an object “gets charged”, no particle has changed; particles that already have charge have simply moved in or out. And a battery that “runs out of charge” has not lost its electrons. It has run out of the chemical push that moves them.',
+  },
+  {
+    id: 'charge-gravity',
+    emoji: '🍎',
+    front: 'Mass is what makes things feel gravity; charge is what makes things feel the electric force.',
+    back: 'You are used to mass: it is the reason an apple falls. We know it by what it does, and charge works the same way for a second force, the electric force. There are two big differences. Gravity only ever pulls, but the electric force can pull or push, because charge comes in two kinds. And the electric force is vastly stronger: a small rubbed balloon can hang from the ceiling, beating the gravity of the entire Earth.',
   },
   {
     id: 'two-charges',
@@ -36,10 +55,28 @@ export const electronCards: Card[] = [
     back: 'This one rule explains almost everything about static electricity. A proton and an electron pull together; two electrons, or two protons, push apart. The closer they are, the stronger the force: halve the distance and it becomes four times stronger, as Charles-Augustin de Coulomb measured in 1785.',
   },
   {
+    id: 'field',
+    emoji: '🌐',
+    front: 'A charge fills the space around it with an electric field, and that is how it pushes and pulls without touching.',
+    back: 'Think of the smell around a hot pizza: strong close by, weaker further away, and only something with a nose notices it. The electric field is a bit like that. It surrounds every charge, fades with distance, and only other charges feel it. The arrows show which way a positive charge would be pushed: away from a plus, towards a minus. When you connect a battery to a breadboard, it is an electric field inside the wires that sets the electrons moving.',
+  },
+  {
     id: 'neutral',
     emoji: '⚖️',
     front: 'A normal atom has as many electrons as protons, so the charges cancel out: it is neutral.',
     back: 'A lithium atom has 3 protons and 3 electrons: +3 and −3 make 0. Neutral doesn’t mean there is no charge inside; it means the plus and minus balance exactly, so from outside the atom has no overall pull. Almost all matter around you is neutral, which is why you don’t feel electric forces all the time.',
+  },
+  {
+    id: 'charge-count',
+    emoji: '🔢',
+    front: 'An object’s charge is just a count: its protons minus its electrons.',
+    back: 'Ten protons and ten electrons give 0. Ten protons and twelve electrons give −2. You can’t have half an electron, so charge always changes in whole steps. The steps are so tiny that we count them in bulk, the way you buy rice by the kilo and not by the grain: one coulomb is about 6.2 billion billion electrons. A single LED on your breadboard, running at 20 milliamps, lets through about 125 million billion electrons every second.',
+  },
+  {
+    id: 'charge-why',
+    emoji: '❓',
+    front: 'Why do particles have charge at all? Nobody knows: it is one of nature’s basic ingredients.',
+    back: 'Ask why amber is charged, and the answer is: extra electrons. Ask why an electron is charged, and there are no smaller parts to point at: as far as anyone can tell, an electron isn’t made of anything else. A proton is. It contains three quarks with charges of +⅔, +⅔ and −⅓, which add up to exactly +1. Quantum theory describes very precisely how charges act on each other, but not why charge exists. To build a computer, knowing what charge does is enough.',
   },
   {
     id: 'mass',

@@ -17,7 +17,9 @@ vertical, full-screen, snap-scrolling feed. Every card has:
 - **one sentence** under the image: the single most important fact,
 - a deeper paragraph on the back, shown when the card is **double-tapped** (it flips).
 
-No other controls for now: no buttons, quizzes or panels. Keep sentences short and vivid; keep the back to one
+A bar at the top of every feed and quiz has: back to the modules, jump between cards and quiz, and the EN/BG switch
+(changes language in place: same card, still flipped, same quiz question). Every module ends with a **random quiz**,
+also reachable from the bar and the picker. No other controls. Keep sentences short and vivid; keep the back to one
 paragraph. Facts must be checked. Modules so far: Prologue (photos) and Module 2, Electrons on the move (diagrams). The old text-lesson version (Module 1,
 widgets, quizzes, glossary, timeline, Ask panel) is in git history at commit 4373625 if it is needed again.
 
@@ -44,8 +46,14 @@ npm run images       # download the files chosen in scripts/images.json
   without JavaScript (the picker cover); the feed pauses diagrams away from the current card. Colours: electrons blue
   with −, protons red with +, neutrons grey. Diagram labels are in the `T` table in both languages.
 - `src/components/Feed.tsx`: the feed (scroll snapping, double-tap flip, progress saved in localStorage
-  `sts-feed-<module>`).
-- `src/pages/[lang]/index.astro`: module picker. `src/pages/[lang]/[module]/index.astro`: the feed.
+  `sts-feed-<module>`; `#card-id` in the address opens that card). `src/components/TopBar.tsx`: the top bar and
+  `useLang`.
+- `src/components/Quiz.tsx`: ten random questions, explanation after each answer, missed cards at the end. Banks are in
+  `src/data/quiz/<module>.ts` (every text is `[English, Bulgarian]`; helpers `mc`, `tf`, `people`, `pictures`,
+  `timeline`, `distance` in `types.ts`); `quiz/index.ts` picks the questions: missed ones return, the previous
+  quiz's correct ones are skipped, never two about one card. Results are in localStorage `sts-quiz-<module>`.
+  A new module needs a bank. Keep the right answer about as long as the wrong ones, so length doesn't give it away.
+- `src/pages/[lang]/index.astro`: module picker. `src/pages/[lang]/[module]/index.astro`: the feed; `quiz.astro`: its quiz.
 - `src/i18n/ui.ts`: UI strings in both languages. `src/styles/app.css`: all styles.
 - Images: `scripts/images.json` maps a card id to `wellcome:<iiif id>`, `nasa:<nasa_id>`, `File:<Commons title>` or
   `search:<Commons query>`, or a list of these tried in order;

@@ -99,8 +99,8 @@ const T = {
   franklinNeg: { en: '“negative”', bg: '„отрицателен“' },
   glassRod: { en: 'rubbed glass', bg: 'натрито стъкло' },
   amberRod: { en: 'rubbed amber', bg: 'натрит кехлибар' },
-  reallyMissing: { en: 'really: missing electrons', bg: 'всъщност: липсващи електрони' },
-  reallyExtra: { en: 'really: extra electrons', bg: 'всъщност: излишни електрони' },
+  reallyMissing: { en: 'electrons missing', bg: 'липсват електрони' },
+  reallyExtra: { en: 'extra electrons', bg: 'излишни електрони' },
   paper: { en: 'paper', bg: 'хартия' },
   nearPlus: { en: 'near side turns +', bg: 'близката страна става +' },
   pulled: { en: 'so the paper is pulled in', bg: 'затова хартията се привлича' },
@@ -114,6 +114,26 @@ const T = {
   feel: { en: 'you feel it above ~3,000 V', bg: 'усещаш я над ~3000 V' },
   harm: { en: 'a chip can be harmed by far less', bg: 'чипът се поврежда от много по-малко' },
   touchMetal: { en: 'touch metal first!', bg: 'първо докосни метал!' },
+  pulledIn: { en: 'proton: pulled in', bg: 'протон: привлича се' },
+  pushedAway: { en: 'electron: pushed away', bg: 'електрон: отблъсква се' },
+  ignores: { en: 'neutron: nothing happens', bg: 'неутрон: нищо не става' },
+  chargedAmber: { en: 'charged amber', bg: 'зареден кехлибар' },
+  neutron: { en: 'neutron', bg: 'неутрон' },
+  massWord: { en: 'mass', bg: 'маса' },
+  chargeWord: { en: 'charge', bg: 'заряд' },
+  relMass: { en: 'mass compared with an electron', bg: 'маса, сравнена с електрона' },
+  feelsGravity: { en: 'feels gravity', bg: 'усеща гравитация' },
+  feelsElectric: { en: 'feels electric force', bg: 'усеща електр. сила' },
+  onlyPulls: { en: 'only pulls', bg: 'само привлича' },
+  pullsPushes: { en: 'pulls or pushes', bg: 'привлича и отблъсква' },
+  strongNear: { en: 'strong close by', bg: 'силно отблизо' },
+  weakFar: { en: 'weak far away', bg: 'слабо отдалеч' },
+  fieldWord: { en: 'electric field', bg: 'електрическо поле' },
+  protonsMinus: { en: 'protons − electrons = charge', bg: 'протони − електрони = заряд' },
+  whyAmber: { en: 'Why is amber charged?', bg: 'Защо кехлибарът е зареден?' },
+  becauseE: { en: 'extra electrons', bg: 'има излишни електрони' },
+  whyElectron: { en: 'Why is an electron charged?', bg: 'Защо електронът е зареден?' },
+  justIs: { en: 'it just is', bg: 'просто е такъв' },
   battery: { en: 'battery: electron pump', bg: 'батерия: помпа за електрони' },
   current: { en: 'a steady flow = electric current', bg: 'постоянен поток = електричен ток' },
   lamp: { en: 'lamp', bg: 'лампа' },
@@ -141,7 +161,7 @@ function Q({ x = 0, y = 0, r = 10, s }: { x?: number; y?: number; r?: number; s:
 function Tx({ x, y, s = 16, c = C.ink, a = 'middle', w = 600, lines, children }: { x: number; y: number; s?: number; c?: string; a?: string; w?: number; lines?: string[]; children?: ComponentChildren }) {
   const all = lines ?? [([] as unknown[]).concat(children ?? []).join('')];
   return (
-    <text x={x} y={y} font-size={s} fill={c} text-anchor={a} font-weight={w}>
+    <text class={/^[+−\d\s]+$/.test(all.join('')) ? 'sign' : undefined} x={x} y={y} font-size={s} fill={c} text-anchor={a} font-weight={w}>
       {all.map((l, i) => (
         <tspan key={i} x={x} dy={i === 0 ? 0 : s * 1.2}>
           {l}
@@ -153,7 +173,7 @@ function Tx({ x, y, s = 16, c = C.ink, a = 'middle', w = 600, lines, children }:
 
 function Lead({ x1, y1, x2, y2 }: { x1: number; y1: number; x2: number; y2: number }) {
   return (
-    <g stroke={C.soft} stroke-width={1.5}>
+    <g class="lead-line" stroke={C.soft} stroke-width={1.5}>
       <line x1={x1} y1={y1} x2={x2} y2={y2} />
       <circle cx={x2} cy={y2} r={2.5} fill={C.soft} />
     </g>
@@ -220,7 +240,7 @@ function Atom({ cx, cy, p, n, shells, R, er = 8, nr = 6, speed = 1, ringOpacity 
 }
 
 /** A block of material holding pairs of + and − (neutral pairs), with optional extras. */
-function Block({ x, y, w, h, fill, label, cols, rows, extraE = 0, missingE = 0, labelColor = '#1a1c22' }: { x: number; y: number; w: number; h: number; fill: string; label?: string; cols: number; rows: number; extraE?: number; missingE?: number; labelColor?: string }) {
+function Block({ x, y, w, h, fill, label, cols, rows, extraE = 0, missingE = 0 }: { x: number; y: number; w: number; h: number; fill: string; label?: string; cols: number; rows: number; extraE?: number; missingE?: number }) {
   const cells: JSX.Element[] = [];
   const dx = w / cols;
   const dy = h / rows;
@@ -320,10 +340,183 @@ const diagrams: Record<string, D> = {
         <animate attributeName="opacity" values="0.5;0;0.5" dur="2s" repeatCount="indefinite" />
       </circle>
       <circle cx={200} cy={225} r={3.5} fill={C.p} />
-      <Lead x1={300} y1={395} x2={203} y2={229} />
+      <Lead x1={260} y1={378} x2={203} y2={229} />
       <Tx x={200} y={60} s={19}>{t('stadium')}</Tx>
-      <Tx x={300} y={415} s={18} c={C.p}>{t('pea')}</Tx>
-      <Tx x={110} y={410} s={14} c={C.soft}>{t('emptySpace')}</Tx>
+      <Tx x={200} y={400} s={18} c={C.p}>{t('pea')}</Tx>
+      <Tx x={200} y={428} s={14} c={C.soft}>{t('emptySpace')}</Tx>
+    </g>
+  ),
+
+  'charge-test': (t) => {
+    const lane = (y: number, s: '+' | '-' | '0', from: number, to: number, label: string, c: string) => (
+      <g>
+        <line x1={125} y1={y} x2={375} y2={y} stroke={C.line} stroke-width={1.5} stroke-dasharray="3 6" />
+        <g>
+          <animateTransform attributeName="transform" type="translate" values={`${from} ${y};${from} ${y};${to} ${y};${to} ${y};${from} ${y}`} keyTimes="0;0.15;0.55;0.92;1" dur="4s" repeatCount="indefinite" />
+          <Q r={20} s={s} />
+        </g>
+        <Tx x={250} y={y + 45} s={16} c={c}>{label}</Tx>
+      </g>
+    );
+    return (
+      <g>
+        <rect x={25} y={80} width={70} height={310} rx={30} fill={C.amber} />
+        {[120, 178, 236, 294, 352].map((y) => <Q key={y} x={60} y={y} r={13} s="-" />)}
+        <Tx x={25} y={60} s={16} c={C.amber} a="start">{t('chargedAmber')}</Tx>
+        {lane(125, '+', 320, 130, t('pulledIn'), C.p)}
+        {lane(235, '-', 160, 350, t('pushedAway'), C.e)}
+        {lane(345, '0', 245, 245, t('ignores'), C.soft)}
+      </g>
+    );
+  },
+
+  'charge-id': (t, lang) => {
+    const n = (x: number) => x.toLocaleString(lang === 'bg' ? 'fr-FR' : 'en-US').replace(/\s/g, '');
+    const idCard = (y: number, s: '+' | '-' | '0', name: string, mass: string, charge: string, c: string) => (
+      <g>
+        <rect x={35} y={y} width={330} height={112} rx={14} fill="#1b1f2c" stroke={c} stroke-width={2} />
+        <rect x={50} y={y + 15} width={82} height={82} rx={10} fill="#0b0d14" />
+        <Q x={91} y={y + 56} r={26} s={s} />
+        <Tx x={152} y={y + 36} s={20} a="start" w={800}>{name}</Tx>
+        <Tx x={152} y={y + 64} s={16} a="start" c={C.soft}>{`${t('massWord')}: ${mass}`}</Tx>
+        <Tx x={152} y={y + 92} s={19} a="start" c={c} w={800}>{`${t('chargeWord')}: ${charge}`}</Tx>
+      </g>
+    );
+    return (
+      <g>
+        {idCard(30, '-', t('electron'), n(1), '−1', C.e)}
+        {idCard(158, '+', t('proton'), n(1836), '+1', C.p)}
+        {idCard(286, '0', t('neutron'), n(1839), '0', C.soft)}
+        <Tx x={200} y={428} s={13} c={C.soft}>{t('relMass')}</Tx>
+      </g>
+    );
+  },
+
+  'charge-gravity': (t) => (
+    <g>
+      <rect x={12} y={70} width={182} height={300} rx={16} fill="#151927" />
+      <rect x={206} y={70} width={182} height={300} rx={16} fill="#151927" />
+      <Tx x={103} y={50} s={22} w={800}>{t('massWord')}</Tx>
+      <Tx x={297} y={50} s={22} w={800} c={C.spark}>{t('chargeWord')}</Tx>
+      <clipPath id="grav-clip"><rect x={12} y={70} width={182} height={300} rx={16} /></clipPath>
+      <g clip-path="url(#grav-clip)">
+        <circle cx={103} cy={450} r={130} fill="#2f7a4a" />
+        <g>
+          <animateTransform attributeName="transform" type="translate" values="0 0;0 0;0 190;0 190;0 0" keyTimes="0;0.2;0.55;0.95;1" calcMode="spline" keySplines="0 0 1 1;0.6 0 1 0.7;0 0 1 1;0 0 1 1" dur="3s" repeatCount="indefinite" />
+          <circle cx={103} cy={112} r={17} fill="#e2453c" />
+          <path d="M103 97 q2 -10 9 -13" stroke="#8a5a2b" stroke-width={3} fill="none" />
+        </g>
+        <Arrow x1={150} y1={150} x2={150} y2={225} c={C.green} />
+      </g>
+      <g>
+        <animateTransform attributeName="transform" type="translate" values="0 0;22 0;0 0" dur="3s" repeatCount="indefinite" />
+        <Q x={240} y={145} r={20} s="+" />
+      </g>
+      <g>
+        <animateTransform attributeName="transform" type="translate" values="0 0;-22 0;0 0" dur="3s" repeatCount="indefinite" />
+        <Q x={354} y={145} r={20} s="-" />
+      </g>
+      <Arrow x1={245} y1={185} x2={285} y2={185} c={C.green} />
+      <Arrow x1={349} y1={185} x2={309} y2={185} c={C.green} />
+      <g>
+        <animateTransform attributeName="transform" type="translate" values="0 0;-22 0;0 0" dur="3s" repeatCount="indefinite" />
+        <Q x={274} y={275} r={20} s="-" />
+      </g>
+      <g>
+        <animateTransform attributeName="transform" type="translate" values="0 0;22 0;0 0" dur="3s" repeatCount="indefinite" />
+        <Q x={320} y={275} r={20} s="-" />
+      </g>
+      <Arrow x1={285} y1={315} x2={245} y2={315} c={C.spark} />
+      <Arrow x1={309} y1={315} x2={349} y2={315} c={C.spark} />
+      <Tx x={103} y={400} s={15}>{t('feelsGravity')}</Tx>
+      <Tx x={103} y={424} s={15} c={C.green}>{t('onlyPulls')}</Tx>
+      <Tx x={297} y={400} s={15}>{t('feelsElectric')}</Tx>
+      <Tx x={297} y={424} s={15} c={C.spark}>{t('pullsPushes')}</Tx>
+    </g>
+  ),
+
+  field: (t) => {
+    const cx = 200;
+    const cy = 215;
+    const at = (r: number, a: number) => [cx + r * Math.cos(a), cy + r * Math.sin(a)];
+    const dirs = Array.from({ length: 12 }, (_, i) => (i / 12) * Math.PI * 2 + Math.PI / 12);
+    return (
+      <g>
+        {[0, 1, 2].map((i) => (
+          <circle key={i} cx={cx} cy={cy} r={34} fill="none" stroke={C.p} stroke-width={2} opacity={0}>
+            <animate attributeName="r" values="34;170" dur="3.6s" begin={`${-i * 1.2}s`} repeatCount="indefinite" />
+            <animate attributeName="opacity" values="0.5;0" dur="3.6s" begin={`${-i * 1.2}s`} repeatCount="indefinite" />
+          </circle>
+        ))}
+        {dirs.map((a, i) => {
+          const [x1, y1] = at(46, a);
+          const [x2, y2] = at(90, a);
+          const [x3, y3] = at(108, a);
+          const [x4, y4] = at(132, a);
+          const [x5, y5] = at(150, a);
+          const [x6, y6] = at(164, a);
+          return (
+            <g key={i}>
+              <Arrow x1={x1} y1={y1} x2={x2} y2={y2} c={C.p} w={4} />
+              <g opacity={0.65}><Arrow x1={x3} y1={y3} x2={x4} y2={y4} c={C.p} w={2.5} /></g>
+              <g opacity={0.4}><Arrow x1={x5} y1={y5} x2={x6} y2={y6} c={C.p} w={1.5} /></g>
+            </g>
+          );
+        })}
+        <Q x={cx} y={cy} r={34} s="+" />
+        <g>
+          <animateTransform attributeName="transform" type="translate" values="372 215;372 215;252 215;252 215;372 215" keyTimes="0;0.15;0.6;0.92;1" calcMode="spline" keySplines="0 0 1 1;0.7 0 1 0.6;0 0 1 1;0 0 1 1" dur="4s" repeatCount="indefinite" />
+          <Q r={14} s="-" />
+        </g>
+        <Tx x={200} y={28} s={18} c={C.p}>{t('fieldWord')}</Tx>
+        <Tx x={200} y={416} s={16}>{t('strongNear')}</Tx>
+        <Tx x={200} y={440} s={14} c={C.soft}>{t('weakFar')}</Tx>
+      </g>
+    );
+  },
+
+  'charge-count': (t) => {
+    const row = (y: number, p: number, e: number, sum: string, c: string) => (
+      <g>
+        <rect x={20} y={y} width={360} height={92} rx={14} fill="#151927" />
+        {Array.from({ length: p }, (_, i) => <Q key={`p${i}`} x={46 + i * 32} y={y + 28} r={12} s="+" />)}
+        {Array.from({ length: e }, (_, i) => <Q key={`e${i}`} x={46 + i * 32} y={y + 64} r={12} s="-" />)}
+        {/* ring the charges that have no partner */}
+        {Array.from({ length: Math.abs(p - e) }, (_, i) => (
+          <circle key={`r${i}`} cx={46 + (Math.min(p, e) + i) * 32} cy={y + (p > e ? 28 : 64)} r={15} fill="none" stroke={C.spark} stroke-width={2.5}>
+            <animate attributeName="opacity" values="1;0.2;1" dur="1.4s" repeatCount="indefinite" />
+          </circle>
+        ))}
+        <Tx x={222} y={y + 53} s={18} a="start" c={C.soft}>{`${p} − ${e} =`}</Tx>
+        <Tx x={345} y={y + 57} s={30} w={800} c={c}>{sum}</Tx>
+      </g>
+    );
+    return (
+      <g>
+        <Tx x={200} y={50} s={18}>{t('protonsMinus')}</Tx>
+        {row(80, 4, 4, '0', C.green)}
+        {row(190, 3, 5, '−2', C.e)}
+        {row(300, 5, 3, '+2', C.p)}
+      </g>
+    );
+  },
+
+  'charge-why': (t) => (
+    <g>
+      <Tx x={200} y={45} s={18}>{t('whyAmber')}</Tx>
+      {amberBlob(200, 110, 0.75)}
+      {[178, 200, 222].map((x) => <Q key={x} x={x} y={112} r={8} s="-" />)}
+      <Tx x={200} y={180} s={17} c={C.amber}>{`→ ${t('becauseE')}`}</Tx>
+      <Arrow x1={200} y1={196} x2={200} y2={228} />
+      <Tx x={200} y={258} s={18}>{t('whyElectron')}</Tx>
+      <Q x={200} y={318} r={36} s="-" />
+      {[0, 1].map((i) => (
+        <circle key={i} cx={200} cy={318} r={36} fill="none" stroke={C.e} stroke-width={2}>
+          <animate attributeName="r" values="36;70" dur="2.4s" begin={`${-i * 1.2}s`} repeatCount="indefinite" />
+          <animate attributeName="opacity" values="0.7;0" dur="2.4s" begin={`${-i * 1.2}s`} repeatCount="indefinite" />
+        </circle>
+      ))}
+      <Tx x={200} y={420} s={19} c={C.e} w={800}>{`→ ${t('justIs')}`}</Tx>
     </g>
   ),
 
@@ -453,10 +646,10 @@ const diagrams: Record<string, D> = {
   thomson: (t) => (
     <g>
       <path d="M30 180 Q30 150 60 150 L340 150 Q370 150 370 180 L370 290 Q370 320 340 320 L60 320 Q30 320 30 290 Z" fill="#9fd6ea18" stroke={C.glass} stroke-width={2.5} />
-      <rect x={160} y={170} width={120} height={12} rx={3} fill={C.p} />
-      <Tx x={220} y={162} s={16} c={C.p}>+</Tx>
-      <rect x={160} y={290} width={120} height={12} rx={3} fill={C.e} />
-      <Tx x={220} y={324} s={18} c={C.e}>−</Tx>
+      <rect x={160} y={162} width={120} height={22} rx={5} fill={C.p} />
+      <Tx x={220} y={179} s={17} c="#fff" w={800}>+   +   +</Tx>
+      <rect x={160} y={286} width={120} height={22} rx={5} fill={C.e} />
+      <Tx x={220} y={303} s={17} c="#fff" w={800}>−   −   −</Tx>
       <rect x={42} y={220} width={10} height={30} rx={3} fill={C.e} />
       <path d="M55 235 L160 235 Q230 235 360 175" fill="none" stroke={C.green} stroke-width={12} opacity={0.22} />
       <path d="M55 235 L160 235 Q230 235 360 175" fill="none" stroke={C.green} stroke-width={4} stroke-dasharray="6 14">
@@ -473,9 +666,11 @@ const diagrams: Record<string, D> = {
     return (
       <g>
         <circle cx={205} cy={250} r={150} fill="#ff5a4e33" stroke={C.p} stroke-width={2} />
-        {Array.from({ length: 14 }, (_, i) => (
-          <Tx key={i} x={95 + ((i * 53) % 220)} y={150 + ((i * 71) % 220)} s={18} c={C.p} w={800}>+</Tx>
-        ))}
+        {Array.from({ length: 14 }, (_, i) => [95 + ((i * 53) % 220), 150 + ((i * 71) % 220)])
+          .filter(([x, y]) => Math.hypot(x - 205, y - 250) < 135)
+          .map(([x, y]) => (
+            <Tx key={x} x={x} y={y} s={18} c={C.p} w={800}>+</Tx>
+          ))}
         {pts.map(([x, y], i) => (
           <g key={i}>
             <animateTransform attributeName="transform" type="translate" values={`0 0;${(i % 3) - 1} ${((i + 1) % 3) - 1};0 0`} dur={`${0.4 + (i % 4) * 0.1}s`} repeatCount="indefinite" />
@@ -489,7 +684,7 @@ const diagrams: Record<string, D> = {
     );
   },
 
-  millikan: (t) => (
+  millikan: (t, lang) => (
     <g>
       <rect x={50} y={95} width={300} height={14} rx={4} fill={C.p} />
       <Tx x={200} y={85} s={18} c={C.p}>+ + + + + + +</Tx>
@@ -512,7 +707,7 @@ const diagrams: Record<string, D> = {
       <Tx x={215} y={285} s={14} c={C.soft} a="start">{t('gravity')}</Tx>
       <Tx x={185} y={225} s={14} c={C.gold} a="end">{t('oilDrop')}</Tx>
       <Tx x={200} y={410} s={15} c={C.soft}>{t('packet')}</Tx>
-      <Tx x={200} y={438} s={20} c={C.ink}>1.6 × 10⁻¹⁹ C</Tx>
+      <Tx x={200} y={438} s={20} c={C.ink}>{lang === 'bg' ? '1,6 × 10⁻¹⁹ C' : '1.6 × 10⁻¹⁹ C'}</Tx>
     </g>
   ),
 
@@ -833,7 +1028,7 @@ const diagrams: Record<string, D> = {
       <line x1={150} y1={352} x2={250} y2={352} stroke={C.ink} stroke-width={5} />
       <line x1={165} y1={368} x2={235} y2={368} stroke={C.ink} stroke-width={5} />
       <line x1={182} y1={384} x2={218} y2={384} stroke={C.ink} stroke-width={5} />
-      <Tx x={215} y={275} s={16} c={C.e} a="start">{t('drain')}</Tx>
+      <Tx x={200} y={35} s={17} c={C.e}>{t('drain')}</Tx>
       <Tx x={200} y={425} s={17}>{t('earth')}</Tx>
     </g>
   ),
