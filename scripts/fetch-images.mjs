@@ -32,23 +32,27 @@ async function get(url) {
     if (res.status !== 429 && res.status < 500) throw new Error(`${res.status} for ${url}`);
     const wait = Math.max(Number(res.headers.get('retry-after')) || 0, 10 * 2 ** attempt);
     console.error(`  …${res.status}, waiting ${wait}s`);
+    globalThis.__retries = (globalThis.__retries ?? 0) + 1;
     await sleep(wait * 1000);
   }
   throw new Error(`gave up on ${url}`);
 }
 const getJson = async (url) => (await get(url)).json();
 
-const strip = (html = '') =>
-  html.replace(/<[^>]*>/g, '').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/\s+/g, ' ').trim();
+const strip = (html = '') => {
+  const t = html.replace(/<[^>]*>/g, '').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/\s+/g, ' ').trim();
+  const half = t.length / 2; // Commons sometimes repeats the author: "Unknown authorUnknown author"
+  return Number.isInteger(half) && t.slice(0, half) === t.slice(half) ? t.slice(0, half).trim() : t;
+};
 
 // ---------- Sources: each returns { url, credit } ----------
 
-async function commons(title) {
+async function commons(title, prefetched) {
   const params = new URLSearchParams({
     action: 'query', format: 'json', formatversion: '2', titles: title,
     prop: 'imageinfo', iiprop: 'url|extmetadata', iiurlwidth: '1080',
   });
-  const page = (await getJson(`https://commons.wikimedia.org/w/api.php?${params}`)).query.pages[0];
+  const page = prefetched ?? (await getJson(`https://commons.wikimedia.org/w/api.php?${params}`)).query.pages[0];
   if (!page?.imageinfo) throw new Error('not found');
   const ii = page.imageinfo[0];
   const m = ii.extmetadata ?? {};
@@ -107,17 +111,19 @@ async function nasa(id) {
 }
 
 async function commonsSearch(q) {
+  // One request: search results come back with their image URLs and credits.
   const params = new URLSearchParams({
     action: 'query', format: 'json', formatversion: '2', generator: 'search', gsrnamespace: '6',
-    gsrsearch: q, gsrlimit: '10', prop: 'imageinfo', iiprop: 'size|mime',
+    gsrsearch: q, gsrlimit: '10', prop: 'imageinfo', iiprop: 'url|size|mime|extmetadata', iiurlwidth: '1080',
   });
   const pages = ((await getJson(`https://commons.wikimedia.org/w/api.php?${params}`)).query?.pages ?? []).sort((a, b) => a.index - b.index);
   const hit = pages.find((p) => {
     const ii = p.imageinfo?.[0];
-    return ii && /image\/(jpeg|png|webp|tiff)/.test(ii.mime) && Math.max(ii.width, ii.height) >= 400;
+    if (!ii || !/image\/(jpeg|png|webp|tiff|svg\+xml)/.test(ii.mime)) return false;
+    return ii.mime === 'image/svg+xml' || Math.max(ii.width, ii.height) >= 400;
   });
-  if (!hit) throw new Error('no search result');
-  return commons(hit.title);
+  if (!hit) throw new Error(`no usable result among ${pages.length}`);
+  return commons(hit.title, hit);
 }
 
 function resolve(ref) {
@@ -158,6 +164,8 @@ const creditsFile = path.join(root, `src/data/${MODULE}-images.json`);
 await fs.mkdir(outDir, { recursive: true });
 const old = JSON.parse(await fs.readFile(creditsFile, 'utf8').catch(() => '{}'));
 const credits = {};
+const log = [`Run at ${new Date().toISOString()}`];
+const say = (line) => { log.push(line); console.log(line); };
 for (const [id, wanted] of Object.entries(manifest)) {
   const file = `${id}.jpg`;
   const key = JSON.stringify(wanted);
@@ -167,7 +175,7 @@ for (const [id, wanted] of Object.entries(manifest)) {
     continue;
   }
   let done = false;
-  console.log(`… ${id}`);
+  say(`… ${id}`);
   for (const ref of [wanted].flat()) {
     try {
       const { url, credit } = await resolve(ref);
@@ -178,15 +186,15 @@ for (const [id, wanted] of Object.entries(manifest)) {
         .jpeg({ quality: 78, mozjpeg: true })
         .toFile(path.join(outDir, file));
       credits[id] = { src: `images/${MODULE}/${file}`, ref, wanted: key, ...credit };
-      console.log(`✓ ${id}: ${ref}${credit.page.includes('commons') ? `  (${credit.page.split('/').pop()})` : ''}`);
+      say(`✓ ${id}: ${ref}${credit.page.includes('commons') ? `  (${credit.page.split('/').pop()})` : ''}`);
       done = true;
       break;
     } catch (e) {
-      console.error(`  ${id}: ${ref}: ${e.message}, trying the next option`);
+      say(`  ${id}: ${ref}: ${e.message} (rate-limit retries so far: ${globalThis.__retries ?? 0}), trying the next option`);
     }
   }
   if (!done) {
-    console.error(`✗ ${id}: no option worked`);
+    say(`✗ ${id}: no option worked`);
     if (old[id]) credits[id] = old[id];
   }
 }
@@ -195,4 +203,5 @@ for (const f of await fs.readdir(outDir)) {
   if (!credits[f.replace(/\.jpg$/, '')]) await fs.unlink(path.join(outDir, f));
 }
 await fs.writeFile(creditsFile, JSON.stringify(credits, null, 2) + '\n');
-console.log(`Saved ${Object.keys(credits).length} images.`);
+say(`Saved ${Object.keys(credits).length} images.`);
+await fs.writeFile(path.join(root, 'scripts/images-log.txt'), log.join('\n') + '\n');
