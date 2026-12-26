@@ -116,7 +116,25 @@ async function commonsSearch(q) {
     action: 'query', format: 'json', formatversion: '2', generator: 'search', gsrnamespace: '6',
     gsrsearch: q, gsrlimit: '10', prop: 'imageinfo', iiprop: 'url|size|mime|extmetadata', iiurlwidth: '1080',
   });
-  const pages = ((await getJson(`https://commons.wikimedia.org/w/api.php?${params}`)).query?.pages ?? []).sort((a, b) => a.index - b.index);
+  // Wikimedia sometimes answers a busy search with an error inside a normal reply: wait and ask again.
+  let pages = [];
+  for (let attempt = 0; attempt < 4; attempt++) {
+    await sleep(4000);
+    const data = await getJson(`https://commons.wikimedia.org/w/api.php?${params}`);
+    if (data.query) {
+      pages = data.query.pages.sort((a, b) => a.index - b.index);
+      break;
+    }
+    const why = data.error ? `${data.error.code}: ${data.error.info}` : `empty reply ${JSON.stringify(data).slice(0, 120)}`;
+    if (!data.error && !data.warnings) {
+      globalThis.__lastRefusal = why; // genuinely no results, but keep the reply for the log
+      break;
+    }
+    console.error(`  …search refused (${why}), waiting ${20 * (attempt + 1)}s`);
+    globalThis.__refusals = (globalThis.__refusals ?? 0) + 1;
+    globalThis.__lastRefusal = why;
+    await sleep(20000 * (attempt + 1));
+  }
   const hit = pages.find((p) => {
     const ii = p.imageinfo?.[0];
     if (!ii || !/image\/(jpeg|png|webp|tiff|svg\+xml)/.test(ii.mime)) return false;
@@ -145,7 +163,25 @@ if (process.argv[2] === '--find') {
       action: 'query', format: 'json', formatversion: '2', generator: 'search', gsrnamespace: '6',
       gsrsearch: q, gsrlimit: '12', prop: 'imageinfo', iiprop: 'size|extmetadata|mime',
     });
-    const pages = ((await getJson(`https://commons.wikimedia.org/w/api.php?${params}`)).query?.pages ?? []).sort((a, b) => a.index - b.index);
+    // Wikimedia sometimes answers a busy search with an error inside a normal reply: wait and ask again.
+  let pages = [];
+  for (let attempt = 0; attempt < 4; attempt++) {
+    await sleep(4000);
+    const data = await getJson(`https://commons.wikimedia.org/w/api.php?${params}`);
+    if (data.query) {
+      pages = data.query.pages.sort((a, b) => a.index - b.index);
+      break;
+    }
+    const why = data.error ? `${data.error.code}: ${data.error.info}` : `empty reply ${JSON.stringify(data).slice(0, 120)}`;
+    if (!data.error && !data.warnings) {
+      globalThis.__lastRefusal = why; // genuinely no results, but keep the reply for the log
+      break;
+    }
+    console.error(`  …search refused (${why}), waiting ${20 * (attempt + 1)}s`);
+    globalThis.__refusals = (globalThis.__refusals ?? 0) + 1;
+    globalThis.__lastRefusal = why;
+    await sleep(20000 * (attempt + 1));
+  }
     for (const p of pages) {
       const ii = p.imageinfo?.[0];
       if (!ii || !/image\/(jpeg|png|webp|tiff)/.test(ii.mime)) continue;
@@ -190,7 +226,7 @@ for (const [id, wanted] of Object.entries(manifest)) {
       done = true;
       break;
     } catch (e) {
-      say(`  ${id}: ${ref}: ${e.message} (rate-limit retries so far: ${globalThis.__retries ?? 0}), trying the next option`);
+      say(`  ${id}: ${ref}: ${e.message} (rate-limit retries: ${globalThis.__retries ?? 0}, search refusals: ${globalThis.__refusals ?? 0}${globalThis.__lastRefusal ? `, last: ${globalThis.__lastRefusal}` : ''}), trying the next option`);
     }
   }
   if (!done) {
