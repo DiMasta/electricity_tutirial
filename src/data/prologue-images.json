@@ -73,6 +73,16 @@
     "page": "https://wellcomecollection.org/works/g42jabzj",
     "source": "Wellcome Collection"
   },
+  "how-it-works": {
+    "src": "images/prologue/how-it-works.jpg",
+    "ref": "search:balloon hair static",
+    "wanted": "[\"search:static electricity balloon\",\"search:balloon hair static\",\"search:triboelectric effect\"]",
+    "title": "Balloons - Accidents & Wrecks - Balloon Explosion. Kite Balloon inflated with hydrogen gas ignited by static caused by soldiers hair brushing against balloon . A special non-inflammable \"Helium\" gas now being tried by the Government elimates the possibility of such an occurance",
+    "author": "Unknown authorUnknown author or not provided",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Balloons_-_Accidents_%26_Wrecks_-_Balloon_Explosion._Kite_Balloon_inflated_with_hydrogen_gas_ignited_by_static_caused_by_soldiers_hair_brushing_against_balloon_._A_special_non-inflammable_%22Helium%22_gas_now_being_tri(...)_-_NARA_-_20807632.jpg",
+    "source": "Wikimedia Commons"
+  },
   "lodestone": {
     "src": "images/prologue/lodestone.jpg",
     "ref": "File:Lodestone attracting nails.png",
@@ -94,15 +104,25 @@
     "page": "https://wellcomecollection.org/works/pua5r5gp",
     "source": "Wellcome Collection"
   },
+  "stuck": {
+    "src": "images/prologue/stuck.jpg",
+    "ref": "search:monk scribe manuscript",
+    "wanted": "[\"search:medieval scriptorium\",\"search:monk scribe manuscript\",\"search:medieval scribe\"]",
+    "title": "Portrait of Jean Miélot",
+    "author": "Jean Le Tavernier",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:The_Scribe_at_Work.jpg",
+    "source": "Wikimedia Commons"
+  },
   "baghdad": {
     "src": "images/prologue/baghdad.jpg",
-    "ref": "search:Parthian battery",
-    "wanted": "[\"search:Baghdad battery\",\"search:Parthian battery\",\"search:Khujut Rabu\"]",
-    "title": "PartherJar InnerSystem",
-    "author": "Tympanus",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "page": "https://commons.wikimedia.org/wiki/File:PartherJar_InnerSystem.jpg",
+    "ref": "search:Baghdad battery",
+    "wanted": "[\"search:Baghdad battery replica\",\"search:Baghdad battery\",\"File:PartherJar_InnerSystem.jpg\"]",
+    "title": "Ironie pile Bagdad",
+    "author": "Ironie",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "page": "https://commons.wikimedia.org/wiki/File:Ironie_pile_Bagdad.jpg",
     "source": "Wikimedia Commons"
   },
   "gilbert": {
@@ -117,12 +137,12 @@
   },
   "versorium": {
     "src": "images/prologue/versorium.jpg",
-    "ref": "search:De Magnete 1600",
-    "wanted": "[\"search:versorium\",\"search:De Magnete Gilbert\",\"search:De Magnete 1600\"]",
-    "title": "De Magnete Title Page 1628 edition",
-    "author": "Unknown author",
+    "ref": "search:versorium",
+    "wanted": "[\"search:versorium\",\"search:Gilbert versorium electroscope\",\"search:De Magnete 1600\"]",
+    "title": "Gilberts versorium needle electroscope",
+    "author": "Sylvanus Phillips Thompson",
     "license": "Public domain",
-    "page": "https://commons.wikimedia.org/wiki/File:De_Magnete_Title_Page_1628_edition.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Gilberts_versorium_needle_electroscope.png",
     "source": "Wikimedia Commons"
   },
   "browne": {
@@ -164,6 +184,16 @@
     "licenseUrl": "https://creativecommons.org/share-your-work/public-domain/pdm/",
     "page": "https://wellcomecollection.org/works/c3gu8hfz",
     "source": "Wellcome Collection"
+  },
+  "dufay": {
+    "src": "images/prologue/dufay.jpg",
+    "ref": "File:Charles François de Cisternay du Fay.jpg",
+    "wanted": "[\"File:Charles François de Cisternay du Fay.jpg\",\"search:Charles François de Cisternay du Fay\",\"search:Dufay physicien 1698\"]",
+    "title": "Charles François de Cisternay du Fay",
+    "author": "Émile Thomas (graveur)",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Charles_Fran%C3%A7ois_de_Cisternay_du_Fay.jpg",
+    "source": "Wikimedia Commons"
   },
   "leyden": {
     "src": "images/prologue/leyden.jpg",
