@@ -6,38 +6,50 @@
     "search:Malapterurus electricus"
   ],
   "torpedo": [
-    "search:Torpedo marmorata",
+    "search:Torpedo torpedo",
+    "search:torpedo ray",
     "wellcome:V0022082"
   ],
   "st-elmo": [
-    "File:St. Elmo's fire on mast of ship at sea.jpg",
-    "search:St. Elmo's fire ship mast",
+    "search:St. Elmo's fire",
+    "search:Saint Elmo's fire ship",
     "wellcome:V0025779"
   ],
   "amber": [
-    "search:Baltic amber insect inclusion"
+    "search:amber inclusion",
+    "search:Baltic amber",
+    "search:amber fossil resin"
   ],
   "thales": "wellcome:V0005771",
   "how-it-works": [
-    "search:balloon static electricity hair"
+    "search:static electricity balloon",
+    "search:balloon hair static",
+    "search:triboelectric effect"
   ],
   "lodestone": [
     "File:Lodestone attracting nails.png",
     "search:lodestone magnetite attracting"
   ],
   "china": [
-    "search:south-pointing spoon Han dynasty compass",
+    "search:south pointing spoon",
+    "search:sinan compass",
     "wellcome:L0045144"
   ],
   "stuck": [
-    "search:medieval scriptorium monk writing manuscript"
+    "search:medieval scriptorium",
+    "search:monk scribe manuscript",
+    "search:medieval scribe"
   ],
   "baghdad": [
-    "search:Baghdad battery"
+    "search:Baghdad battery",
+    "search:Parthian battery",
+    "search:Khujut Rabu"
   ],
   "gilbert": "wellcome:V0017876",
   "versorium": [
-    "search:versorium Gilbert electroscope"
+    "search:versorium",
+    "search:De Magnete Gilbert",
+    "search:De Magnete 1600"
   ],
   "browne": "wellcome:V0017779",
   "guericke": "wellcome:V0002444",
@@ -47,7 +59,9 @@
   ],
   "gray": "wellcome:L0085837",
   "dufay": [
-    "search:Charles François de Cisternay du Fay"
+    "search:Charles du Fay",
+    "search:Cisternay du Fay",
+    "search:Du Fay portrait"
   ],
   "leyden": "wellcome:V0025405",
   "nollet": "wellcome:V0025579",

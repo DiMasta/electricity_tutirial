@@ -114,7 +114,7 @@ async function commonsSearch(q) {
   const pages = ((await getJson(`https://commons.wikimedia.org/w/api.php?${params}`)).query?.pages ?? []).sort((a, b) => a.index - b.index);
   const hit = pages.find((p) => {
     const ii = p.imageinfo?.[0];
-    return ii && /image\/(jpeg|png|webp|tiff)/.test(ii.mime) && Math.max(ii.width, ii.height) >= 600;
+    return ii && /image\/(jpeg|png|webp|tiff)/.test(ii.mime) && Math.max(ii.width, ii.height) >= 400;
   });
   if (!hit) throw new Error('no search result');
   return commons(hit.title);
@@ -167,6 +167,7 @@ for (const [id, wanted] of Object.entries(manifest)) {
     continue;
   }
   let done = false;
+  console.log(`… ${id}`);
   for (const ref of [wanted].flat()) {
     try {
       const { url, credit } = await resolve(ref);
