@@ -12,13 +12,13 @@ The owner is building the Ben Eater computer and teaches kids to build it.
 
 The course is a **social-media-style card feed**, not text lessons. A home page lists modules; each module is a
 vertical, full-screen, snap-scrolling feed. Every card has:
-- one real image from a trusted open-licence library (Wellcome Collection, NASA, Wikimedia Commons), credited
-  on the back of the card,
+- one picture: a real image from a trusted open-licence library (Wellcome Collection, NASA, Wikimedia Commons),
+  credited on the back of the card, or, in "drawn" modules, a hand-built animated diagram,
 - **one sentence** under the image: the single most important fact,
 - a deeper paragraph on the back, shown when the card is **double-tapped** (it flips).
 
 No other controls for now: no buttons, quizzes or panels. Keep sentences short and vivid; keep the back to one
-paragraph. Facts must be checked. Only the Prologue module exists so far. The old text-lesson version (Module 1,
+paragraph. Facts must be checked. Modules so far: Prologue (photos) and Module 2, Electrons on the move (diagrams). The old text-lesson version (Module 1,
 widgets, quizzes, glossary, timeline, Ask panel) is in git history at commit 4373625 if it is needed again.
 
 ## Stack
@@ -38,6 +38,11 @@ npm run images       # download the files chosen in scripts/images.json
 - `src/data/modules.ts`: the modules on the picker page, and `cardsFor(module, lang)`.
 - `src/data/prologue.ts`: Prologue cards in English (`id`, `emoji`, `year?`, `front`, `back`).
   `src/data/prologue.bg.ts`: Bulgarian text under the same ids.
+- `src/data/electrons.ts` / `electrons.bg.ts`: Module 2 cards. `drawn: true` in `modules.ts` makes a module use diagrams.
+- `src/components/diagrams/Diagrams.tsx`: one animated SVG diagram per card id (viewBox 400×460), built from shared
+  parts (`Atom`, `Q` charge, `Tx` label, `Arrow`, `Block`, `Transfer`). Animation is SMIL only, so diagrams also move
+  without JavaScript (the picker cover); the feed pauses diagrams away from the current card. Colours: electrons blue
+  with −, protons red with +, neutrons grey. Diagram labels are in the `T` table in both languages.
 - `src/components/Feed.tsx`: the feed (scroll snapping, double-tap flip, progress saved in localStorage
   `sts-feed-<module>`).
 - `src/pages/[lang]/index.astro`: module picker. `src/pages/[lang]/[module]/index.astro`: the feed.

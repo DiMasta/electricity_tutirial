@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
+import Diagram from './diagrams/Diagrams';
 
 export interface FeedImage {
   src: string;
@@ -17,6 +18,7 @@ export interface FeedCard {
   front: string;
   back: string;
   img?: FeedImage;
+  diagram?: boolean; // draw the hand-built diagram named after the card id
 }
 
 interface Labels {
@@ -28,6 +30,7 @@ interface Labels {
 }
 
 interface Props {
+  lang: 'en' | 'bg';
   moduleId: string;
   cards: FeedCard[];
   homeHref: string;
@@ -36,7 +39,7 @@ interface Props {
 
 const HINT_KEY = 'sts-hint-flip-done';
 
-export default function Feed({ moduleId, cards, homeHref, labels }: Props) {
+export default function Feed({ moduleId, cards, homeHref, labels, lang }: Props) {
   const feedRef = useRef<HTMLDivElement>(null);
   const [current, setCurrent] = useState(0);
   const [flipped, setFlipped] = useState<Record<string, boolean>>({});
@@ -82,6 +85,16 @@ export default function Feed({ moduleId, cards, homeHref, labels }: Props) {
     Array.from(feed.children).forEach((c) => io.observe(c));
     return () => io.disconnect();
   }, []);
+
+  // Run diagram animations only on the card in view and its neighbours.
+  useEffect(() => {
+    const still = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    feedRef.current?.querySelectorAll<SVGSVGElement>('svg.diagram').forEach((svg) => {
+      const i = Number((svg.closest('.slot') as HTMLElement | null)?.dataset.index);
+      if (!still && Math.abs(i - current) <= 1) svg.unpauseAnimations();
+      else svg.pauseAnimations();
+    });
+  }, [current]);
 
   function toggle(id: string, x: number, y: number) {
     const now = Date.now();
@@ -137,8 +150,10 @@ export default function Feed({ moduleId, cards, homeHref, labels }: Props) {
             >
               <div class="card-inner">
                 <div class="face front" aria-hidden={flipped[c.id] ? 'true' : undefined}>
-                  <div class="media">
-                    {c.img ? (
+                  <div class={`media ${c.diagram ? 'drawn' : ''}`}>
+                    {c.diagram ? (
+                      <Diagram name={c.id} lang={lang} label={c.front} />
+                    ) : c.img ? (
                       <>
                         <img class="blur" src={c.img.src} alt="" aria-hidden="true" loading={i < 2 ? 'eager' : 'lazy'} decoding="async" />
                         <img class="photo" src={c.img.src} alt={c.img.title} loading={i < 2 ? 'eager' : 'lazy'} decoding="async" draggable={false} />

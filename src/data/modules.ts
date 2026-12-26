@@ -2,6 +2,8 @@
 import type { Lang, Localized } from '../i18n/ui';
 import { prologueCards, type Card } from './prologue';
 import { prologueBg } from './prologue.bg';
+import { electronCards } from './electrons';
+import { electronsBg } from './electrons.bg';
 import images from './prologue-images.json';
 import type { FeedCard, FeedImage } from '../components/Feed';
 
@@ -10,9 +12,11 @@ export interface Module {
   kicker: Localized;
   title: Localized;
   blurb: Localized;
-  cover: string; // card id whose image is the cover
+  cover: string; // card id whose image (or diagram) is the cover
   cards: Card[];
   bg: Record<string, Partial<Card>>;
+  drawn?: boolean; // cards use hand-built diagrams instead of photos
+  done: Localized; // text on the final card
 }
 
 export const modules: Module[] = [
@@ -27,6 +31,27 @@ export const modules: Module[] = [
     cover: 'franklin',
     cards: prologueCards,
     bg: prologueBg,
+    done: {
+      en: 'You now know how humanity discovered electricity.',
+      bg: 'Вече знаеш как човечеството открило електричеството.',
+    },
+  },
+  {
+    id: 'electrons',
+    kicker: { en: 'Module 2', bg: 'Модул 2' },
+    title: { en: 'Electrons on the move', bg: 'Електрони в движение' },
+    blurb: {
+      en: 'What electrons are, how we found them, and why they jump from one thing to another.',
+      bg: 'Какво са електроните, как ги открихме и защо прескачат от едно нещо на друго.',
+    },
+    cover: 'atom',
+    cards: electronCards,
+    bg: electronsBg,
+    drawn: true,
+    done: {
+      en: 'You now know what electrons are and why they move between objects.',
+      bg: 'Вече знаеш какво са електроните и защо се местят между предметите.',
+    },
   },
 ];
 
@@ -47,7 +72,8 @@ export function cardsFor(m: Module, lang: Lang): FeedCard[] {
       year: tr.year ?? c.year,
       front: tr.front ?? c.front,
       back: tr.back ?? c.back,
-      img: imageFor(c.id),
+      img: m.drawn ? undefined : imageFor(c.id),
+      diagram: m.drawn,
     };
   });
 }

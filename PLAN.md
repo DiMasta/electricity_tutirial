@@ -6,7 +6,8 @@
 > roadmap, but each will be told as cards. The old text lessons are in git history (commit 4373625).
 >
 > Status: The Prologue is complete: 27 cards in English and Bulgarian, each with a checked, credited image
-> (Wellcome Collection, NASA, Wikimedia Commons).
+> (Wellcome Collection, NASA, Wikimedia Commons). Module 2, Electrons on the move, is complete: 32 cards with
+> hand-built animated diagrams (what electrons are, how they were discovered, why they move between objects).
 
 ## Goal
 

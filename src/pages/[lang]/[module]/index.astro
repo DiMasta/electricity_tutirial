@@ -14,10 +14,10 @@ const labels = {
   flipHint: t(lang, 'feed.flipHint'),
   imageBy: t(lang, 'feed.imageBy'),
   doneTitle: t(lang, 'feed.doneTitle'),
-  doneText: t(lang, 'feed.doneText'),
+  doneText: m.done[lang],
   doneLink: t(lang, 'feed.doneLink'),
 };
 ---
 <AppLayout lang={lang} title={`${m.title[lang]} · ${t(lang, 'site.title')}`} description={m.blurb[lang]} htmlClass="feed-page">
-  <Feed client:load moduleId={m.id} cards={cardsFor(m, lang)} homeHref={href(lang)} labels={labels} />
+  <Feed client:load lang={lang} moduleId={m.id} cards={cardsFor(m, lang)} homeHref={href(lang)} labels={labels} />
 </AppLayout>

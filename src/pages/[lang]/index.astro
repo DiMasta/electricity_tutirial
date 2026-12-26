@@ -3,6 +3,7 @@ import AppLayout from '../../layouts/AppLayout.astro';
 import { langs, languages, t, type Lang } from '../../i18n/ui';
 import { href, switchLang } from '../../i18n/paths';
 import { modules, imageFor } from '../../data/modules';
+import Diagram from '../../components/diagrams/Diagrams';
 
 export function getStaticPaths() {
   return langs.map((lang) => ({ params: { lang } }));
@@ -23,10 +24,11 @@ const lang = Astro.params.lang as Lang;
     <p class="lead">{t(lang, 'picker.lead')}</p>
     <div class="modules">
       {modules.map((m) => {
-        const cover = imageFor(m.cover);
+        const cover = m.drawn ? undefined : imageFor(m.cover);
         return (
           <a class="module" href={href(lang, m.id)} data-module={m.id} data-total={m.cards.length + 1}>
             {cover && <img src={cover.src} alt="" loading="eager" />}
+            {m.drawn && <div class="cover-drawn"><Diagram name={m.cover} lang={lang} label="" /></div>}
             <div class="shade" />
             <div class="info">
               <span class="kicker">{m.kicker[lang]}</span>
