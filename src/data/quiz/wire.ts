@@ -1,5 +1,5 @@
 // Quiz bank for Module 3, The copper wire. Every text is [English, Bulgarian].
-import { int, loc, mc, options, pick, pictures, same, shuffle, signed, tf, type L, type Source } from './types';
+import { int, loc, mc, options, pick, pictures, same, shuffle, signed, tf, timeline, type L, type Source } from './types';
 
 /** Two equal metal balls with random charges share them through a wire. */
 const evenOut: Source = {
@@ -73,10 +73,37 @@ const whichConducts: Source = {
   },
 };
 
+/** How much copper is in a load of rock? */
+const oreTruck: Source = {
+  id: 'gen-ore',
+  card: 'ore',
+  kind: 'generated',
+  make: () => {
+    const n = int(2, 9);
+    const kg = (x: number): L => [`About ${x} kilograms`, `Около ${x} килограма`];
+    return {
+      id: 'gen-ore',
+      card: 'ore',
+      q: loc([`A tractor brings ${n} tonnes of rock from a copper mine. How much copper is in it?`, `Трактор докарва ${n} тона скала от медна мина. Колко мед има в нея?`]),
+      options: options(kg(n * 5), [kg(n * 50), kg(n * 200), kg(n * 500)]),
+      why: loc([`Each tonne holds only about 5 kilograms: ${n} × 5 = ${n * 5}.`, `Във всеки тон има само около 5 килограма: ${n} × 5 = ${n * 5}.`]),
+    };
+  },
+};
+
 export const wireQuiz: Source[] = [
   evenOut,
   lemonVolts,
   whichConducts,
+  timeline([
+    { card: 'nugget', year: -8000, label: ['The first copper beads', 'Първите медни мъниста'] },
+    { card: 'green-stone', year: -5000, label: ['Copper made from green stone', 'Мед от зелен камък'] },
+    { card: 'gray-wire', year: 1729, label: ['Gray’s silk and brass threads', 'Копринените и месинговите нишки на Грей'] },
+    { card: 'volta-again', year: 1800, label: ['Volta’s battery', 'Батерията на Волта'] },
+    { card: 'davy', year: 1821, label: ['Davy compares the metals', 'Дейви сравнява металите'] },
+    { card: 'telegraph', year: 1844, label: ['Morse’s telegraph line', 'Телеграфната линия на Морз'] },
+    { card: 'purity', year: 1857, label: ['Impurities found to spoil copper', 'Открито е, че примесите развалят медта'] },
+  ], 5),
 
   // ---------- Why copper ----------
   mc('road-job', 'road', ['What is the job of a wire?', 'Каква е работата на жицата?'], ['To give electrons a path', 'Да дава път на електроните'], [
@@ -147,6 +174,93 @@ export const wireQuiz: Source[] = [
     ['It stops electrons from passing', 'Спира преминаването на електрони'],
     ['It is lighter than aluminium', 'По-леко е от алуминия'],
   ], ['Gold is only third in the ranking, but it stays clean for years.', 'Златото е едва трето в класацията, но остава чисто с години.']),
+  mc('davy-second', 'davy', ['What did Humphry Davy compare in 1821?', 'Какво сравнил Хъмфри Дейви през 1821 г.?'], ['How well different metals conduct', 'Колко добре провеждат различните метали'], [
+    ['How bright different lamps can shine', 'Колко ярко светят различните лампи'],
+    ['How heavy different batteries are', 'Колко тежки са различните батерии'],
+    ['How fast different fish can swim', 'Колко бързо плуват различните риби'],
+    ['How loud different sparks can be', 'Колко шумни са различните искри'],
+  ], ['Silver came first and copper a close second, while iron did far worse.', 'Среброто било първо, медта плътно зад него, а желязото се справило много по-зле.']),
+  mc('davy-longer', 'davy', ['What happens if you make a wire longer?', 'Какво става, ако удължиш жицата?'], ['It carries less current', 'Пропуска по-малко ток'], [
+    ['It carries more current', 'Пропуска повече ток'],
+    ['It turns into an insulator', 'Превръща се в изолатор'],
+    ['It becomes a battery', 'Става батерия'],
+    ['Nothing changes at all', 'Нищо не се променя'],
+  ], ['Davy noticed it in 1821: with the same battery, a longer wire lets less current through.', 'Дейви го забелязал през 1821 г.: при една и съща батерия по-дългата жица пропуска по-малко ток.']),
+  mc('telegraph-job', 'telegraph', ['What was the first big job of copper wire?', 'Коя била първата голяма работа на медната жица?'], ['Carrying telegraph messages', 'Да пренася телеграми'], [
+    ['Lighting up whole cities', 'Да осветява цели градове'],
+    ['Connecting computer chips', 'Да свързва компютърни чипове'],
+    ['Heating water in kitchens', 'Да топли вода в кухните'],
+    ['Pulling electric trains', 'Да движи електрически влакове'],
+  ], ['In 1844 Morse sent dots and dashes along 60 kilometres of copper wire. Lamps came decades later.', 'През 1844 г. Морз пратил точки и тирета по 60 километра медна жица. Лампите дошли десетилетия по-късно.']),
+  mc('telegraph-iron', 'telegraph', ['Why did many early telegraph lines use iron, though copper conducts better?', 'Защо много от първите телеграфни линии били от желязо, щом медта провежда по-добре?'], ['Soft copper stretched and sagged', 'Меката мед се разтягала и провисвала'], [
+    ['Iron conducts better in the rain', 'Желязото провежда по-добре в дъжда'],
+    ['Copper was unknown at that time', 'По онова време медта била непозната'],
+    ['Birds kept stealing the copper', 'Птиците крадели медта'],
+    ['Copper made the messages slower', 'Медта забавяла съобщенията'],
+  ], ['Iron was stronger, but conducted about six times worse. From 1877 copper could be made hard enough.', 'Желязото било по-здраво, но провеждало около шест пъти по-лошо. От 1877 г. можели да правят достатъчно твърда мед.']),
+  mc('purity-why', 'purity', ['Why must copper for wires be extremely pure?', 'Защо медта за жици трябва да е изключително чиста?'], ['Electrons bump into foreign atoms', 'Електроните се блъскат в чуждите атоми'], [
+    ['Impure copper is a dangerous magnet', 'Нечистата мед е опасен магнит'],
+    ['Foreign atoms eat up the electrons', 'Чуждите атоми изяждат електроните'],
+    ['Impure copper melts in the sunshine', 'Нечистата мед се топи на слънце'],
+    ['Plastic won’t stick to impure copper', 'Пластмасата не лепне по нечиста мед'],
+  ], ['William Thomson found that tiny impurities could cost 30 to 40 per cent of the current.', 'Уилям Томсън открил, че нищожни примеси могат да отнемат 30–40 процента от тока.']),
+
+  // ---------- From rock to wire ----------
+  mc('nugget-how', 'nugget', ['How did people get their very first copper?', 'Как хората се сдобили с първата си мед?'], ['They picked up lumps of it', 'Намерили буци от нея на земята'], [
+    ['They melted old coins', 'Стопили стари монети'],
+    ['They boiled sea water', 'Изпарили морска вода'],
+    ['They burned amber', 'Изгорили кехлибар'],
+    ['They dug mile-deep mines', 'Изкопали мини, дълбоки километър'],
+  ], ['Copper can be found as pure metal in nature. About 10,000 years ago people hammered it into beads.', 'Медта се среща в природата като чист метал. Преди около 10 000 години хората изчуквали от нея мъниста.']),
+  tf('nugget-bend', 'nugget', ['A lump of pure copper bends when you hammer it.', 'Буца чиста мед се огъва, когато я удряш с чук.'], ['A lump of pure copper shatters like stone when you hammer it.', 'Буца чиста мед се пръска като камък, когато я удряш с чук.'], ['The shared sea of electrons holds the atoms together even when they slide past each other.', 'Общото море от електрони държи атомите заедно дори когато се плъзгат един покрай друг.']),
+  mc('green-what', 'green-stone', ['What do you need to turn green malachite into copper?', 'Какво ти трябва, за да превърнеш зеления малахит в мед?'], ['A very hot charcoal fire', 'Много горещ огън от дървени въглища'], [
+    ['A strong magnet', 'Силен магнит'],
+    ['Cold salty water and time', 'Студена солена вода и много време'],
+    ['Bright sunlight for a week', 'Ярка слънчева светлина цяла седмица'],
+    ['A lump of amber and wool', 'Парче кехлибар и малко вълна'],
+  ], ['The carbon in the charcoal pulls the oxygen away and leaves the metal.', 'Въглеродът от дървените въглища отнема кислорода и остава металът.']),
+  mc('green-where', 'green-stone', ['One of Europe’s oldest copper mines, Ai Bunar, is near which city?', 'Край кой град е Аи бунар, една от най-старите медни мини в Европа?'], ['Stara Zagora', 'Стара Загора'], [
+    ['Varna', 'Варна'],
+    ['Athens', 'Атина'],
+    ['Rome', 'Рим'],
+    ['Belgrade', 'Белград'],
+  ], ['Miners dug green ore there with deer antlers more than 6,000 years ago.', 'Преди повече от 6000 години миньорите копаели там зелена руда с еленови рога.']),
+  oreTruck,
+  mc('mine-why', 'mine', ['Why are copper mines so enormous?', 'Защо медните мини са толкова огромни?'], ['There is very little copper in the rock', 'В скалата има съвсем малко мед'], [
+    ['Copper can only be found at the Earth’s core', 'Мед има само в ядрото на Земята'],
+    ['The trucks need a lot of room to turn', 'На камионите им трябва много място за завиване'],
+    ['Copper grows back if the hole is large', 'Медта израства отново, ако дупката е голяма'],
+    ['The holes are needed to store rainwater', 'Дупките са нужни за събиране на дъждовна вода'],
+  ], ['With about half a per cent of copper, 200 tonnes of rock are needed for each tonne of metal.', 'При около половин процент мед за всеки тон метал са нужни 200 тона скала.']),
+  mc('bubbles-how', 'bubbles', ['How are copper grains separated from the ground stone?', 'Как се отделят медните зрънца от смления камък?'], ['They float up with bubbles', 'Изплуват с мехурчета'], [
+    ['They are picked by hand', 'Събират се на ръка'],
+    ['A magnet pulls them out', 'Извлича ги магнит'],
+    ['The wind blows them away', 'Отвява ги вятърът'],
+    ['They dissolve in sea water', 'Разтварят се в морска вода'],
+  ], ['An oily coat makes the copper minerals cling to air bubbles, while wet stone sinks. Copper isn’t magnetic.', 'Масленият слой кара медните минерали да се залепват за мехурчетата, а мокрият камък потъва. Медта не е магнитна.']),
+  mc('furnace-pure', 'furnace', ['Copper from the furnace is 99% pure. Is that good enough for wires?', 'Медта от пещта е 99% чиста. Стига ли това за жици?'], ['No, it must be cleaned further', 'Не, трябва да се пречисти още'], [
+    ['Yes, it is ready to be used', 'Да, готова е за употреба'],
+    ['No, it is too pure for wires', 'Не, твърде чиста е за жици'],
+    ['Yes, but only for red wires', 'Да, но само за червени жици'],
+  ], ['Even 1% of other metals spoils it. Electricity then cleans it to 99.99%.', 'Дори 1% други метали я разваля. После електричеството я пречиства до 99,99%.']),
+  mc('refine-how', 'refine', ['What cleans copper to 99.99%?', 'Какво пречиства медта до 99,99%?'], ['An electric current in an acid bath', 'Електрически ток във вана с киселина'], [
+    ['A very long wash in soapy water', 'Много дълго пране в сапунена вода'],
+    ['Hammering it for several days', 'Няколко дни удряне с чук'],
+    ['Freezing it and then breaking it', 'Замразяване, а после счупване'],
+    ['Polishing it with a woollen cloth', 'Лъскане с вълнен плат'],
+  ], ['Copper ions swim from the dirty plus plate to the clean minus plate and leave the dirt behind.', 'Медните йони плуват от мръсната плоча (плюс) към чистата (минус) и оставят примесите.']),
+  mc('refine-way', 'refine', ['Copper ions in the refining bath are positive. Which plate do they swim to?', 'Медните йони във ваната са положителни. Към коя плоча плуват?'], ['The minus plate', 'Към минуса'], [
+    ['The plus plate', 'Към плюса'],
+    ['Both plates equally', 'Поравно към двете'],
+    ['Neither: they sink', 'Към никоя: потъват'],
+  ], ['Opposites attract. At the minus plate each ion gets its two electrons back and becomes copper metal again.', 'Разноименните заряди се привличат. На минуса всеки йон си получава двата електрона и пак става метал.']),
+  mc('draw-how', 'draw', ['How is a thick copper rod made into thin wire?', 'Как дебелият меден прът става тънка жица?'], ['It is pulled through small holes', 'Изтегля се през малки дупки'], [
+    ['It is cut into strips with a saw', 'Нарязва се на ивици с трион'],
+    ['It is poured out like honey', 'Излива се като мед от пчели'],
+    ['It is knitted from copper dust', 'Изплита се от меден прах'],
+    ['It is dissolved and then dried', 'Разтваря се, а после се суши'],
+  ], ['Each hole is a little narrower than the one before, so the copper gets thinner and longer.', 'Всяка дупка е малко по-тясна от предишната, затова медта става по-тънка и по-дълга.']),
+  tf('draw-lost', 'draw', ['When a rod is pulled into wire, no copper is lost: it only gets longer.', 'Когато прътът се изтегля на жица, мед не се губи: той само става по-дълъг.'], ['When a rod is pulled into wire, most of the copper is scraped off.', 'Когато прътът се изтегля на жица, повечето мед се изстъргва.'], ['One metre of rod 8 millimetres thick becomes about 156 metres of breadboard wire.', 'От един метър прът с дебелина 8 милиметра излизат около 156 метра жица за макетна платка.']),
   mc('coat-why', 'coat', ['Why do wires have a plastic coat?', 'Защо жиците имат пластмасова обвивка?'], ['So electrons can’t escape where wires touch', 'За да не минават електрони там, където жиците се допират'], [
     ['So the electrons stay warm and move faster', 'За да са на топло електроните и да се движат по-бързо'],
     ['Because plastic conducts better than copper', 'Защото пластмасата провежда по-добре от медта'],
@@ -343,6 +457,11 @@ export const wireQuiz: Source[] = [
   ...pictures({
     sea: ['Free electrons roaming through copper', 'Свободни електрони, които бродят из медта'],
     'stuck-home': ['Electrons that stay with their atoms', 'Електрони, които не напускат атомите си'],
+    telegraph: ['A telegraph line at work', 'Телеграфна линия в действие'],
+    nugget: ['Hammering a lump of copper', 'Изчукване на буца мед'],
+    mine: ['Trucks in an open mine', 'Камиони в открит рудник'],
+    bubbles: ['Bubbles lifting copper grains', 'Мехурчета, които издигат медни зрънца'],
+    draw: ['A rod being pulled into wire', 'Прът, който се изтегля на жица'],
     coat: ['A wire seen from its cut end', 'Жица, гледана в разрез'],
     lemon: ['A battery made from a lemon', 'Батерия, направена от лимон'],
     juice: ['Ions moving through juice', 'Йони, които се движат през сок'],

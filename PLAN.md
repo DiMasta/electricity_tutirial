@@ -8,7 +8,8 @@
 > Status: The Prologue is complete: 27 cards in English and Bulgarian, each with a checked, credited image
 > (Wellcome Collection, NASA, Wikimedia Commons). Module 2, Electrons on the move, is complete: 38 cards with
 > hand-built animated diagrams (what electrons are, what charge is, how electrons were discovered, why they move
-> between objects). Module 3, The copper wire, is complete: 28 cards with diagrams (why copper conducts, one quick rush
+> between objects). Module 3, The copper wire, is complete: 39 cards with diagrams (why copper conducts, how it was
+> chosen for wires, from rock to wire, one quick rush
 > between two charged balls, the lemon battery, wires on a breadboard). Every module has a random quiz, and a top bar
 > with back, quiz and language switch. Next: the resistor (opened with a light bulb), then LED, capacitor, transistor,
 > logic gates and the computer.

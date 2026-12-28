@@ -1,4 +1,4 @@
-// Module 3: the copper wire. Why metal lets electrons through, what a wire does between charged things,
+// Module 3: the copper wire. Why metal lets electrons through, how copper was chosen and is made, what a wire does between charged things,
 // and how a lemon keeps the flow going. Diagrams with the same names are in src/components/diagrams/wire.tsx.
 // English text lives here; Bulgarian text lives in wire.bg.ts under the same ids.
 import type { Card } from './prologue';
@@ -43,16 +43,87 @@ export const wireCards: Card[] = [
     back: 'Gray and his friend Granville Wheler were sending electricity along a long string hung on thin silk threads. Under the weight the silk broke, so they hung the string on brass wire that was just as thin. Suddenly nothing reached the far end: the electricity was escaping through the brass. So thickness didn’t matter, the material did. John Desaguliers later gave the two kinds their names: conductors and insulators.',
   },
   {
+    id: 'davy',
+    emoji: '🏁',
+    year: '1821',
+    front: 'Humphry Davy raced electricity through wires of different metals: silver came first, copper right behind it.',
+    back: 'After Gray, everyone knew that metals conduct. But which one is best? With Volta’s battery there was at last a steady current to test them with. Davy compared wires of silver, copper, gold, iron and other metals, and found big differences: iron did far worse than copper. He also saw that a longer wire carries less, and that a hot wire conducts worse than a cold one. That is how copper became the metal for wires.',
+  },
+  {
     id: 'podium',
     emoji: '🥈',
     front: 'Copper is only the second-best conductor: silver beats it, but silver costs far too much for wires.',
     back: 'Silver conducts about 6% better than copper and costs many times more. Gold comes third, and it is used where corrosion would be a problem, such as thin coatings on plugs and connectors, because it never tarnishes. Aluminium is fourth, but so light and cheap that the big power lines between pylons are made of it. For nearly everything else, copper wins.',
   },
   {
+    id: 'telegraph',
+    emoji: '📨',
+    year: '1844',
+    front: 'Copper wire got its first big job in the telegraph: in 1844 it carried a message 60 kilometres in an instant.',
+    back: 'Samuel Morse first tried to bury the wire between Washington and Baltimore, but the buried line failed. So he hung copper wire on wooden poles, and on 24 May 1844 sent “What hath God wrought” in dots and dashes. There was one problem: soft copper stretches and sags under its own weight. Many later lines used iron instead, which is stronger but conducts about six times worse. In 1877 a way was found to make copper wire hard, and it took over again.',
+  },
+  {
+    id: 'purity',
+    emoji: '🔬',
+    year: '1857',
+    front: 'While a cable was being laid under the Atlantic, William Thomson found that a pinch of dirt can ruin copper.',
+    back: 'Some pieces of the cable’s copper wire conducted far worse than others, though they all looked the same. Thomson, later known as Lord Kelvin, traced it to tiny amounts of other metals left over from the ore: they could cost 30 or 40 per cent of the current. Foreign atoms are like stones on a smooth road, and electrons bump into them. Since then, copper for wires has to be extremely pure.',
+  },
+
+  // ---------- From rock to wire ----------
+  {
+    id: 'nugget',
+    emoji: '🪨',
+    front: 'The first copper was simply picked up from the ground, about 10,000 years ago, and hammered into beads.',
+    back: 'Copper is one of the few metals that can be found as pure metal in nature, in reddish lumps. People in what is now Turkey noticed that these “stones” didn’t break when they were hit: they bent. So they hammered them into beads, hooks and needles. Copper bends so well for the same reason that it conducts: its shared sea of electrons holds the atoms together even when they slide past each other.',
+  },
+  {
+    id: 'green-stone',
+    emoji: '🔥',
+    front: 'About 7,000 years ago, people in the Balkans found out how to turn green stone into copper with fire.',
+    back: 'The green stone is malachite: copper bound to oxygen and carbon. In a very hot charcoal fire the carbon pulls the oxygen away, and shiny drops of copper run out. The oldest known traces of this were found at Belovode in Serbia. One of Europe’s oldest copper mines is in Bulgaria: Ai Bunar near Stara Zagora, where miners dug out green ore with deer antlers more than 6,000 years ago.',
+  },
+  {
+    id: 'ore',
+    emoji: '⚖️',
+    front: 'Today a whole tonne of rock from a copper mine gives only about 5 kilograms of copper.',
+    back: 'The easy lumps are long gone. Copper now comes from ore: ordinary-looking rock with tiny grains of copper minerals inside, about half a per cent on average. It is still worth the trouble. Those 5 kilograms are enough for about 1.7 kilometres of breadboard wire, which is far more than your 8-bit computer needs.',
+  },
+  {
+    id: 'mine',
+    emoji: '🚛',
+    front: 'That is why copper mines are among the biggest holes people have ever dug.',
+    back: 'The Bingham Canyon mine in the USA is about 1.2 kilometres deep and 4 kilometres wide. Explosives break the rock, and trucks as big as houses carry some 300 tonnes at a time up the terraces. One such load holds about one and a half tonnes of copper. Bulgaria is a copper country too: the Medet mine near Panagyurishte was once the largest open copper mine in Europe, and the Asarel mine next to it is still working.',
+  },
+  {
+    id: 'bubbles',
+    emoji: '🛁',
+    front: 'The rock is ground to powder and given a bubble bath: the copper grains float up on the bubbles, and the stone sinks.',
+    back: 'This trick is called flotation. The powder is mixed with water and a little of a special oily substance that sticks only to the copper minerals and makes them hate water. When air is blown in, they cling to the bubbles and ride up into the foam, while the wet grains of stone stay behind. The foam is skimmed off and dried. Now the powder is about a quarter copper instead of half a per cent.',
+  },
+  {
+    id: 'furnace',
+    emoji: '🌋',
+    front: 'A furnace at about 1,250 °C melts the powder, burns off the sulphur and leaves copper that is about 99% pure.',
+    back: 'In most ores copper is bound to iron and sulphur. In the furnace, sulphur burns away as a gas, which is caught and made into sulphuric acid, and iron floats on top as a glassy slag that can be poured off. The heavy liquid copper is cast into thick plates. 99% sounds excellent, but remember Thomson: for a good wire, that last 1% is far too much dirt.',
+  },
+  {
+    id: 'refine',
+    emoji: '✨',
+    front: 'The last bit of dirt is removed by electricity itself: copper ions swim from a dirty plate to a clean one.',
+    back: 'Both plates hang in a bath of acid and are connected to a power supply. On the plus plate copper atoms leave two electrons behind and dissolve as ions. They cross the bath to the minus plate, get two electrons back and settle there as copper that is 99.99% pure. The dirt stays behind, and part of that dirt is gold and silver, which sink to the bottom as valuable mud. So electricity makes the copper that carries electricity.',
+  },
+  {
+    id: 'draw',
+    emoji: '🪢',
+    front: 'A finger-thick copper rod is pulled through smaller and smaller holes until it is a thin wire.',
+    back: 'Pure copper is cast and rolled into a rod 8 millimetres thick. Then it is pulled, cold, through a row of very hard dies, each hole a little narrower than the last. No copper is lost: it only gets thinner and longer. One metre of rod becomes about 156 metres of breadboard wire. The pulling makes the copper hard and springy, which is what telegraph lines needed. For soft wire that bends easily, it is warmed up again.',
+  },
+  {
     id: 'coat',
     emoji: '🧥',
     front: 'A wire wears a plastic coat: copper carries the electrons, plastic keeps them in.',
-    back: 'If two bare wires touch, electrons take the shortcut and the circuit goes wrong. The coat prevents that, and protects you too. For a breadboard you strip about 7 millimetres off each end, so that bare copper can touch the metal clips inside the holes. The colours of the coat mean nothing to the electrons, but they help you: most builders use red for plus and black for ground.',
+    back: 'The coat goes on last: melted plastic is squeezed around the finished wire. If two bare wires touch, electrons take the shortcut and the circuit goes wrong. The coat prevents that, and protects you too. For a breadboard you strip about 7 millimetres off each end, so that bare copper can touch the metal clips inside the holes. The colours of the coat mean nothing to the electrons, but they help you: most builders use red for plus and black for ground.',
   },
 
   // ---------- One quick rush ----------

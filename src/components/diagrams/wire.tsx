@@ -149,6 +149,16 @@ const Cross = ({ x, y, r = 16 }: { x: number; y: number; r?: number }) => (
   <path d={`M${x - r} ${y - r} L${x + r} ${y + r} M${x + r} ${y - r} L${x - r} ${y + r}`} stroke={C.p} stroke-width={7} stroke-linecap="round" />
 );
 
+const Flame = ({ x, y, s = 1, at = 0 }: { x: number; y: number; s?: number; at?: number }) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`}>
+    <g>
+      <animateTransform attributeName="transform" type="scale" values="1 1;0.92 1.16;1.05 0.9;1 1" dur="0.8s" begin={`${-at}s`} repeatCount="indefinite" />
+      <path d="M-20 0 C-34 -26 -12 -34 -8 -66 C10 -48 6 -36 16 -30 C20 -36 20 -42 20 -46 C34 -26 30 -10 20 0 Z" fill="#ff7a2e" />
+      <path d="M-10 0 C-18 -14 -4 -20 -2 -36 C10 -24 16 -12 10 0 Z" fill={C.spark} />
+    </g>
+  </g>
+);
+
 // ---------- One diagram per card ----------
 
 export const wireDiagrams: Record<string, (l: L) => JSX.Element> = {
@@ -296,6 +306,28 @@ export const wireDiagrams: Record<string, (l: L) => JSX.Element> = {
     );
   },
 
+  davy: (l) => {
+    // the time to cross is in proportion to how well each metal conducts
+    const lane = (y: number, name: string, c: string, dur: number, n: number, place: string) => (
+      <g>
+        <Tx x={30} y={y - 24} s={17} a="start">{name}</Tx>
+        <rect x={30} y={y - 14} width={290} height={28} rx={14} fill={c} />
+        <Flow d={`M44 ${y} H306`} n={n} dur={dur} r={9} />
+        <Tx x={356} y={y + 10} s={28} w={800}>{place}</Tx>
+      </g>
+    );
+    return (
+      <g>
+        <Tx x={200} y={44} s={18}>{l('same push, different metals', 'еднакъв тласък, различни метали')}</Tx>
+        {lane(112, l('silver', 'сребро'), '#cfd5df', 2, 5, '🥇')}
+        {lane(196, l('copper', 'мед'), K.copper, 2.12, 5, '🥈')}
+        {lane(280, l('gold', 'злато'), C.gold, 2.9, 5, '🥉')}
+        {lane(364, l('iron', 'желязо'), '#6f7686', 12, 5, '🐢')}
+        <Tx x={200} y={424} s={15} c={C.soft}>{l('iron: about 6 times worse than copper', 'желязо: около 6 пъти по-лошо от медта')}</Tx>
+      </g>
+    );
+  },
+
   podium: (l) => {
     const step = (x: number, h: number, n: string, name: string, c: string, note?: string) => (
       <g>
@@ -318,6 +350,323 @@ export const wireDiagrams: Record<string, (l: L) => JSX.Element> = {
         </circle>
         <Tx x={154} y={338} s={22} c="#1c1408" w={800}>✓</Tx>
         <Tx x={200} y={428} s={15} c={K.copperLight}>{l('copper: great and affordable', 'медта: отлична и достъпна')}</Tx>
+      </g>
+    );
+  },
+
+  telegraph: (l) => {
+    const wire = 'M52 262 V170 Q126 206 200 170 Q274 206 348 170 V262';
+    const pole = (x: number) => (
+      <g>
+        <rect x={x - 5} y={150} width={10} height={172} fill="#7a5533" />
+        <rect x={x - 22} y={160} width={44} height={8} rx={2} fill="#7a5533" />
+      </g>
+    );
+    return (
+      <g>
+        <rect x={0} y={320} width={400} height={8} fill="#4c7a4f" />
+        {pole(52)}{pole(200)}{pole(348)}
+        <Wire d={wire} w={5} />
+        {/* the first letters of the message, W and H: • — —   • • • • */}
+        {[0.56, 0.48, 0.38, 0.26, 0.2, 0.14, 0.08].map((at, i) => (
+          <Along key={at} d={wire} dur={4} at={at}>
+            <rect x={i === 1 || i === 2 ? -15 : -7} y={-7} width={i === 1 || i === 2 ? 30 : 14} height={14} rx={7} fill={C.spark} />
+          </Along>
+        ))}
+        {/* the key that sends, and the sounder that clicks */}
+        <rect x={24} y={300} width={64} height={12} rx={3} fill="#a4763f" />
+        <g>
+          <animateTransform attributeName="transform" type="rotate" values="-7 80 290;0 80 290;-7 80 290;0 80 290;0 80 290;-7 80 290" keyTimes="0;0.1;0.2;0.3;0.6;1" dur="3s" repeatCount="indefinite" />
+          <rect x={28} y={286} width={56} height={6} rx={3} fill={C.gold} />
+          <circle cx={34} cy={280} r={8} fill="#1c2230" stroke={C.gold} stroke-width={2} />
+        </g>
+        <rect x={318} y={276} width={60} height={36} rx={5} fill="#a4763f" />
+        {[14, 24].map((r) => (
+          <circle key={r} cx={348} cy={272} r={r} fill="none" stroke={C.spark} stroke-width={3}>
+            <animate attributeName="opacity" values="0;1;0" dur="0.75s" repeatCount="indefinite" />
+          </circle>
+        ))}
+        <Tx x={200} y={62} s={24} c={C.spark} w={800}>• — — &nbsp; • • • •</Tx>
+        <Tx x={200} y={98} s={16} c={K.copperLight}>{l('copper wire on poles', 'медна жица на стълбове')}</Tx>
+        <Tx x={68} y={354} s={16}>{l('Washington', 'Вашингтон')}</Tx>
+        <Tx x={334} y={354} s={16}>{l('Baltimore', 'Балтимор')}</Tx>
+        <Arrow x1={110} y1={386} x2={290} y2={386} />
+        <Tx x={200} y={416} s={19} c={C.green}>{l('60 km in an instant', '60 км за миг')}</Tx>
+      </g>
+    );
+  },
+
+  purity: (l) => {
+    const X = [48, 109, 170, 231, 292, 353];
+    const dirty = new Set(['1-0', '3-1', '4-0', '2-2']);
+    const block = (y: number, bad: boolean) => (
+      <g>
+        <rect x={20} y={y} width={360} height={138} rx={14} fill="#4a2f1f" stroke={K.copper} stroke-width={3} />
+        {[0, 1, 2].map((j) => X.map((x, i) =>
+          bad && dirty.has(`${i}-${j}`)
+            ? <path key={`${i}${j}`} d={`M${x - 17} ${y + 22 + j * 47 + 8} l8 -24 l20 -3 l9 20 l-12 17 l-18 1 Z`} fill="#9aa3b5" stroke="#dfe5f0" stroke-width={2} />
+            : <circle key={`${i}${j}`} cx={x} cy={y + 22 + j * 47} r={11} fill={K.copper} />,
+        ))}
+      </g>
+    );
+    return (
+      <g>
+        <Tx x={200} y={36} s={18} c={C.green}>{l('pure copper: a smooth road', 'чиста мед: гладък път')}</Tx>
+        {block(50, false)}
+        <Flow d="M20 95 H380" n={6} dur={3} r={9} />
+        <Flow d="M20 142 H380" n={6} dur={3} r={9} />
+        <Tx x={200} y={234} s={18} c={C.p}>{l('a pinch of dirt: bump, bump', 'щипка примеси: бум, бум')}</Tx>
+        {block(248, true)}
+        <Flow d="M20 293 L84 293 L98 276 L88 300 L140 293 L206 304 L190 282 L244 293 L272 288 L256 310 L380 293" n={4} dur={7} r={9} />
+        <Flow d="M20 340 L142 340 L128 356 L152 336 L200 342 L214 326 L204 350 L380 340" n={4} dur={7} r={9} />
+        <Tx x={200} y={424} s={18}>{l('up to 40% of the current lost', 'губи се до 40% от тока')}</Tx>
+      </g>
+    );
+  },
+
+  nugget: (l) => {
+    const dur = 6;
+    const morph = (a: string, from: number, mid: number, to: number) => (
+      <animate attributeName={a} values={`${from};${from};${mid};${mid};${to};${to};${from}`} keyTimes="0;0.15;0.17;0.4;0.42;0.97;1" dur={`${dur}s`} repeatCount="indefinite" />
+    );
+    return (
+      <g>
+        <rect x={0} y={322} width={400} height={64} fill="#5d4a35" />
+        <path d="M0 322 H400" stroke="#7d6648" stroke-width={5} />
+        <path d="M112 322 L132 282 H268 L290 322 Z" fill="#7d8494" />
+        <ellipse cx={200} cy={262} rx={36} ry={24} fill={K.copper} stroke={K.copperLight} stroke-width={3}>
+          {morph('rx', 36, 50, 66)}
+          {morph('ry', 24, 16, 9)}
+          {morph('cy', 260, 267, 273)}
+        </ellipse>
+        <g>
+          <animateTransform attributeName="transform" type="rotate" values="0 340 200;0 340 200;-36 340 200;0 340 200;0 340 200;-32 340 200;0 340 200;0 340 200" keyTimes="0;0.06;0.16;0.24;0.31;0.41;0.5;1" dur={`${dur}s`} repeatCount="indefinite" />
+          <path d="M338 204 L226 146" stroke="#8a6238" stroke-width={13} stroke-linecap="round" />
+          <path d="M196 158 L214 112 L258 126 L240 176 Z" fill="#a4adc0" stroke="#cfd5df" stroke-width={2} />
+        </g>
+        {[[40, 350], [92, 366], [318, 352], [366, 370], [180, 356]].map(([x, y]) => <ellipse key={x} cx={x} cy={y} rx={11} ry={6} fill="#7d6648" />)}
+        <Coin x={56} y={304} r={15} />
+        <Tx x={200} y={48} s={19} c={K.copperLight}>{l('a lump of pure copper', 'буца чиста мед')}</Tx>
+        <Tx x={200} y={78} s={16} c={C.soft}>{l('it doesn’t break, it bends', 'не се чупи, а се огъва')}</Tx>
+        <Tx x={200} y={424} s={18}>{l('about 10,000 years ago', 'преди около 10 000 години')}</Tx>
+      </g>
+    );
+  },
+
+  'green-stone': (l) => {
+    const dur = 6;
+    return (
+      <g>
+        <path d="M78 330 L104 212 Q200 180 296 212 L322 330 Z" fill="#6d4a34" stroke="#8f6547" stroke-width={4} />
+        <path d="M122 320 Q128 238 200 234 Q272 238 278 320 Z" fill="#1a0d08" />
+        <Flame x={156} y={320} s={1.05} />
+        <Flame x={244} y={320} s={1.05} at={0.3} />
+        <Flame x={200} y={320} s={1.25} at={0.55} />
+        <Show dur={dur} from={0} to={0.42}>
+          <Trip d="M200 110 L200 270" dur={dur} from={0.08} to={0.32}>
+            <path d="M-26 8 L-18 -16 L6 -22 L26 -6 L20 16 L-8 20 Z" fill="#2fa36b" stroke="#7be3a0" stroke-width={3} />
+          </Trip>
+        </Show>
+        <path d="M250 326 Q300 330 306 352" fill="none" stroke="#1a0d08" stroke-width={16} stroke-linecap="round" />
+        {[0, 0.06, 0.12].map((o) => (
+          <Show key={o} dur={dur} from={0.45 + o} to={0.95}>
+            <Trip d="M240 320 Q300 326 306 350 L306 382" dur={dur} from={0.46 + o} to={0.66 + o}>
+              <circle r={9} fill="#ff9a4a" stroke={C.spark} stroke-width={2} />
+            </Trip>
+          </Show>
+        ))}
+        <Show dur={dur} from={0.66} to={0.97}><ellipse cx={306} cy={386} rx={36} ry={10} fill={K.copper} stroke={K.copperLight} stroke-width={3} /></Show>
+        <path d="M264 380 Q270 404 306 404 Q342 404 348 380" fill="none" stroke="#a4adc0" stroke-width={6} stroke-linecap="round" />
+        <Tx x={200} y={44} s={18} c={C.green}>{l('green stone (malachite)', 'зелен камък (малахит)')}</Tx>
+        <Tx x={200} y={74} s={16} c={C.spark}>{l('+ charcoal fire', '+ огън от дървени въглища')}</Tx>
+        <Tx x={170} y={400} s={19} c={K.copperLight}>{l('= copper!', '= мед!')}</Tx>
+        <Tx x={200} y={440} s={16} c={C.soft}>{l('about 7,000 years ago', 'преди около 7000 години')}</Tx>
+      </g>
+    );
+  },
+
+  ore: (l) => (
+    <g>
+      <Tx x={200} y={42} s={18}>{l('200 pieces of rock from a mine', '200 парчета скала от мина')}</Tx>
+      {Array.from({ length: 200 }, (_, i) => {
+        const x = 18 + (i % 20) * 18.4;
+        const y = 64 + Math.floor(i / 20) * 24;
+        const v = (i * 7 + Math.floor(i / 20) * 3) % 4;
+        return i === 133 ? null : <rect key={i} x={x} y={y} width={15} height={20} rx={4} fill={['#4c5262', '#565d6e', '#626a7c', '#50566a'][v]} />;
+      })}
+      <rect x={18 + 13 * 18.4 - 1} y={64 + 6 * 24 - 1} width={17} height={22} rx={4} fill={K.copper} />
+      <circle cx={18 + 13 * 18.4 + 7.5} cy={64 + 6 * 24 + 10} r={20} fill="none" stroke={C.spark} stroke-width={3}>
+        <animate attributeName="r" values="17;28;17" dur="1.8s" repeatCount="indefinite" />
+      </circle>
+      <Lead x1={265} y1={322} x2={265} y2={240} />
+      <Tx x={250} y={342} s={17} c={K.copperLight}>{l('only 1 piece is copper', 'само 1 парче е мед')}</Tx>
+      <Tx x={200} y={390} s={18}>{l('1,000 kg of rock', '1000 кг скала')}</Tx>
+      <Tx x={200} y={420} s={21} w={800} c={K.copperLight}>{l('= 5 kg of copper', '= 5 кг мед')}</Tx>
+    </g>
+  ),
+
+  mine: (l) => {
+    // five terraces down to the bottom, then the same steps up on the other side
+    const steps = Array.from({ length: 5 }, (_, i) => `V${128 + (i + 1) * 46} H${66 + (i + 1) * 22 + i * 4}`).join(' ');
+    const right = Array.from({ length: 5 }, (_, i) => `V${358 - (i + 1) * 46} H${242 + (i + 1) * 23}`).join(' ');
+    // the haul road zigzags up the back wall; trucks turn to face the way they drive
+    const stops = [[215, 350], [185, 322], [274, 280], [134, 236], [322, 190], [78, 144], [54, 121], [-20, 121]];
+    const road = `M${stops.map((q) => q.join(' ')).join(' L')}`;
+    const legs = stops.slice(1).map(([x, y], i) => Math.hypot(x - stops[i][0], y - stops[i][1]));
+    const total = legs.reduce((sum, v) => sum + v, 0);
+    const turns = legs.map((_, i) => (legs.slice(0, i).reduce((sum, v) => sum + v, 0) / total).toFixed(4)).join(';');
+    const facing = legs.map((_, i) => (stops[i + 1][0] > stops[i][0] ? '1 1' : '-1 1')).join(';');
+    return (
+      <g>
+        <rect x={60} y={128} width={298} height={230} fill="#4e3527" />
+        {[[92, 334, 174], [118, 311, 220], [144, 288, 266], [170, 265, 312]].map(([x1, x2, y]) => <line key={y} x1={x1} x2={x2} y1={y} y2={y} stroke="#6b4a36" stroke-width={3} />)}
+        <path d={road} fill="none" stroke="#a98260" stroke-width={9} stroke-linejoin="round" />
+        <path d={`M0 128 H60 ${steps} H242 ${right} H400 V400 H0 Z`} fill="#8a5f42" />
+        <path d={`M0 128 H60 ${steps} H242 ${right} H400`} fill="none" stroke="#c08a62" stroke-width={5} stroke-linejoin="round" />
+        {[0, 0.25, 0.5, 0.75].map((at) => (
+          <Along key={at} d={road} dur={18} at={at}>
+            <g>
+              <animateTransform attributeName="transform" type="scale" calcMode="discrete" values={facing} keyTimes={turns} dur="18s" begin={`${-at * 18}s`} repeatCount="indefinite" />
+              <path d="M-15 -17 H8 L4 -6 H-12 Z" fill={K.copperLight} />
+              <rect x={-13} y={-7} width={27} height={6} rx={2} fill={C.spark} />
+              <rect x={7} y={-16} width={8} height={11} rx={2} fill={C.spark} />
+              <circle cx={-7} cy={1} r={4.5} fill="#11131a" />
+              <circle cx={8} cy={1} r={4.5} fill="#11131a" />
+            </g>
+          </Along>
+        ))}
+        {/* the Eiffel Tower at the same scale: 330 m against 1,200 m */}
+        <path d="M352 126 Q362 104 364 65 Q366 104 376 126 M356 112 H372" fill="none" stroke="#cfd5df" stroke-width={4} stroke-linecap="round" />
+        <Tx x={320} y={54} s={15} c="#cfd5df">{l('Eiffel Tower', 'Айфеловата кула')}</Tx>
+        <Arrow x1={384} y1={240} x2={384} y2={134} c={C.ink} />
+        <Arrow x1={384} y1={240} x2={384} y2={354} c={C.ink} />
+        <Tx x={332} y={346} s={22} w={800}>{l('1.2 km', '1,2 км')}</Tx>
+        <Tx x={130} y={84} s={18} c={K.copperLight}>{l('a copper mine', 'медна мина')}</Tx>
+        <Tx x={200} y={436} s={16} c={C.soft}>{l('almost 4 Eiffel Towers deep', 'дълбока почти 4 Айфелови кули')}</Tx>
+      </g>
+    );
+  },
+
+  bubbles: (l) => (
+    <g>
+      <rect x={60} y={130} width={280} height={250} fill="#4da3ff33" />
+      {Array.from({ length: 24 }, (_, i) => (
+        <circle key={i} cx={76 + (i % 12) * 22.5} cy={122 - Math.floor(i / 12) * 15 + (i % 2) * 4} r={14} fill="#dfeaf7" opacity={0.85} />
+      ))}
+      {Array.from({ length: 12 }, (_, i) => <rect key={i} x={74 + i * 22.5} y={108 + (i % 3) * 7} width={8} height={8} rx={2} fill={K.copper} />)}
+      <path d="M60 96 V380 H340 V96" fill="none" stroke={C.ink} stroke-width={4} stroke-linejoin="round" />
+      {Array.from({ length: 7 }, (_, i) => (
+        <Along key={i} d={`M${92 + i * 36} 366 Q${104 + i * 36} 290 ${90 + i * 36} 230 T${94 + i * 36} 136`} dur={3.4 + (i % 3) * 0.5} at={(i * 0.37) % 1}>
+          <circle r={14} fill="#dfeaf755" stroke="#fff" stroke-width={2} />
+          <rect x={6} y={4} width={9} height={9} rx={2} fill={K.copper} />
+          <rect x={-14} y={3} width={9} height={9} rx={2} fill={K.copper} />
+        </Along>
+      ))}
+      {Array.from({ length: 6 }, (_, i) => (
+        <Along key={i} d={`M${108 + i * 38} 150 L${104 + i * 38} 368`} dur={5 + (i % 3) * 0.6} at={(i * 0.43) % 1}>
+          <rect x={-6} y={-6} width={12} height={12} rx={3} fill="#7d8494" />
+        </Along>
+      ))}
+      {Array.from({ length: 17 }, (_, i) => <rect key={i} x={66 + i * 16} y={364 - (i % 2) * 5} width={14} height={13} rx={3} fill="#7d8494" />)}
+      <Tx x={200} y={46} s={18} c={K.copperLight}>{l('copper grains ride up in the foam', 'медните зрънца се качват в пяната')}</Tx>
+      <Tx x={200} y={416} s={18} c={C.soft}>{l('stone sinks to the bottom', 'камъкът потъва на дъното')}</Tx>
+    </g>
+  ),
+
+  furnace: (l) => (
+    <g>
+      <g transform="rotate(38 150 180)">
+        <path d="M78 104 H222 L206 236 Q150 262 94 236 Z" fill="#565d6e" stroke="#8f98ab" stroke-width={4} />
+        <rect x={84} y={106} width={132} height={16} fill="#ff9a3c" />
+      </g>
+      <path d="M236 164 Q262 176 262 220 V318" fill="none" stroke="#ff7a2e" stroke-width={24} stroke-linecap="round" opacity={0.35}>
+        <animate attributeName="opacity" values="0.2;0.5;0.2" dur="1s" repeatCount="indefinite" />
+      </path>
+      <path d="M236 164 Q262 176 262 220 V318" fill="none" stroke="#ffb03c" stroke-width={13} stroke-linecap="round" />
+      <path d="M236 164 Q262 176 262 220 V318" fill="none" stroke="#fff1b8" stroke-width={5} stroke-linecap="round" stroke-dasharray="14 22">
+        <animate attributeName="stroke-dashoffset" values="36;0" dur="0.5s" repeatCount="indefinite" />
+      </path>
+      <rect x={176} y={314} width={172} height={30} fill="#ff8a2e">
+        <animate attributeName="fill" values="#ff8a2e;#ffb03c;#ff8a2e" dur="1.6s" repeatCount="indefinite" />
+      </rect>
+      <path d="M170 306 V350 H354 V306" fill="none" stroke="#8f98ab" stroke-width={8} stroke-linejoin="round" />
+      {[0, 1, 2, 3].map((i) => (
+        <Along key={i} d={`M262 312 q${-40 + i * 28} -50 ${-58 + i * 40} 6`} dur={0.9} at={i * 0.27}><circle r={3.5} fill={C.spark} /></Along>
+      ))}
+      <Tx x={200} y={46} s={24} w={800} c={C.spark}>{l('1,250 °C', '1250 °C')}</Tx>
+      <Tx x={92} y={312} s={16} c={K.copperLight}>{l('liquid', 'течна')}</Tx>
+      <Tx x={92} y={334} s={16} c={K.copperLight}>{l('copper', 'мед')}</Tx>
+      <Tx x={200} y={392} s={20} w={800}>{l('99% copper', '99% мед')}</Tx>
+      <Tx x={200} y={422} s={16} c={C.soft}>{l('still not clean enough for wires', 'още не е достатъчно чиста за жици')}</Tx>
+    </g>
+  ),
+
+  refine: (l) => {
+    // electrons: out of the dirty plate (+), through the supply, onto the clean plate (−)
+    const wire = 'M320 170 V90 Q320 76 306 76 H94 Q80 76 80 90 V170';
+    const dirt: [number, number, string][] = [[308, 190, C.gold], [330, 214, '#7d8494'], [312, 246, '#cfd5df'], [332, 272, C.gold], [310, 300, '#7d8494'], [328, 320, '#cfd5df']];
+    return (
+      <g>
+        <rect x={26} y={176} width={348} height={196} rx={12} fill="#3f7fd055" stroke="#7fb4ee" stroke-width={3} />
+        <Wire d={wire} w={8} c={K.coat} />
+        <Flow d={wire} n={9} dur={4.5} r={8} />
+        <BatteryBox x={200} y={76} w={110} h={46} />
+        <rect x={56} y={160} width={48} height={178} rx={4} fill={K.copperLight} />
+        <rect x={296} y={160} width={48} height={178} rx={4} fill="#a0623a" />
+        {dirt.map(([x, y, c]) => <circle key={y} cx={x} cy={y} r={6} fill={c} />)}
+        {[208, 252, 296].flatMap((y, i) => [0, 0.5].map((o) => (
+          <Along key={`${y}${o}`} d={`M282 ${y} H122`} dur={4.4} at={i * 0.17 + o}>
+            <circle r={16} fill={K.copper} stroke={K.copperLight} stroke-width={2} />
+            <Tx x={0} y={5} s={13} c="#1c1408" w={800}>Cu</Tx>
+            <circle cx={14} cy={-13} r={10} fill={C.p} />
+            <Tx x={14} y={-9} s={11} c="#fff" w={800}>2+</Tx>
+          </Along>
+        )))}
+        {[0, 1, 2].map((i) => (
+          <Along key={i} d={`M${300 - i * 5} 336 L${284 - i * 12} 362`} dur={2.4} at={i * 0.33}><circle r={5} fill={i === 1 ? '#cfd5df' : C.gold} /></Along>
+        ))}
+        {Array.from({ length: 9 }, (_, i) => <circle key={i} cx={240 + i * 14} cy={364} r={5} fill={i % 3 === 1 ? '#cfd5df' : i % 3 ? '#7d8494' : C.gold} />)}
+        <Tx x={200} y={38} s={16} c={C.e}>{l('electrons', 'електрони')}</Tx>
+        <Tx x={82} y={398} s={16} c={K.copperLight}>{l('clean: 99.99%', 'чиста: 99,99%')}</Tx>
+        <Tx x={318} y={398} s={16} c={C.p}>{l('dirty: 99%', 'мръсна: 99%')}</Tx>
+        <Tx x={200} y={432} s={16} c={C.gold}>{l('gold and silver fall to the bottom', 'златото и среброто падат на дъното')}</Tx>
+      </g>
+    );
+  },
+
+  draw: (l) => {
+    // four stretches of wire, each thinner and faster than the one before
+    const parts: [number, number, number, number][] = [[0, 96, 44, 2.4], [96, 182, 26, 1.4], [182, 268, 14, 0.8], [268, 330, 6, 0.4]];
+    return (
+      <g>
+        {parts.map(([a, b, w, d]) => (
+          <g key={a}>
+            <line x1={a && a + 14} y1={210} x2={b + 14} y2={210} stroke={K.copper} stroke-width={w} />
+            <line x1={a && a + 14} y1={210 - w * 0.22} x2={b + 14} y2={210 - w * 0.22} stroke="#ffd9b5" stroke-width={Math.max(2, w * 0.14)} stroke-dasharray="14 16">
+              <animate attributeName="stroke-dashoffset" values="30;0" dur={`${d}s`} repeatCount="indefinite" />
+            </line>
+          </g>
+        ))}
+        {parts.slice(0, 3).map(([, x, w], i) => {
+          const o = parts[i + 1][2];
+          return (
+            <g key={x}>
+              <path d={`M${x - 16} 150 H${x + 14} V${210 - o / 2} L${x - 16} ${210 - w / 2} Z`} fill="#8f98ab" stroke="#cfd5df" stroke-width={2} />
+              <path d={`M${x - 16} 270 H${x + 14} V${210 + o / 2} L${x - 16} ${210 + w / 2} Z`} fill="#8f98ab" stroke="#cfd5df" stroke-width={2} />
+            </g>
+          );
+        })}
+        <g>
+          <animateTransform attributeName="transform" type="rotate" from="0 344 240" to="360 344 240" dur="2s" repeatCount="indefinite" />
+          <circle cx={344} cy={240} r={34} fill={K.copper} stroke={K.copperLight} stroke-width={3} />
+          {[24, 16].map((r) => <circle key={r} cx={344} cy={240} r={r} fill="none" stroke="#a0623a" stroke-width={2} />)}
+          <path d="M344 214 V266 M318 240 H370" stroke="#5a3a22" stroke-width={5} />
+        </g>
+        <Tx x={200} y={62} s={18}>{l('pulled through smaller and smaller holes', 'изтегля се през все по-малки дупки')}</Tx>
+        <Tx x={44} y={178} s={18} w={800} c={K.copperLight}>{l('8 mm', '8 мм')}</Tx>
+        <Tx x={336} y={190} s={18} w={800} c={K.copperLight}>{l('0.64 mm', '0,64 мм')}</Tx>
+        <Tx x={200} y={340} s={18}>{l('1 metre of rod', '1 метър прът')}</Tx>
+        <Tx x={200} y={372} s={21} w={800} c={C.green}>{l('= 156 metres of wire', '= 156 метра жица')}</Tx>
       </g>
     );
   },

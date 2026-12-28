@@ -60,16 +60,16 @@ export const modules: Module[] = [
     kicker: { en: 'Module 3', bg: 'Модул 3' },
     title: { en: 'The copper wire', bg: 'Медната жица' },
     blurb: {
-      en: 'The simplest part of every circuit, and how to make electrons run through it with a lemon.',
-      bg: 'Най-простата част на всяка схема и как да накараме електроните да потекат по нея с лимон.',
+      en: 'From rock to wire: why copper, how it is made, and how a lemon makes electrons run through it.',
+      bg: 'От скалата до жицата: защо мед, как се прави и как един лимон кара електроните да потекат по нея.',
     },
     cover: 'lemon',
     cards: wireCards,
     bg: wireBg,
     drawn: true,
     done: {
-      en: 'You now know how a wire carries electrons, and what keeps them moving.',
-      bg: 'Вече знаеш как жицата пренася електрони и какво ги поддържа в движение.',
+      en: 'You now know where a wire comes from, how it carries electrons, and what keeps them moving.',
+      bg: 'Вече знаеш откъде идва жицата, как пренася електрони и какво ги поддържа в движение.',
     },
   },
 ];
