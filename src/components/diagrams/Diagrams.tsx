@@ -1,8 +1,9 @@
-// Hand-built animated diagrams: one per card id. The electrons module's are here, the copper wire module's in wire.tsx.
+// Hand-built animated diagrams: one per card id. The electrons module's are here, Module 3's in wire.tsx, Module 4's in plug.tsx.
 // Everything is plain SVG with SMIL animation (<animate>, <animateTransform>, <animateMotion>), so the
 // diagrams move without JavaScript and render on the server too.
 import type { ComponentChildren, JSX } from 'preact';
 import { Arrow, Atom, Badge, Block, C, Lead, Nucleus, Q, Tx, amberBlob, type Lang } from './parts';
+import { plugDiagrams } from './plug';
 import { wireDiagrams } from './wire';
 
 // ---------- Labels in both languages ----------
@@ -987,8 +988,8 @@ function Transfer({ t, fromFill, toFill, fromText, toText }: { t: (k: Key) => st
 }
 
 export default function Diagram({ name, lang, label }: { name: string; lang: Lang; label: string }) {
-  const wire = wireDiagrams[name];
-  if (wire) return <Svg label={label}>{wire((en, bg) => (lang === 'bg' ? bg : en))}</Svg>;
+  const later = wireDiagrams[name] ?? plugDiagrams[name];
+  if (later) return <Svg label={label}>{later((en, bg) => (lang === 'bg' ? bg : en))}</Svg>;
   const draw = diagrams[name];
   if (!draw) return null;
   return <Svg label={label}>{draw((k: Key) => T[k][lang], lang)}</Svg>;

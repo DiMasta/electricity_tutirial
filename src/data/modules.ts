@@ -6,6 +6,8 @@ import { electronCards } from './electrons';
 import { electronsBg } from './electrons.bg';
 import { wireCards } from './wire';
 import { wireBg } from './wire.bg';
+import { plugCards } from './plug';
+import { plugBg } from './plug.bg';
 import images from './prologue-images.json';
 import type { FeedCard, FeedImage } from '../components/Feed';
 
@@ -70,6 +72,23 @@ export const modules: Module[] = [
     done: {
       en: 'You now know where a wire comes from, how it carries electrons, and what keeps them moving.',
       bg: 'Вече знаеш откъде идва жицата, как пренася електрони и какво ги поддържа в движение.',
+    },
+  },
+  {
+    id: 'plug',
+    kicker: { en: 'Module 4', bg: 'Модул 4' },
+    title: { en: 'From power plant to plug', bg: 'От централата до контакта' },
+    blurb: {
+      en: 'How rocking electrons run your home: batteries, spinning magnets, pylons, sockets and appliances.',
+      bg: 'Как люлеещите се електрони задвижват дома ти: батерии, въртящи се магнити, стълбове, контакти и уреди.',
+    },
+    cover: 'turbine',
+    cards: plugCards,
+    bg: plugBg,
+    drawn: true,
+    done: {
+      en: 'You now know what really travels from the power plant to your lamp.',
+      bg: 'Вече знаеш какво всъщност пътува от централата до лампата ти.',
     },
   },
 ];

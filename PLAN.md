@@ -10,7 +10,9 @@
 > hand-built animated diagrams (what electrons are, what charge is, how electrons were discovered, why they move
 > between objects). Module 3, The copper wire, is complete: 39 cards with diagrams (why copper conducts, how it was
 > chosen for wires, from rock to wire, one quick rush
-> between two charged balls, the lemon battery, wires on a breadboard). Every module has a random quiz, and a top bar
+> between two charged balls, the lemon battery, wires on a breadboard). Module 4, From power plant to plug, is complete: 33 cards with diagrams
+> (energy travels while electrons stay, batteries, generators, power plants, the grid, the socket, appliances).
+> Every module has a random quiz, and a top bar
 > with back, quiz and language switch. Next: the resistor (opened with a light bulb), then LED, capacitor, transistor,
 > logic gates and the computer.
 

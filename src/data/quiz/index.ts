@@ -3,8 +3,9 @@ import { shuffle, type Question, type Source } from './types';
 import { prologueQuiz } from './prologue';
 import { electronsQuiz } from './electrons';
 import { wireQuiz } from './wire';
+import { plugQuiz } from './plug';
 
-export const quizBanks: Record<string, Source[]> = { prologue: prologueQuiz, electrons: electronsQuiz, wire: wireQuiz };
+export const quizBanks: Record<string, Source[]> = { prologue: prologueQuiz, electrons: electronsQuiz, wire: wireQuiz, plug: plugQuiz };
 export const QUIZ_LENGTH = 10;
 
 /** Saved in localStorage under quizKey(module). */
